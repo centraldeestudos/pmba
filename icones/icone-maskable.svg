@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Ícone da Central de Estudos (livro aberto com marcador). Projeto independente: não é marca de nenhum órgão.
+       A sigla do texto vem de src/curso.js; os PNG saem de scripts/gerar-icones.html. -->
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2390c8"/>
+      <stop offset="1" stop-color="#0a5a94"/>
+    </linearGradient>
+    <linearGradient id="dobra" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e6eef0"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#04223f" flood-opacity=".35"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#fundo)"/>
+  <circle cx="420" cy="86" r="150" fill="#ffffff" opacity=".08"/>
+  <g transform="translate(56 50) scale(.78)">
+<g filter="url(#sombra)">
+    <!-- base do livro -->
+    <path d="M108 316 C 170 300 222 308 256 334 C 290 308 342 300 404 316 V 340 C 342 326 292 334 256 356 C 220 334 170 326 108 340 Z" fill="#ffffff"/>
+    <!-- página esquerda -->
+    <path d="M118 120 Q118 108 130 108 C 192 108 236 132 250 176 V 326 C 216 304 170 298 118 306 Z" fill="#ffffff"/>
+    <!-- marcador -->
+    <path d="M148 108 H 186 V 186 L 167 168 L 148 186 Z" fill="#d8414e"/>
+    <!-- páginas da direita, subindo como um gráfico -->
+    <path d="M262 176 Q 262 166 272 162 L 312 146 V 310 C 294 312 278 318 262 326 Z" fill="url(#dobra)"/>
+    <path d="M318 142 Q 318 132 328 128 L 360 114 V 304 C 346 304 332 306 318 308 Z" fill="url(#dobra)"/>
+    <path d="M366 110 Q 366 100 376 96 L 394 88 V 306 C 384 304 374 304 366 304 Z" fill="#ffffff"/>
+  </g>
+
+  <!-- nome -->
+  <text x="256" y="440" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="92" letter-spacing="2" fill="#ffffff">PMBA</text>
+  <rect x="196" y="458" width="120" height="8" rx="4" fill="#d8414e"/>
+  </g>
+</svg>
