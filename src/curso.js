@@ -5,7 +5,7 @@ export const CURSO = {
   sigla: 'PMBA',                   // aparece no topo: "Curso: PMBA · cargo"
   cargo: 'Soldado',
   orgao: 'a Polícia Militar da Bahia',                   // usado no aviso "sem vínculo com ..."
-  edital: 'Edital ainda não cadastrado', // rótulo curto da matriz em uso (ex.: "Edital 2025 · conferido em 10/01/2026")
+  edital: 'Edital ainda não cadastrado', // rótulo curto da matriz em uso: troque por 'Matriz do edital' (sem ano e sem "antigo")
   fuso: 'America/Bahia',                // fuso usado para "hoje" e para a saudação
 };
 

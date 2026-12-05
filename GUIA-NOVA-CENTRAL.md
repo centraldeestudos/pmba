@@ -56,8 +56,9 @@ scripts/                nova-versao.mjs; preparar-animacoes.py (animações da t
 1. **Conferir o edital oficial.** Baixe o PDF no site da banca e anote: cargo, banca, data, disciplinas, número de questões, pesos, discursiva e o conteúdo programático.
 2. **Preencher `src/data/edital.js`.** Uma entrada por disciplina (`id` curto em maiúsculas, `sigla` de 2 letras, `nome`, `grupo`, `questoes`, `peso`) e os tópicos
    no formato `['PORT-01', 'Título curto', 'Texto do edital']`. Marque `'normativo'` no 4º campo quando o tópico depende de lei que muda.
-   Em `EDITAL`, preencha título, datas, banca, fontes (com página) e `status: 'atual_conferida'`.
-3. **Atualizar `src/curso.js`:** troque `edital` por algo como `'Edital 2025 · conferido em 10/01/2026'`.
+   Em `EDITAL`, preencha título, datas, banca, fontes (com página) e `status: 'atual_conferida'`. O PDF do edital está na pasta (edital-*.pdf) e não vai para o site (*.pdf no .gitignore).
+3. **Atualizar `src/curso.js`:** troque `edital` por `'Matriz do edital'`.
+   **Decisão da pessoa responsável:** o app não diz que o edital é antigo nem mostra o ano dele nas telas. O título oficial (com o ano) aparece só em "Sobre e fontes", como referência. Quando sair edital novo, a pessoa avisa e o conteúdo é atualizado.
 4. **Ajustar o exemplo.** Os tópicos de Português do exemplo (PORT-01…06) e de Informática (INFO-01) precisam existir no edital, ou ser trocados/apagados.
    O teste "todo conteúdo aponta para tópicos que existem no edital" avisa quando algo ficou órfão.
 5. **Escrever as aulas por disciplina**, uma por tópico, em arquivos `src/data/aulas-<disc>-lote.js` usando `mk()` de `lote-helper.js`

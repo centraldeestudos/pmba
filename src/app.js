@@ -2460,7 +2460,7 @@ function viewSobre() {
   return `<h1>Sobre e fontes</h1>
   <section class="card"><h2 style="margin-top:0">Versão do edital em uso</h2>
     <p><strong>${esc(EDITAL.titulo)}</strong></p>
-    <p class="small">${EDITAL.publicacao ? `Publicado em ${fmtDate(EDITAL.publicacao)}; ` : ''}${EDITAL.consolidacao ? `consolidado em ${fmtDate(EDITAL.consolidacao)}; ` : ''}banca ${esc(EDITAL.banca)}. Estado: <span class="tag warn">${EDITAL.status === 'atual_conferida' ? 'Edital conferido' : EDITAL.status === 'aguardando_conferencia' ? 'Aguardando conferência' : 'Histórico'}</span></p>
+    <p class="small">${EDITAL.publicacao ? `Publicado em ${fmtDate(EDITAL.publicacao)}; ` : ''}${EDITAL.consolidacao ? `consolidado em ${fmtDate(EDITAL.consolidacao)}; ` : ''}banca ${esc(EDITAL.banca)}. Estado: <span class="tag warn">${EDITAL.status === 'aguardando_conferencia' ? 'Aguardando conferência' : 'Em uso'}</span></p>
     <ul>${EDITAL.fontes.map((f) => `<li><a href="${f.url}" rel="noopener" target="_blank">${esc(f.titulo)}</a>${f.local ? ` — ${esc(f.local)}` : ''}</li>`).join('')}</ul>
     <p class="small muted">O próximo concurso pode ter outra banca, outros pesos e outro programa. Quando sair novo edital, as diferenças serão apresentadas para revisão, preservando suas notas e tentativas.</p></section>
   <section class="card"><h2 style="margin-top:0">Verificação de atualização</h2>
