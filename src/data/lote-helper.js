@@ -1,6 +1,6 @@
 // Auxiliar dos lotes econômicos (texto + questões, sem visual). Mantém o padrão exigido pelos testes de aulas.
-export const CONSULTA_LOTE = '2026-12-02';
-export const autoria = (topico) => ({ tipo: 'autoral', autor: 'Claude (assistente de IA)', revisaoTecnica: 'Autor, conferido contra as fontes em 02/12/2026', validacaoHumana: null, edital: 'edital-pmba', topico, versao: 1 });
+export const CONSULTA_LOTE = '2026-12-08';
+export const autoria = (topico) => ({ tipo: 'autoral', autor: 'Antigravity (assistente de IA)', revisaoTecnica: 'Autor, conferido contra as fontes em 08/12/2026', validacaoHumana: null, edital: 'edital-pmba', topico, versao: 1 });
 export const alt = (texto, comentario, correta = false) => (correta ? { texto, comentario, correta: true } : { texto, comentario });
 // o: { id, disciplina, topico, skill, aula: {...campos da aula}, qs: [[enunciado, pistas[], simples, alternativas[]], ...] }
 export function mk(o) {
