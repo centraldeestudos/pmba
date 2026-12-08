@@ -15,6 +15,8 @@ import { AULAS_DADM_L, QUESTOES_DADM_L } from './aulas-dadm-lote.js';
 import { AULAS_DPEN_L, QUESTOES_DPEN_L } from './aulas-dpen-lote.js';
 import { AULAS_IGUA_L, QUESTOES_IGUA_L } from './aulas-igua-lote.js';
 import { AULAS_DPM_L, QUESTOES_DPM_L } from './aulas-dpm-lote.js';
+import './trilhas.js';
+import { AULAS_OFICIAL_L, QUESTOES_OFICIAL_L } from './aulas-oficial-lote.js';
 
 export const QUESTOES_AULAS = [
   ...QUESTOES_PORT_L,
@@ -29,9 +31,10 @@ export const QUESTOES_AULAS = [
   ...QUESTOES_DPEN_L,
   ...QUESTOES_IGUA_L,
   ...QUESTOES_DPM_L,
+  ...QUESTOES_OFICIAL_L,
 ];
 
-export const AULAS = [
+export const AULAS_SOLDADO = [
   ...AULAS_PORT_L,
   ...AULAS_HIST_L,
   ...AULAS_GEOG_L,
@@ -44,6 +47,11 @@ export const AULAS = [
   ...AULAS_DPEN_L,
   ...AULAS_IGUA_L,
   ...AULAS_DPM_L,
+];
+
+export const AULAS = [
+  ...AULAS_SOLDADO,
+  ...AULAS_OFICIAL_L,
 ];
 
 // Liga os laboratórios genéricos às aulas que não têm visual próprio.

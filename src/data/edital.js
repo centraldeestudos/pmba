@@ -19,7 +19,7 @@ export const EDITAL = {
   verificacao: {
     consultaEm: '2026-12-08',
     resultado: 'Matriz conferida integralmente contra o PDF oficial (SAEB/05/2022, PMBA Soldado).',
-    fontes: ['edital-pmba.pdf (Cap. 1, 7, 9, 10 e Anexo II, p. 1, 11, 14–16 e 24–25)'],
+    fontes: [{ titulo: 'Edital SAEB/05/2022 (PMBA Soldado — Cap. 1, 7, 9, 10 e Anexo II)', url: 'https://www.concursosfcc.com.br' }],
   },
   discursiva: {
     questoes: 1,
@@ -118,9 +118,13 @@ export const DISCIPLINAS = [
   topicos: d.topicos.map(([id, titulo, escopo, flag]) => ({ id, titulo, escopo, alertaNormativo: flag === 'normativo' })),
 }));
 
-export function disciplina(id) { return DISCIPLINAS.find((d) => d.id === id); }
+const EXTRAS = [];
+export function registrarDisciplinasExtras(lista) {
+  for (const d of lista) if (!EXTRAS.some((x) => x.id === d.id)) EXTRAS.push(d);
+}
+export function disciplina(id) { return DISCIPLINAS.find((d) => d.id === id) || EXTRAS.find((d) => d.id === id); }
 export function topico(id) {
-  for (const d of DISCIPLINAS) { const t = d.topicos.find((x) => x.id === id); if (t) return { ...t, disciplina: d }; }
+  for (const d of [...DISCIPLINAS, ...EXTRAS]) { const t = d.topicos.find((x) => x.id === id); if (t) return { ...t, disciplina: d }; }
   return null;
 }
 

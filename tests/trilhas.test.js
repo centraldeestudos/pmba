@@ -1,0 +1,52 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { TRILHAS, trilhaPorId, disciplinasDaTrilha } from '../src/data/trilhas.js';
+import { AULAS_SOLDADO, QUESTOES_AULAS, aulasDoTopico } from '../src/data/aulas.js';
+import { estadoInicial } from '../src/logic/state.js';
+import { statusDesafioOficial, sortearQuestoesDesafio, registrarResultadoDesafio, QUESTOES_DESAFIO } from '../src/logic/oficial.js';
+
+test('trilhas de Oficial: 4 trilhas configuradas com tópicos cobertos por aulas', () => {
+  assert.deepEqual(TRILHAS.map((t) => t.id), ['cfo-pm', 'cfo-bm', 'cfoa', 'cfo-saude']);
+  assert.match(trilhaPorId('cfoa').avisoEntrada, /praça da PMBA/i);
+  assert.match(trilhaPorId('cfo-saude').avisoCobertura, /parte comum/i);
+  for (const t of TRILHAS) {
+    assert.ok(t.disciplinas.length >= 4, t.id);
+    for (const d of t.disciplinas) {
+      assert.ok(d.topicos.length >= 1, `${t.id}:${d.id}`);
+      for (const top of d.topicos) {
+        assert.ok(aulasDoTopico(top.id).length >= 1, `${t.id}:${top.id} sem aula`);
+      }
+    }
+  }
+  assert.equal(disciplinasDaTrilha('soldado').length, 12);
+});
+
+test('Desafio Oficial: exige 50% concluído de verdade, 20 questões, 70% para bônus e 3 dias de espera', () => {
+  const s = estadoInicial();
+  // Apenas visualizar não conta para os 50%
+  for (const a of AULAS_SOLDADO) s.licoes[a.id] = { status: 'visitada', visitas: 1 };
+  assert.equal(statusDesafioOficial(s, AULAS_SOLDADO, '2026-12-08').liberado, false);
+
+  // Concluir metade das aulas de Soldado libera o Desafio
+  const metade = Math.ceil(AULAS_SOLDADO.length / 2);
+  for (let i = 0; i < metade; i += 1) s.licoes[AULAS_SOLDADO[i].id].concluidaEm = '2026-12-08T10:00';
+  const st1 = statusDesafioOficial(s, AULAS_SOLDADO, '2026-12-08');
+  assert.equal(st1.liberado, true);
+  assert.equal(st1.podeFazer, true);
+
+  const qs = sortearQuestoesDesafio(QUESTOES_AULAS, s);
+  assert.equal(qs.length, QUESTOES_DESAFIO);
+
+  // Reprovou com 65% (13/20): sem bônus e espera de 3 dias
+  const r1 = registrarResultadoDesafio(s, 13, 20, '2026-12-08');
+  assert.equal(r1.passou, false);
+  assert.equal(s.bonusOficial, null);
+  assert.equal(statusDesafioOficial(s, AULAS_SOLDADO, '2026-12-10').podeFazer, false);
+  assert.equal(statusDesafioOficial(s, AULAS_SOLDADO, '2026-12-11').podeFazer, true);
+
+  // Passou com 75% (15/20): registra lembrança local bonusOficial
+  const r2 = registrarResultadoDesafio(s, 15, 20, '2026-12-11');
+  assert.equal(r2.passou, true);
+  assert.deepEqual(s.bonusOficial, { data: '2026-12-11', nota: 75 });
+  assert.equal(statusDesafioOficial(s, AULAS_SOLDADO, '2026-12-11').jaConquistou, true);
+});

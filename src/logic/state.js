@@ -18,6 +18,9 @@ export function estadoInicial() {
   return {
     versao: VERSAO_ESTADO,
     editalSelecionado: `edital-${CURSO.id}`,
+    trilhaAtiva: 'soldado', // 'soldado' | 'cfo-pm' | 'cfo-bm' | 'cfoa' | 'cfo-saude'
+    bonusOficial: null, // lembrança local: { data, nota } (não é cupom válido)
+    ultimoDesafioOficial: null, // { data, nota, acertos, total, passou }
     ajustes: { fonte: 18, tema: 'sistema', movimento: 'sistema', vozVelocidade: 1 },
     perfil: { tipo: null, objetivo: null, dataProva: null, foto: null, cidade: '', bio: '' },
     plano: planoPadrao(),
