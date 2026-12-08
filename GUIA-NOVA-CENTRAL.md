@@ -24,7 +24,7 @@ O conteúdo da SEFAZ ficou de fora. Ficaram só exemplos (5 aulas de Português 
 3. **Nada de prova copiada.** Questões são autorais. O "simulado espelho" usa o mesmo assunto da questão original com texto e situação próprios.
 4. **Não inventar desempenho.** XP, estrelas e percentuais só vêm de respostas certas e etapas concluídas. Nada de "chance de aprovação".
 5. **Sem cobrança, publicidade, login remoto ou coleta de dados** sem autorização expressa da pessoa responsável. O progresso fica só no aparelho do aluno.
-6. **Projeto independente.** Não use brasão, logotipo, cores oficiais ou domínio que imite o órgão. O aviso "sem vínculo com …" fica sempre visível.
+6. **Projeto independente.** O brasão/logo do órgão aparece só no ícone do app (decisão da pessoa responsável em 08/12/2026); não use nas telas, nem cores oficiais ou domínio que imite o órgão. O aviso "sem vínculo com …" fica sempre visível.
 7. **Ajustes extras ficam desligados** até a pessoa aprovar (sons de botão, por exemplo).
 8. **Sem GitHub Actions.** A publicação é o próprio GitHub Pages lendo a branch `main`.
 9. **Créditos pagos** (geração de vídeo, voz, imagem) só com OK da pessoa e o custo informado antes.
