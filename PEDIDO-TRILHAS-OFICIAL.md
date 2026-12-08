@@ -40,5 +40,5 @@ Confira os números no PDF antes de gravar em `src/data/` (Anexos II e III do CF
 - Conteúdo novo entra "em revisão" (`validacaoHumana: null`), com fontes reais (lei no Planalto/Legislação estadual da Bahia, com data de consulta).
 - XP e estrelas só por acertos. Nada de "chance de aprovação".
 - Sem brasão, logotipo ou cores oficiais da PM/BM.
-- Rodapé: "Copyright © 2026. Klogan Labs." (o nome da empresa só no rodapé e na Privacidade).
+- Rodapé: "Copyright © 2026. by Klogan Labs." (o nome da empresa só no rodapé e na Privacidade).
 - Antes de publicar: `npm test`, `npm run versao`, commit e `git push`.

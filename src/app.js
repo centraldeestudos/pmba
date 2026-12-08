@@ -447,7 +447,7 @@ function botaoTema() {
 // Rodapé: Termos e Cancelamento ficam desligados até haver texto aprovado (o app não tem cobrança).
 function rodapeHTML() {
   const off = (t) => `<span class="link-off" aria-disabled="true" title="Em breve">${t}<span class="sr-only"> (em breve)</span></span>`;
-  return `<div class="rodape-in"><span class="empresa">Copyright © ${hoje().slice(0, 4)}. <b>Klogan Labs.</b></span>
+  return `<div class="rodape-in"><span class="empresa">Copyright © ${hoje().slice(0, 4)}. by Klogan Labs.</span>
     <nav aria-label="Links institucionais">${off('Termos')}<span aria-hidden="true">·</span><a href="#/privacidade">Privacidade</a><span aria-hidden="true">·</span>${off('Cancelamento')}<span aria-hidden="true">·</span><a href="#/opiniao">Contato</a></nav></div>`;
 }
 
@@ -2566,7 +2566,7 @@ function viewOpiniao() {
     catch { const ta = document.getElementById('op-texto'); ta.hidden = false; ta.value = t; ta.select(); toast('Selecione e copie o texto abaixo.'); }
   };
   return `<p style="margin:0 0 .6rem"><a href="${P ? '#/hoje' : '#/'}" class="btn ghost small" style="padding-left:0">← Voltar</a></p>
-  <div class="kicker">Central de Estudos by Klogan Labs</div>
+  <div class="kicker">Central de Estudos</div>
   <h1>Sua opinião</h1>
   <p class="muted">Leva um minuto. Nada é enviado sozinho: no fim, você escolhe mandar pelo WhatsApp ou copiar o texto.</p>
   <form class="card" onsubmit="return false">

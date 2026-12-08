@@ -1,7 +1,7 @@
 {
   "name": "Central de Estudos · PMBA",
   "short_name": "Central PMBA",
-  "description": "Central de Estudos by Klogan Labs: lições curtas, questões comentadas, revisão espaçada e simulados.",
+  "description": "Central de Estudos: lições curtas, questões comentadas, revisão espaçada e simulados.",
   "id": "./",
   "start_url": "./#/hoje",
   "scope": "./",
