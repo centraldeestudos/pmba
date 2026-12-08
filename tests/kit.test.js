@@ -48,3 +48,14 @@ test('provas e espelho coerentes', () => {
   for (const q of QUESTOES_ESPELHO) assert.ok(PROVAS.some((p) => p.id === q.origem?.prova), `${q.id}: prova de origem não cadastrada`);
   assert.ok(['aguardando_conferencia', 'atual_conferida', 'historico', 'substituido'].includes(EDITAL.status));
 });
+
+test('todos os imports nomeados de src/app.js existem nos módulos importados', async () => {
+  const src = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
+  const re = /import\s+\{([^}]+)\}\s+from\s+'([^']+)'/g;
+  let m;
+  while ((m = re.exec(src))) {
+    const mod = await import(new URL(m[2], new URL('../src/app.js', import.meta.url)).href);
+    const nomes = m[1].split(',').map((s) => s.trim()).filter(Boolean).map((s) => s.split(/\s+as\s+/)[0].trim());
+    for (const n of nomes) assert.ok(n in mod, `export ausente: ${n} em ${m[2]}`);
+  }
+});
