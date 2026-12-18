@@ -4,6 +4,8 @@ import { TRILHAS, trilhaPorId, disciplinasDaTrilha } from '../src/data/trilhas.j
 import { AULAS_SOLDADO, QUESTOES_AULAS, aulasDoTopico } from '../src/data/aulas.js';
 import { estadoInicial } from '../src/logic/state.js';
 import { statusDesafioOficial, sortearQuestoesDesafio, registrarResultadoDesafio, QUESTOES_DESAFIO } from '../src/logic/oficial.js';
+import { pontuar } from '../src/logic/scoring.js';
+import { recomendar } from '../src/logic/recommend.js';
 
 test('trilhas de Oficial: 4 trilhas configuradas com tópicos cobertos por aulas', () => {
   assert.deepEqual(TRILHAS.map((t) => t.id), ['cfo-pm', 'cfo-bm', 'cfoa', 'cfo-saude']);
@@ -49,4 +51,21 @@ test('Desafio Oficial: exige 50% concluído de verdade, 20 questões, 70% para b
   assert.equal(r2.passou, true);
   assert.deepEqual(s.bonusOficial, { data: '2026-12-11', nota: 75 });
   assert.equal(statusDesafioOficial(s, AULAS_SOLDADO, '2026-12-11').jaConquistou, true);
+});
+
+test('pontuar e recomendar funcionam nas trilhas de Oficial e com LICOES vazio', () => {
+  const s = estadoInicial();
+  const discsCfoPm = disciplinasDaTrilha('cfo-pm');
+  const p = pontuar(discsCfoPm, [
+    { disciplina: 'ING', topico: 'ING-01', correta: true },
+    { disciplina: 'HIST', topico: 'HIST-01', correta: true },
+    { disciplina: 'DCON', topico: 'DCON-01', correta: false },
+  ]);
+  assert.equal(p.porDisciplina.ING.acertos, 1);
+  assert.equal(p.porDisciplina.CHUM.acertos, 1);
+  assert.equal(p.porDisciplina.DIR.total, 1);
+
+  const rec = recomendar({ estado: s, licoes: [], aulas: AULAS_SOLDADO, discursivas: [], hoje: '2026-12-18', fase: { minutos: 60 } });
+  assert.equal(rec.principal.tipo, 'licao');
+  assert.equal(rec.principal.href, `#/aula/${AULAS_SOLDADO[0].id}`);
 });

@@ -52,6 +52,12 @@ function questoesDaDiscAtiva(d) {
   const tids = new Set((d.topicos || []).map((t) => t.id));
   return todasQuestoes().filter((q) => tids.has(q.topico));
 }
+function aulasAtivas() {
+  const tids = new Set(disciplinasAtivas().flatMap((d) => d.topicos.map((t) => t.id)));
+  const ordenadas = [];
+  for (const d of disciplinasAtivas()) for (const t of d.topicos) for (const a of aulasDoTopico(t.id)) ordenadas.push(a);
+  return ordenadas.length ? ordenadas : AULAS.filter((a) => tids.has(a.topico));
+}
 function rotuloProva(id) { const pp = PROVAS.find((x) => x.id === id); return pp ? (pp.rotulo || `${pp.orgao} ${pp.ano}`) : ''; }
 
 function carregar() {
@@ -238,7 +244,7 @@ function statusTag(status) {
 }
 
 function autoriaNota(a) {
-  return `<p class="small muted">Conteúdo autoral (${esc(a.autor)}). Revisão técnica: ${esc(a.revisaoTecnica)}. Validação humana: ${a.validacaoHumana ? esc(`${a.validacaoHumana.revisor}, ${a.validacaoHumana.data}`) : 'pendente'}. Tópico ${esc(a.topico)} · ${EDITAL.status === 'historico_2022' ? 'Edital 2022 (histórico)' : ''}.</p>`;
+  return `<p class="small muted">Conteúdo autoral (${esc(a.autor)}). Revisão técnica: ${esc(a.revisaoTecnica)}. Validação humana: ${a.validacaoHumana ? esc(`${a.validacaoHumana.revisor}, ${a.validacaoHumana.data}`) : 'pendente'}. Tópico ${esc(a.topico)}.</p>`;
 }
 
 // Questão: estado "aberta" (formulário) ou "respondida" (comentários de todas as alternativas).
@@ -371,7 +377,7 @@ function conquistasHTML() {
   return `<ul class="clean conquistas">${conq.map((c) => `<li class="conq ${c.ok ? 'on' : ''}"><span class="ic">${ICO[ICO_CONQ[c.id]] || ICO.trofeu}</span><b>${esc(c.nome)}</b><span>${esc(c.criterio)}</span><span class="sr-only">${c.ok ? 'Alcançada' : 'Ainda não'}</span></li>`).join('')}</ul>`;
 }
 function progressoDiscHTML() {
-  const linhas = pl.progressoPorDisciplina(S, DISCIPLINAS, todasQuestoes());
+  const linhas = pl.progressoPorDisciplina(S, disciplinasAtivas(), todasQuestoes());
   return `<ul class="clean prog-disc">${linhas.map((l) => `<li><a href="#/trilha/${l.id}">
     <span class="split"><b>${esc(l.nome)}</b><b class="num">${l.pct}%</b></span>
     <span class="bar fina" role="img" aria-label="${l.pct}% dominado"><i style="width:${l.pct}%;background:var(--ok)"></i></span>
@@ -506,11 +512,14 @@ function instalarHTML() {
 }
 
 function primeirosPassos() {
-  const licaoBD = LICOES.some((l) => S.licoes[l.id]?.concluidaEm);
+  const listaAulas = aulasAtivas();
+  const a1 = listaAulas[0] || AULAS[0];
+  const a2 = listaAulas.find((a) => a.disciplina === 'DCON' || a.disciplina === 'DPM' || a.disciplina === 'ING') || listaAulas[1] || a1;
+  const concluidas = listaAulas.filter((a) => S.licoes[a.id]?.concluidaEm).length;
   return [
     { ok: Boolean(S.perfil.foto || S.perfil.bio || S.perfil.cidade), titulo: 'Personalize seu perfil', detalhe: 'Coloque uma foto e conte um pouco sobre você.', href: '#/perfil' },
-    { ok: Boolean(S.licoes[AULAS[0].id]?.concluidaEm), titulo: 'Faça a aula interativa de Lógica', detalhe: 'Tabela-verdade com botões: mude V e F e veja o resultado.', href: `#/aula/${AULAS[0].id}` },
-    { ok: licaoBD, titulo: 'Conclua uma microlição', detalhe: 'Etapas curtas, com prática na hora.', href: `#/licao/${LICOES[0].id}` },
+    { ok: Boolean(a1 && S.licoes[a1.id]?.concluidaEm), titulo: `Conclua sua 1ª aula: ${a1?.titulo || 'Língua Portuguesa'}`, detalhe: 'Explicação em três camadas, exercício interativo e questões comentadas.', href: `#/aula/${a1.id}` },
+    { ok: concluidas >= 2 || Boolean(a2 && a2.id !== a1.id && S.licoes[a2.id]?.concluidaEm), titulo: `Explore outra matéria: ${a2?.titulo || 'Direito Constitucional'}`, detalhe: `Você já concluiu ${concluidas} de ${listaAulas.length} aulas da sua trilha.`, href: `#/aula/${a2.id}` },
     { ok: S.tentativas.length >= 10, titulo: 'Responda 10 questões', detalhe: `Você já respondeu ${Math.min(S.tentativas.length, 10)} de 10.`, href: '#/questoes' },
     { ok: S.notas.length >= 1, titulo: 'Escreva sua primeira nota', detalhe: 'Explicar com suas palavras ajuda a fixar.', href: '#/caderno?aba=notas' },
   ];
@@ -518,7 +527,7 @@ function primeirosPassos() {
 
 function viewHoje() {
   const d = hoje();
-  const rec = recomendar({ estado: S, licoes: LICOES, discursivas: DISCURSIVAS, hoje: d, fase: { minutos: 60 } });
+  const rec = recomendar({ estado: S, licoes: LICOES, aulas: aulasAtivas(), discursivas: DISCURSIVAS, hoje: d, fase: { minutos: 60 } });
   const due = vencidos(S.revisoes, d);
   const ultimaAtividade = [S.sessoes.at(-1)?.data, S.tentativas.at(-1)?.data].filter(Boolean).sort().at(-1);
   const ausencia = ultimaAtividade ? diffDays(ultimaAtividade, d) : 0;
@@ -1904,7 +1913,7 @@ function viewRevisoes() {
   ctl.adiar = (el) => { S.revisoes[el.dataset.skill] = adiar(S.revisoes[el.dataset.skill], addDays(d, 1)); salvar('Revisão adiada para amanhã. Adiar não conta como revisão feita.'); render(); };
   return `<h1>Revisões</h1>
   <p class="muted">Recuperar da memória, em intervalos crescentes, a partir da data em que você realmente estudou.</p>
-  ${itens.length === 0 ? `<div class="card"><h2 style="margin-top:0">Nenhuma revisão ainda</h2><p>As revisões aparecem depois que você conclui uma microlição. Nada é agendado sem estudo registrado.</p><a class="btn primary" href="#/hoje">Ir para Hoje</a></div>` : `
+  ${itens.length === 0 ? `<div class="card"><h2 style="margin-top:0">Nenhuma revisão ainda</h2><p>As revisões aparecem depois que você conclui uma aula ou microlição. Nada é agendado sem estudo registrado.</p><a class="btn primary" href="#/hoje">Ir para Hoje</a></div>` : `
   ${due.length ? `<a class="btn primary block" href="#/revisao">Começar ${due.length} revisão(ões)</a><p></p>` : `<p class="info-box">Nenhuma revisão vencida hoje. Próxima: ${fmtDate(itens[0].vence)} (${relativeLabel(itens[0].vence, d)}).</p>`}
   <ul class="clean card list">${itens.map((r) => `<li>
     <div class="split"><strong>${esc(skillNome(r.skill))}</strong>${r.vence <= d ? '<span class="tag info">Para hoje</span>' : `<span class="tag">${relativeLabel(r.vence, d)}</span>`}</div>
@@ -2059,8 +2068,9 @@ function finalizarSimulado(sim, d) {
     // Erro em simulado antecipa a revisão da habilidade (se houver estudo registrado). Acerto não avança estágio.
     if (!t.correta && S.revisoes[q.skill]) S.revisoes[q.skill] = { ...S.revisoes[q.skill], estagio: 0, vence: addDays(d, 1), historico: [...S.revisoes[q.skill].historico, { data: d, tipo: 'erro_simulado' }] };
   }
-  const resp = sim.questoes.map((qid) => ({ disciplina: questao(qid).disciplina, correta: S.tentativas.find((t) => t.id === tids[qid]).correta }));
-  const p = pontuar(DISCIPLINAS, resp, { modo: sim.tipo === 'espelho' ? 'integral' : 'parcial' });
+  const resp = sim.questoes.map((qid) => { const qq = questao(qid); return { disciplina: qq.disciplina, topico: qq.topico, correta: S.tentativas.find((t) => t.id === tids[qid]).correta }; });
+  const matrizSim = sim.tipo === 'desafio-oficial' || sim.tipo === 'espelho' ? DISCIPLINAS : disciplinasAtivas();
+  const p = pontuar(matrizSim, resp, { modo: sim.tipo === 'espelho' ? 'integral' : 'parcial' });
   const acertos = resp.filter((r) => r.correta).length;
   sim.tentativas = tids;
   sim.resultado = { pontos: p.pontos, max: p.max, acertos, novas: sim.questoes.filter((qid) => S.tentativas.find((t) => t.id === tids[qid]).nova).length, porDisciplina: p.porDisciplina };
@@ -2077,8 +2087,9 @@ function viewResultadoSimulado(id) {
   ligarCausa(liberarContinuar);
   ctl.encerrar = () => { location.hash = '#/encerrado'; };
   const r = sim.resultado;
-  const por = r.porDisciplina || pontuar(DISCIPLINAS, sim.questoes.map((qid) => ({ disciplina: questao(qid).disciplina, correta: S.tentativas.find((t) => t.id === sim.tentativas[qid])?.correta }))).porDisciplina;
-  const linhas = DISCIPLINAS.filter((dd) => por[dd.id]?.total).map((dd) => { const x = por[dd.id]; return `<tr><td>${esc(dd.nome)}</td><td class="num">${x.acertos}/${x.total}</td><td class="num">${x.pontos}/${x.max}</td></tr>`; }).join('');
+  const matrizRes = sim.tipo === 'desafio-oficial' || sim.tipo === 'espelho' ? DISCIPLINAS : disciplinasAtivas();
+  const por = r.porDisciplina || pontuar(matrizRes, sim.questoes.map((qid) => { const qq = questao(qid); return { disciplina: qq.disciplina, topico: qq.topico, correta: S.tentativas.find((t) => t.id === sim.tentativas[qid])?.correta }; })).porDisciplina;
+  const linhas = Object.entries(por).filter(([, x]) => x?.total).map(([, x]) => `<tr><td>${esc(x.nome)}</td><td class="num">${x.acertos}/${x.total}</td><td class="num">${x.pontos}/${x.max}</td></tr>`).join('');
   return `<div class="sessao-top"><a class="btn small" href="#/simulados">Sair</a><span class="etapa">Resultado</span></div>
     <div class="kicker">${ROTULO_SIM[sim.tipo] || 'Simulado'}</div><h1>Resultado</h1>
     <div class="card destaque"><div class="display" style="font-size:2.4rem;margin:0">${r.pontos} <span class="muted" style="font-size:1.2rem">de ${r.max} pontos</span></div>
@@ -2100,25 +2111,30 @@ function viewHistorico() { location.hash = '#/simulados/espelho'; return ''; }
 let filaBanco = null; // { disc, ids, idx, tid }
 function viewQuestoes() {
   const qs = todasQuestoes();
+  const discs = disciplinasAtivas();
   const feitas = (lista) => lista.filter((q) => S.tentativas.some((t) => t.questao === q.id)).length;
   return `<p style="margin:0 0 .6rem"><a href="#/simulados" class="btn ghost small" style="padding-left:0">← Simulados</a></p>
   <h1>Banco de questões</h1>
   <p class="muted">Responda e veja na hora o comentário de cada alternativa, com um jeito simples de entender o assunto.</p>
   <a class="card materia destaque" href="#/questoes/praticar?d=todas"><span class="topo"><span class="kicker">Todas as matérias</span><span class="pct num">${feitas(qs)}/${qs.length} feitas</span></span><span class="nome">Praticar misturado</span></a>
   ${PROVAS.filter((pp) => pp.espelho === 'disponivel').map((pp) => { const l = qs.filter((q) => q.origem?.prova === pp.id); return `<a class="card materia" href="#/questoes/praticar?p=${pp.id}"><span class="topo"><span class="kicker">Espelho · ${esc(pp.banca)} ${pp.ano}</span><span class="pct num">${feitas(l)}/${l.length} feitas</span></span><span class="nome">${esc(pp.rotulo || pp.orgao)} · ${esc(pp.cargo.split(' — ').length > 1 && !pp.rotulo ? pp.cargo.split(' — ').pop() : pp.cargo.split(' (')[0].replace(' — Prova 1', '').replace(' — Prova 2', ''))}</span></a>`; }).join('')}
-  ${DISCIPLINAS.map((dd) => { const l = qs.filter((q) => q.disciplina === dd.id); if (!l.length) return ''; return `<a class="card materia" href="#/questoes/praticar?d=${dd.id}"><span class="topo"><span class="kicker">${dd.grupo === 'Específicos' ? 'Específica' : 'Geral'} · peso ${dd.peso}</span><span class="pct num">${feitas(l)}/${l.length} feitas</span></span><span class="nome">${esc(dd.nome)}</span></a>`; }).join('')}
+  ${discs.map((dd) => { const l = questoesDaDiscAtiva(dd); if (!l.length) return ''; return `<a class="card materia" href="#/questoes/praticar?d=${dd.id}"><span class="topo"><span class="kicker">${dd.grupo === 'Específicos' ? 'Específica' : 'Geral'} · peso ${dd.peso}</span><span class="pct num">${feitas(l)}/${l.length} feitas</span></span><span class="nome">${esc(dd.nome)}</span></a>`; }).join('')}
   <p class="nota-rodape">${ICO.info}<span>Questões autorais. As do tipo “espelho” seguem o assunto de uma questão real e indicam a prova de origem.</span></p>`;
 }
 
 function viewPraticar(disc) {
   if (!filaBanco || filaBanco.disc !== disc) {
     const ultimo = (id) => S.tentativas.filter((t) => t.questao === id).at(-1)?.quando || '';
-    const lista = todasQuestoes().filter((q) => disc === 'todas' || (disc.startsWith('prova:') ? q.origem?.prova === disc.slice(6) : disc.startsWith('topico:') ? q.topico === disc.slice(7) : q.disciplina === disc)).sort((a, b) => ultimo(a.id).localeCompare(ultimo(b.id)));
+    const dObj = !disc.startsWith('prova:') && !disc.startsWith('topico:') && disc !== 'todas' ? disciplinaAtiva(disc) : null;
+    const lista = (dObj
+      ? questoesDaDiscAtiva(dObj)
+      : todasQuestoes().filter((q) => disc === 'todas' || (disc.startsWith('prova:') ? q.origem?.prova === disc.slice(6) : q.topico === disc.slice(7)))
+    ).sort((a, b) => ultimo(a.id).localeCompare(ultimo(b.id)));
     filaBanco = { disc, ids: lista.slice(0, 10).map((q) => q.id), idx: 0, tid: null };
   }
   const f = filaBanco;
   ctl.sair = () => { filaBanco = null; location.hash = '#/questoes'; };
-  const nome = disc === 'todas' ? 'Todas as matérias' : disc.startsWith('prova:') ? rotuloProva(disc.slice(6)) : disc.startsWith('topico:') ? `${topico(disc.slice(7))?.titulo || disc.slice(7)}` : disciplina(disc)?.nome || disc;
+  const nome = disc === 'todas' ? 'Todas as matérias' : disc.startsWith('prova:') ? rotuloProva(disc.slice(6)) : disc.startsWith('topico:') ? `${topico(disc.slice(7))?.titulo || disc.slice(7)}` : disciplinaAtiva(disc)?.nome || disc;
   const topo = `<div class="sessao-top"><button class="btn small" data-act="sair">Pausar e sair</button><span class="etapa">${esc(nome)} · ${Math.min(f.idx + 1, f.ids.length)} de ${f.ids.length}</span></div>`;
   if (!f.ids.length) return `${topo}<h1>Sem questões</h1><p>Ainda não há questões desta matéria.</p>`;
   if (f.idx >= f.ids.length) {
@@ -2473,7 +2489,7 @@ function viewBoasVindas(passo) {
 // ---------- MAPA DE COBERTURA DO EDITAL ----------
 function viewCobertura() {
   const qs = todasQuestoes();
-  const linhas = DISCIPLINAS.map((d) => {
+  const linhas = disciplinasAtivas().map((d) => {
     const tops = d.topicos.map((t) => {
       const nA = aulasDoTopico(t.id).length; const nL = licoesDoTopico(t.id).length; const nQ = qs.filter((q) => q.topico === t.id).length;
       const estado = nA ? ['warn', 'Aula completa em revisão'] : nL ? ['ok', 'Microlição publicada · validação pendente'] : nQ ? ['info', 'Só questões · aula em produção'] : ['', 'Sem conteúdo · em pesquisa'];

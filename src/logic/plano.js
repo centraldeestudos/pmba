@@ -106,10 +106,17 @@ export function dominadas(s) {
   return ok;
 }
 
+const pertenceDisc = (d, item) => {
+  if (!d) return false;
+  if (d.topicos?.length && item.topico) return d.topicos.some((t) => t.id === item.topico);
+  if (d.fontesDisc?.length) return d.fontesDisc.includes(item.disciplina);
+  return item.disciplina === d.id;
+};
+
 export function progressoPorDisciplina(s, disciplinas, questoes) {
   const dom = dominadas(s);
   return disciplinas.map((d) => {
-    const qs = questoes.filter((q) => q.disciplina === d.id);
+    const qs = questoes.filter((q) => pertenceDisc(d, q));
     const feitas = qs.filter((q) => (s.tentativas || []).some((t) => t.questao === q.id)).length;
     const n = qs.filter((q) => dom.has(q.id)).length;
     return { id: d.id, nome: d.nome, total: qs.length, dominadas: n, feitas, pct: qs.length ? Math.round((n / qs.length) * 100) : 0 };
@@ -120,12 +127,12 @@ export function progressoPorDisciplina(s, disciplinas, questoes) {
 // A próxima do ciclo é a que está mais abaixo da sua fatia nas últimas 4 semanas.
 export function proximaDoCiclo(s, disciplinas, hoje) {
   const desde = addDays(hoje, -27);
-  const total = disciplinas.reduce((a, d) => a + d.questoes * d.peso, 0);
+  const total = Math.max(1, disciplinas.reduce((a, d) => a + d.questoes * d.peso, 0));
   const recentes = (s.tentativas || []).filter((t) => t.data >= desde);
   const n = recentes.length;
   const linhas = disciplinas.map((d) => {
     const alvo = (d.questoes * d.peso) / total;
-    const feitas = recentes.filter((t) => t.disciplina === d.id).length;
+    const feitas = recentes.filter((t) => pertenceDisc(d, t)).length;
     const real = n ? feitas / n : 0;
     return { id: d.id, nome: d.nome, alvo, real, feitas, falta: alvo - real };
   });
