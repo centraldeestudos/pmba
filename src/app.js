@@ -157,6 +157,7 @@ function render() {
   const foco = Boolean(tipo) || partes[0] === 'boas-vindas';
   document.querySelector('.app').classList.toggle('foco', foco);
   renderChrome(partes[0]);
+  contarVisita();
   $main.innerHTML = (simulada ? `<p class="aviso">Data simulada para teste: ${fmtDate(hoje())}. Remova “?hoje=” do endereço para usar a data real.</p>` : '') + html;
   const alvo = focarApos && document.getElementById(focarApos);
   focarApos = null;
@@ -230,6 +231,16 @@ document.addEventListener('input', (e) => {
   if (el && ctl[el.dataset.input]) ctl[el.dataset.input](el, e);
 });
 window.addEventListener('hashchange', render);
+// GoatCounter: sem cookies; só a primeira parte da rota é contada, nunca ids, respostas ou #migrar=. Em localhost ele não conta.
+let ultimaContada = null;
+function contarVisita() {
+  const seg = location.hash.replace(/^#\/?/, '').split(/[/?=&]/)[0].toLowerCase();
+  const caminho = !seg || seg.startsWith('migrar') || !/^[a-z-]{1,24}$/.test(seg) ? '/pmba/' : `/pmba/#/${seg}`;
+  if (caminho === ultimaContada || !window.goatcounter?.count) return;
+  ultimaContada = caminho;
+  try { window.goatcounter.count({ path: caminho, title: caminho.replace('/pmba/', 'PMBA ') }); } catch { /* bloqueado: tudo bem */ }
+}
+window.addEventListener('gc-pronto', () => { ultimaContada = null; contarVisita(); });
 
 // ---------- componentes ----------
 function statusTag(status) {
@@ -2516,9 +2527,10 @@ function viewPrivacidade() {
   <section class="card"><h2 style="margin-top:0">O que fica no seu aparelho</h2><ul>
     <li>Perfil (nome, foto, objetivo, data da prova), respostas, notas, revisões e simulados ficam no armazenamento do navegador deste aparelho, separados por perfil.</li>
     <li>A foto é reduzida no próprio aparelho antes de ser guardada.</li>
-    <li>A Central não tem servidor próprio, contas online, anúncios nem rastreamento de uso.</li></ul></section>
+    <li>A Central não tem servidor próprio, contas online, nem anúncios.</li></ul></section>
   <section class="card"><h2 style="margin-top:0">O que sai do aparelho</h2><ul>
     <li><b>Opinião:</b> só quando você escolhe enviar pelo WhatsApp ou copiar o texto.</li>
+    <li><b>Contagem de visitas (GoatCounter):</b> conta quantas pessoas abrem o app e quais telas (só o nome da tela, como “aula” ou “simulados”; nunca respostas, notas ou progresso). Não usa cookies nem identifica você; o GoatCounter recebe dados técnicos da conexão (endereço IP, navegador, tamanho da tela, país) e não guarda o IP. O painel é privado, visto só pelo responsável pela Central.</li>
     <li><b>Hospedagem e fontes:</b> o app é servido pelo GitHub Pages e carrega as fontes do Google Fonts. Esses serviços recebem dados técnicos da conexão (como o endereço IP), conforme as políticas deles.</li></ul></section>
   <section class="card"><h2 style="margin-top:0">Seu controle</h2><p style="margin:0">Em Ajustes, você exporta um backup, importa e apaga os dados do perfil. Limpar os dados do navegador também apaga tudo.</p></section>`;
 }
