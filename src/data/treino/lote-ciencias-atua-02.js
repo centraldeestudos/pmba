@@ -259,7 +259,7 @@ export default questoesFCC('ATUA', 'pmba-atua-l02', [
     ['a eliminação total de crimes.', 'Exagero.'],
     ['a dispensa de qualquer controle legal.', 'Exige controle.'],
     ['a melhora automática da privacidade.', 'Pode reduzir a privacidade.']],
-  ['ATUA-03', 'O big data refere-se',
+  ['ATUA-03', 'No debate sobre os efeitos das TICs, a expressão big data designa',
     'A grandes volumes de dados, gerados em alta velocidade e variedade, analisados para identificar padrões.',
     'a grandes volumes de dados analisados para identificar padrões.',
     ['a um computador de grande tamanho físico.', 'Não é o sentido.'],
