@@ -3,7 +3,11 @@
 import { LOTE_GERAIS_PORT_01 } from './lote-gerais-port-01.js';
 import { LOTE_GERAIS_PORT_02 } from './lote-gerais-port-02.js';
 import { LOTE_GERAIS_PORT_03 } from './lote-gerais-port-03.js';
+import { LOTE_GERAIS_PORT_04 } from './lote-gerais-port-04.js';
+import { LOTE_GERAIS_PORT_05 } from './lote-gerais-port-05.js';
+import { LOTE_GERAIS_PORT_06 } from './lote-gerais-port-06.js';
 
 export const LOTES_GERAIS = [
   ...LOTE_GERAIS_PORT_01, ...LOTE_GERAIS_PORT_02, ...LOTE_GERAIS_PORT_03,
+  ...LOTE_GERAIS_PORT_04, ...LOTE_GERAIS_PORT_05, ...LOTE_GERAIS_PORT_06,
 ];
