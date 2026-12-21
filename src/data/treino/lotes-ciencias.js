@@ -16,6 +16,7 @@ import geog06 from './lote-ciencias-geog-06.js';
 import geog07 from './lote-ciencias-geog-07.js';
 import atua01 from './lote-ciencias-atua-01.js';
 import atua02 from './lote-ciencias-atua-02.js';
+import atua03 from './lote-ciencias-atua-03.js';
 
 export const LOTES_CIENCIAS = [
   ...hist01,
@@ -34,4 +35,5 @@ export const LOTES_CIENCIAS = [
   ...geog07,
   ...atua01,
   ...atua02,
+  ...atua03,
 ];
