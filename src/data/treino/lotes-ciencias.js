@@ -28,6 +28,7 @@ import cnat05 from './lote-ciencias-cnat-05.js';
 import cgmed01 from './lote-ciencias-cgmed-01.js';
 import cgmed02 from './lote-ciencias-cgmed-02.js';
 import cgmed03 from './lote-ciencias-cgmed-03.js';
+import cgmed04 from './lote-ciencias-cgmed-04.js';
 
 export const LOTES_CIENCIAS = [
   ...hist01,
@@ -58,4 +59,5 @@ export const LOTES_CIENCIAS = [
   ...cgmed01,
   ...cgmed02,
   ...cgmed03,
+  ...cgmed04,
 ];
