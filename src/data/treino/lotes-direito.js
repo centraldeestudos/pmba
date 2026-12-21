@@ -37,6 +37,7 @@ import { LOTE_IGUA_03 } from './lote-direito-igua-03.js';
 import { LOTE_IGUA_04 } from './lote-direito-igua-04.js';
 import { LOTE_IGUA_05 } from './lote-direito-igua-05.js';
 import { LOTE_IGUA_06 } from './lote-direito-igua-06.js';
+import { LOTE_IGUA_07 } from './lote-direito-igua-07.js';
 import { LOTE_LSAU_01 } from './lote-direito-lsau-01.js';
 import { LOTE_LSAU_02 } from './lote-direito-lsau-02.js';
 import { LOTE_LSAU_03 } from './lote-direito-lsau-03.js';
@@ -45,4 +46,4 @@ import { LOTE_LSAU_05 } from './lote-direito-lsau-05.js';
 import { LOTE_LSAU_06 } from './lote-direito-lsau-06.js';
 import { LOTE_LSAU_07 } from './lote-direito-lsau-07.js';
 
-export const LOTES_DIREITO = [...LOTE_DADM_01, ...LOTE_DADM_02, ...LOTE_DADM_03, ...LOTE_DADM_04, ...LOTE_DADM_05, ...LOTE_DADM_06, ...LOTE_DCON_01, ...LOTE_DCON_02, ...LOTE_DCON_03, ...LOTE_DCON_04, ...LOTE_DCON_05, ...LOTE_DCON_06, ...LOTE_DHUM_01, ...LOTE_DHUM_02, ...LOTE_DHUM_03, ...LOTE_DHUM_04, ...LOTE_DHUM_05, ...LOTE_DHUM_06, ...LOTE_DPEN_01, ...LOTE_DPEN_02, ...LOTE_DPEN_03, ...LOTE_DPEN_04, ...LOTE_DPEN_05, ...LOTE_DPEN_06, ...LOTE_DPM_01, ...LOTE_DPM_02, ...LOTE_DPM_03, ...LOTE_DPM_04, ...LOTE_DPM_05, ...LOTE_DPM_06, ...LOTE_DPM_07, ...LOTE_IGUA_01, ...LOTE_IGUA_02, ...LOTE_IGUA_03, ...LOTE_IGUA_04, ...LOTE_IGUA_05, ...LOTE_IGUA_06, ...LOTE_LSAU_01, ...LOTE_LSAU_02, ...LOTE_LSAU_03, ...LOTE_LSAU_04, ...LOTE_LSAU_05, ...LOTE_LSAU_06, ...LOTE_LSAU_07];
+export const LOTES_DIREITO = [...LOTE_DADM_01, ...LOTE_DADM_02, ...LOTE_DADM_03, ...LOTE_DADM_04, ...LOTE_DADM_05, ...LOTE_DADM_06, ...LOTE_DCON_01, ...LOTE_DCON_02, ...LOTE_DCON_03, ...LOTE_DCON_04, ...LOTE_DCON_05, ...LOTE_DCON_06, ...LOTE_DHUM_01, ...LOTE_DHUM_02, ...LOTE_DHUM_03, ...LOTE_DHUM_04, ...LOTE_DHUM_05, ...LOTE_DHUM_06, ...LOTE_DPEN_01, ...LOTE_DPEN_02, ...LOTE_DPEN_03, ...LOTE_DPEN_04, ...LOTE_DPEN_05, ...LOTE_DPEN_06, ...LOTE_DPM_01, ...LOTE_DPM_02, ...LOTE_DPM_03, ...LOTE_DPM_04, ...LOTE_DPM_05, ...LOTE_DPM_06, ...LOTE_DPM_07, ...LOTE_IGUA_01, ...LOTE_IGUA_02, ...LOTE_IGUA_03, ...LOTE_IGUA_04, ...LOTE_IGUA_05, ...LOTE_IGUA_06, ...LOTE_IGUA_07, ...LOTE_LSAU_01, ...LOTE_LSAU_02, ...LOTE_LSAU_03, ...LOTE_LSAU_04, ...LOTE_LSAU_05, ...LOTE_LSAU_06, ...LOTE_LSAU_07];
