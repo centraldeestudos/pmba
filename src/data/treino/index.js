@@ -1,8 +1,12 @@
 // Banco de treino da PMBA: questões de 5 alternativas no estilo FCC (formato em fcc.js). Autorais, em revisão.
 import { TREINO_DCON, TREINO_DHUM, TREINO_DADM, TREINO_DPEN, TREINO_DPM, TREINO_IGUA } from './direito.js';
 import { TREINO_PORT, TREINO_ING, TREINO_MAT, TREINO_INFO, TREINO_HIST, TREINO_GEOG, TREINO_ATUA, TREINO_CNAT, TREINO_CGMED, TREINO_LSAU } from './gerais.js';
+import { LOTES_DIREITO } from './lotes-direito.js';
+import { LOTES_GERAIS } from './lotes-gerais.js';
+import { LOTES_CIENCIAS } from './lotes-ciencias.js';
 
 export const QUESTOES_TREINO = [
   ...TREINO_PORT, ...TREINO_ING, ...TREINO_MAT, ...TREINO_INFO, ...TREINO_HIST, ...TREINO_GEOG, ...TREINO_ATUA, ...TREINO_CNAT,
   ...TREINO_DCON, ...TREINO_DHUM, ...TREINO_DADM, ...TREINO_DPEN, ...TREINO_DPM, ...TREINO_IGUA, ...TREINO_CGMED, ...TREINO_LSAU,
+  ...LOTES_DIREITO, ...LOTES_GERAIS, ...LOTES_CIENCIAS,
 ];
