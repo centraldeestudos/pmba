@@ -9,7 +9,8 @@ import { LOTE_DHUM_02 } from './lote-direito-dhum-02.js';
 import { LOTE_DPEN_01 } from './lote-direito-dpen-01.js';
 import { LOTE_DPEN_02 } from './lote-direito-dpen-02.js';
 import { LOTE_DPM_01 } from './lote-direito-dpm-01.js';
+import { LOTE_DPM_02 } from './lote-direito-dpm-02.js';
 import { LOTE_IGUA_01 } from './lote-direito-igua-01.js';
 import { LOTE_LSAU_01 } from './lote-direito-lsau-01.js';
 
-export const LOTES_DIREITO = [...LOTE_DADM_01, ...LOTE_DADM_02, ...LOTE_DCON_01, ...LOTE_DCON_02, ...LOTE_DHUM_01, ...LOTE_DHUM_02, ...LOTE_DPEN_01, ...LOTE_DPEN_02, ...LOTE_DPM_01, ...LOTE_IGUA_01, ...LOTE_LSAU_01];
+export const LOTES_DIREITO = [...LOTE_DADM_01, ...LOTE_DADM_02, ...LOTE_DCON_01, ...LOTE_DCON_02, ...LOTE_DHUM_01, ...LOTE_DHUM_02, ...LOTE_DPEN_01, ...LOTE_DPEN_02, ...LOTE_DPM_01, ...LOTE_DPM_02, ...LOTE_IGUA_01, ...LOTE_LSAU_01];
