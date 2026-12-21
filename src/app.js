@@ -14,6 +14,7 @@ import { audioDaCamada } from './logic/narracao.js';
 import { personagemSVG, personagemDaPosicao, TURMA } from './logic/turma.js';
 import { animarTurma } from './logic/boneco.js';
 import * as jg from './logic/jogo.js';
+import { ponteSVG, temPonte } from './logic/esquema.js';
 import { labHTML, estadoLab, labClassificar, labSequenciar, labLimpar, labValor } from './logic/lab.js';
 import { marcarPegadinhas } from './data/pegadinhas.js';
 import { AULAS, AULAS_SOLDADO, QUESTOES_AULAS, aula as aulaPorId, aulasDoTopico } from './data/aulas.js';
@@ -2001,7 +2002,8 @@ function viewAula(id) {
 
   <section class="bloco" aria-labelledby="comp-t"><h2 id="comp-t" class="bloco-t">Comparação do dia a dia</h2>
     <p><b>Situação conhecida:</b> ${esc(a.analogia.situacao)} <b>Representa:</b> ${esc(a.analogia.conceito)}</p>
-    <div class="table-wrap"><table><thead><tr><th scope="col">Na situação</th><th scope="col">Na lógica</th></tr></thead><tbody>${a.analogia.correspondencias.map(([x, y]) => `<tr><td>${esc(x)}</td><td>${esc(y)}</td></tr>`).join('')}</tbody></table></div>
+    ${temPonte(a.analogia) ? `<figure class="ponte">${ponteSVG(a.analogia)}${ponteSVG(a.analogia, { estreito: true })}<figcaption class="small muted">Cada número liga o que você já conhece (no dia a dia) ao conceito da matéria.</figcaption></figure>` : ''}
+    <details class="ponte-tab"${temPonte(a.analogia) ? '' : ' open'}><summary>Ver como tabela</summary><div class="table-wrap"><table><thead><tr><th scope="col">Na situação</th><th scope="col">Na lógica</th></tr></thead><tbody>${a.analogia.correspondencias.map(([x, y]) => `<tr><td>${esc(x)}</td><td>${esc(y)}</td></tr>`).join('')}</tbody></table></div></details>
     <div class="limites"><b>Onde a comparação falha</b>${esc(a.analogia.limites)}</div>
   </section>
 
@@ -3426,7 +3428,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v13';
+const VERSAO_APP = 'v14';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash, `/${CURSO.id}/`);

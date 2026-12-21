@@ -1155,3 +1155,25 @@ body.modo-foco main .card { box-shadow: none; }
 :root[data-espaco="amplo"] body { line-height: 1.8; letter-spacing: .03em; word-spacing: .1em; }
 :root[data-espaco="amplo"] p, :root[data-espaco="amplo"] li { margin-bottom: .9em; }
 :root[data-letra="simples"] { --body: Verdana, "Segoe UI", Tahoma, system-ui, sans-serif; --display: Verdana, "Segoe UI", Tahoma, system-ui, sans-serif; }
+
+/* Item 19: ponte visual (SVG) da comparação do dia a dia */
+.ponte { margin: .8rem 0 .4rem; }
+.ponte-svg { width: 100%; height: auto; display: block; max-width: 720px; }
+.ponte-svg .pt-cab { font-family: var(--display); font-size: 13px; letter-spacing: .08em; fill: var(--muted); font-weight: 700; }
+.ponte-svg .pt-cx { stroke-width: 1.5; }
+.ponte-svg .pt-e { fill: var(--surface-2); stroke: var(--line); }
+.ponte-svg .pt-d { fill: var(--bg); stroke: var(--accent); }
+.ponte-svg .pt-txt { font-family: var(--body); font-size: 15px; }
+.ponte-svg .pt-te { fill: var(--text-2); }
+.ponte-svg .pt-td { fill: var(--text); font-weight: 600; }
+.ponte-svg .pt-linha { stroke: var(--accent); stroke-width: 2; fill: none; stroke-dasharray: 5 4; }
+.ponte-svg .pt-ponta { fill: var(--accent); }
+.ponte-svg .pt-num { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+.ponte-svg .pt-n { fill: var(--text); font-family: var(--display); font-size: 13px; font-weight: 700; }
+.ponte-svg .pt-par { animation: pt-entra .45s ease both; animation-delay: calc(var(--i) * 120ms); }
+@keyframes pt-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ponte-svg .pt-par { animation: none; } }
+.ponte-tab { margin-top: .3rem; }
+.ponte-tab summary { cursor: pointer; font-size: .9rem; color: var(--text-2); }
+.ponte-estreita { display: none; max-width: 420px; }
+@media (max-width: 620px) { .ponte-larga { display: none; } .ponte-estreita { display: block; } }
