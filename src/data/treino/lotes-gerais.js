@@ -17,6 +17,7 @@ import { LOTE_GERAIS_MAT_02 } from './lote-gerais-mat-02.js';
 import { LOTE_GERAIS_MAT_03 } from './lote-gerais-mat-03.js';
 import { LOTE_GERAIS_MAT_04 } from './lote-gerais-mat-04.js';
 import { LOTE_GERAIS_MAT_05 } from './lote-gerais-mat-05.js';
+import { LOTE_GERAIS_INFO_01 } from './lote-gerais-info-01.js';
 
 export const LOTES_GERAIS = [
   ...LOTE_GERAIS_PORT_01, ...LOTE_GERAIS_PORT_02, ...LOTE_GERAIS_PORT_03,
@@ -25,4 +26,5 @@ export const LOTES_GERAIS = [
   ...LOTE_GERAIS_ING_04, ...LOTE_GERAIS_ING_05, ...LOTE_GERAIS_ING_06,
   ...LOTE_GERAIS_MAT_01, ...LOTE_GERAIS_MAT_02, ...LOTE_GERAIS_MAT_03, ...LOTE_GERAIS_MAT_04,
   ...LOTE_GERAIS_MAT_05,
+  ...LOTE_GERAIS_INFO_01,
 ];
