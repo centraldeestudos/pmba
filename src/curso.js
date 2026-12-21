@@ -5,6 +5,7 @@ export const CURSO = {
   sigla: 'PMBA',                   // aparece no topo: "Curso: PMBA · cargo"
   cargo: 'Soldado',
   orgao: 'a Polícia Militar da Bahia',                   // usado no aviso "sem vínculo com ..."
+  banca: 'FCC',                   // banca de referência do estilo das questões: usada no tutor
   edital: 'Matriz do edital', // rótulo curto da matriz em uso: sem ano e sem "antigo"
   fuso: 'America/Bahia',                // fuso usado para "hoje" e para a saudação
 };

@@ -60,18 +60,6 @@ test('turma: cada personagem tem nome acessível, imagem própria e uma tarefa a
   }
 });
 
-test('poses da turma: cada pose do mapa tem arquivo, e todo personagem tem ao menos costas e correndo', async () => {
-  const { POSES } = await import('../src/data/poses-turma.js');
-  for (const id of Object.keys(TURMA)) {
-    assert.ok(POSES[id], `${id} sem poses`);
-    for (const p of ['costas', 'correndo']) assert.ok(POSES[id][p], `${id} sem ${p}`);
-    for (const [p, d] of Object.entries(POSES[id])) {
-      assert.ok(existsSync(new URL(`../turma/poses/${id}-${p}.webp`, import.meta.url)), `${id}-${p}.webp ausente`);
-      assert.ok(d.e > 0.5 && d.e < 1.3 && ['d', 'e', 'f'].includes(d.o), `${id}-${p} com dados estranhos`);
-    }
-  }
-});
-
 test('animações da turma: cada uma tem arquivo e dados de alinhamento coerentes', async () => {
   const { ANIM } = await import('../src/data/animacoes-turma.js');
   for (const [id, movs] of Object.entries(ANIM)) {

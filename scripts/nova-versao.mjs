@@ -22,4 +22,6 @@ sw = sw.replace(/-v\d+`;/, `-v${n}\`;`).replace(/const SHELL = \[[\s\S]*?\];/, `
 writeFileSync(join(RAIZ, 'sw.js'), sw);
 const idx = readFileSync(join(RAIZ, 'index.html'), 'utf8').replace(/\?v=\d+/g, `?v=${n}`);
 writeFileSync(join(RAIZ, 'index.html'), idx);
+const app = readFileSync(join(RAIZ, 'src/app.js'), 'utf8').replace(/const VERSAO_APP = 'v\d+'/, `const VERSAO_APP = 'v${n}'`);
+writeFileSync(join(RAIZ, 'src/app.js'), app);
 console.log(`Versão ${n}: ${arquivos.length} arquivos no modo offline.`);

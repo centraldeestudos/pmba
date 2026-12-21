@@ -43,12 +43,19 @@ export function maiorOfensiva(s) {
 
 // XP premia prática e acerto demonstrado, não tempo de tela.
 export const XP = { acertoNova: 10, acertoRepetida: 5, tentativa: 1, licao: 20, revisao: 5 };
+const SO_ACERTO = ['personagem', 'bau'];
 export function xpTotal(s) {
+  // XP em dobro nos dias em que o aluno abriu um baú (s.xpDobro); vale só para o que foi ganho naquele dia.
+  const dobro = new Set(s.xpDobro || []);
+  const m = (d) => (d && dobro.has(String(d).slice(0, 10)) ? 2 : 1);
   let xp = 0;
-  for (const t of s.tentativas || []) xp += t.correta ? (t.nova ? XP.acertoNova : XP.acertoRepetida) : XP.tentativa;
-  xp += Object.values(s.licoes || {}).filter((l) => l.concluidaEm).length * XP.licao;
-  for (const r of Object.values(s.revisoes || {})) xp += (r.historico || []).filter((h) => h.tipo === 'revisao').length * XP.revisao;
-  for (const b of s.bonus || []) xp += b.xp || 0; // baús, perguntas relâmpago e desafios de pares
+  for (const t of s.tentativas || []) {
+    const so = SO_ACERTO.includes(t.contexto); // rodadas da turma e desafio do baú: XP só dos acertos
+    xp += (t.correta ? (t.nova ? XP.acertoNova : XP.acertoRepetida) : so ? 0 : XP.tentativa) * m(t.data);
+  }
+  for (const l of Object.values(s.licoes || {})) if (l.concluidaEm) xp += XP.licao * m(l.concluidaEm);
+  for (const r of Object.values(s.revisoes || {})) for (const h of r.historico || []) if (h.tipo === 'revisao') xp += XP.revisao * m(h.data);
+  for (const b of s.bonus || []) xp += (b.xp || 0) * m(b.data); // baús, desafios de pares
   return xp;
 }
 
@@ -125,17 +132,40 @@ export function progressoPorDisciplina(s, disciplinas, questoes) {
 
 // Ciclo de matérias: cada disciplina tem uma fatia proporcional ao seu valor na prova (questões × peso).
 // A próxima do ciclo é a que está mais abaixo da sua fatia nas últimas 4 semanas.
+// Com o diagnóstico aplicado, a fatia vem da grade do aluno (diagnostico.js).
 export function proximaDoCiclo(s, disciplinas, hoje) {
   const desde = addDays(hoje, -27);
   const total = Math.max(1, disciplinas.reduce((a, d) => a + d.questoes * d.peso, 0));
   const recentes = (s.tentativas || []).filter((t) => t.data >= desde);
   const n = recentes.length;
+  // Grade do diagnóstico (item 11), quando aplicada, substitui o valor da prova como fatia ideal.
+  const grade = s.diagnostico?.aplicado && Array.isArray(s.diagnostico.grade) ? new Map(s.diagnostico.grade.map((g) => [g.id, g.fatia])) : null;
   const linhas = disciplinas.map((d) => {
-    const alvo = (d.questoes * d.peso) / total;
+    const alvo = grade ? (grade.get(d.id) ?? 0) : (d.questoes * d.peso) / total;
     const feitas = recentes.filter((t) => pertenceDisc(d, t)).length;
     const real = n ? feitas / n : 0;
     return { id: d.id, nome: d.nome, alvo, real, feitas, falta: alvo - real };
   });
   const ordem = [...linhas].sort((a, b) => b.falta - a.falta || b.alvo - a.alvo);
-  return { proxima: ordem[0], linhas, amostra: n };
+  return { proxima: ordem[0], linhas, amostra: n, grade: Boolean(grade) };
+}
+
+// Contagem regressiva da prova (item 15): dias, semanas, fase da preparação e o que priorizar.
+// inicio: primeiro dia de estudo registrado (para a barra "tempo de preparação já usado").
+export function contagemProva(dataProva, hoje, inicio = null) {
+  if (!dataProva) return null;
+  const dias = diffDays(hoje, dataProva);
+  if (dias < 0) return { dias, fase: 'passou', titulo: 'A data da prova já passou', dica: 'Atualize a data quando sair o novo edital.' };
+  const fase = dias === 0 ? 'hoje' : dias === 1 ? 'amanha' : dias <= 7 ? 'semana' : dias <= 30 ? 'mes' : dias <= 90 ? 'trimestre' : 'longe';
+  const DICAS = {
+    hoje: 'Boa prova! Nada de conteúdo novo: leia só os resumos de véspera que já conhece, coma bem e chegue cedo.',
+    amanha: 'Véspera: revise os resumos de véspera, separe documentos e caneta e durma cedo. Sem maratona de questões.',
+    semana: 'Reta final: resumos de véspera, flashcards e revisões. Um simulado curto no máximo; nada de assunto novo.',
+    mes: 'Último mês: um simulado completo por semana, revise os erros e reforce as matérias que mais tiram pontos.',
+    trimestre: 'Fase de consolidação: siga o ciclo, faça questões todos os dias e um simulado completo a cada 15 dias.',
+    longe: 'Fase de base: siga o ciclo de estudos, aprenda a teoria e resolva questões de cada assunto estudado.',
+  };
+  const total = inicio && inicio < dataProva ? diffDays(inicio, dataProva) : null;
+  const pct = total ? Math.max(0, Math.min(100, Math.round(((total - dias) / total) * 100))) : null;
+  return { dias, semanas: Math.floor(dias / 7), fase, dica: DICAS[fase], pctTempo: pct };
 }

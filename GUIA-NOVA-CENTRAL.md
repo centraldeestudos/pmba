@@ -104,3 +104,20 @@ git push
 Em 1–2 minutos o site atualiza. Confira abrindo o endereço (no celular, feche e abra o app para pegar a versão nova).
 A página inicial https://centraldeestudos.github.io/ lista todas as centrais. Quando esta sair de "em construção",
 avise a pessoa responsável para atualizar a lista (arquivo `index.html` do repositório `centraldeestudos.github.io`).
+
+## Rodadas da turma, baús e Modo Pegadinha (motor v70, vindo da SEFAZ)
+- Tocar num personagem da trilha abre 5 questões dos tópicos vizinhos (src/logic/jogo.js: escolherQuestoes). Embaixo dele ficam 5 estrelinhas (amarela = acerto, branca = erro ou sem resposta), guardadas em S.rodadas. As respostas viram tentativas com contexto 'personagem'; o XP vem só dos acertos (plano.xpTotal).
+- O baú abre depois de um desafio de 3 questões (contexto 'bau') e liga XP em dobro naquele dia (S.xpDobro).
+- Modo Pegadinha (Simulados): usa as questões com `pegadinha: true`. Marque só as que têm armadilha clássica de banca e explique-a em `armadilha: '...'` (ou em src/data/pegadinhas.js). Pelo menos 5 para o modo fazer sentido.
+
+## Motor v116 (atualizado em 20/12/2026, vindo da SEFAZ)
+Todo curso novo já nasce com: ciclo de estudos, diagnóstico de entrada com grade, flashcards, "Por que errei?", simulado completo com relógio e relatório de perdas, resumo de véspera, busca, modo foco, contagem regressiva no Hoje, tema por horário, lembrete, botão Avaliar, contagem de visitas, tutor (ChatGPT ou Claude em outra aba) e a turma com movimentos reais.
+
+O que preencher além do edital e das aulas:
+- `src/curso.js`: inclua `banca` (estilo das questões; o tutor usa esse nome).
+- `src/data/treino/`: banco de questões por assunto (meta: 30 por assunto). O diagnóstico e o simulado completo precisam de questões em todas as matérias.
+- `src/data/vespera/`: resumo de uma página por assunto.
+- `src/data/tutor-config.js`: deixe `TUTOR_URL` vazio. O tutor dentro do app só liga quando o dono decidir.
+- `provas-originais/`: guarde aqui as provas e os gabaritos baixados. A pasta nunca é publicada.
+
+Antes de publicar, `npm test` precisa passar inteiro. Nada é "validado" sem revisor humano registrado.

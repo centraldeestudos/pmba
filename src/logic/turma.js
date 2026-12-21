@@ -2,7 +2,7 @@
 // Cada um fica “vivo” na tela mesmo com a página parada: respira, balança, dá um pulinho de vez em quando
 // e faz a sua tarefa (fumaça, pena escrevendo, engrenagem girando…), sempre de frente para o aluno.
 
-import { PROPORCAO } from '../data/poses-turma.js';
+import { PROPORCAO } from '../data/proporcao-turma.js';
 import { ANIM } from '../data/animacoes-turma.js';
 
 export const TURMA = {
@@ -34,13 +34,14 @@ const TAREFAS = {
 
 // Mantém o nome usado pelo app: devolve o personagem pronto (imagem + tarefa animada).
 // `tamanho` segue a escala antiga (largura do desenho); a altura final é tamanho × 1,45.
-export function personagemSVG(id, { tamanho = 56, classe = '', rotulo = true } = {}) {
+export function personagemSVG(id, { tamanho = 56, classe = '', rotulo = true, mov: pedido = null } = {}) {
   if (!TURMA[id]) id = 'helena';
   const p = TURMA[id];
   const h = Math.round(tamanho * 1.45);
   const w = Math.round(h * (PROPORCAO[id] || 0.45));
   // Quem tem animação de verdade aparece só com ela (repete sem emenda); os outros usam a imagem parada + poses.
-  const mov = ANIM[id] && Object.keys(ANIM[id])[0];
+  // `mov` pede um movimento (ex.: 'pensar'); sem ele, ou se o personagem não tiver, usa o primeiro.
+  const mov = ANIM[id] && (pedido && ANIM[id][pedido] ? pedido : Object.keys(ANIM[id])[0]);
   const m = mov && ANIM[id][mov];
   const img = m ? `<img src="turma/anim/${id}-${mov}.webp" style="height:${m.e * 100}%;translate:${-m.cx * 100}% ${m.b * 100}%" alt="" draggable="false" decoding="async">`
     : `<img src="turma/${id}.webp" alt="" draggable="false" decoding="async">`;

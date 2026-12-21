@@ -3,6 +3,7 @@ import { CURSO } from '../curso.js';
 // Nada aqui inventa estudo: tudo nasce de ações registradas pelo aluno.
 import { planoPadrao, dominadas, ofensiva, maiorOfensiva, algumDiaBateuMeta } from './plano.js';
 import { novoItem, aplicarRevisao } from './srs.js';
+import { registrarErroCard, cardsDosErros } from './flashcards.js';
 
 export const VERSAO_ESTADO = 2;
 export const CAUSAS = {
@@ -21,7 +22,7 @@ export function estadoInicial() {
     trilhaAtiva: 'soldado', // 'soldado' | 'cfo-pm' | 'cfo-bm' | 'cfoa' | 'cfo-saude'
     bonusOficial: null, // lembrança local: { data, nota } (não é cupom válido)
     ultimoDesafioOficial: null, // { data, nota, acertos, total, passou }
-    ajustes: { fonte: 18, tema: 'sistema', movimento: 'sistema', vozVelocidade: 1 },
+    ajustes: { fonte: 18, tema: 'horario', movimento: 'sistema', vozVelocidade: 1 },
     perfil: { tipo: null, objetivo: null, dataProva: null, foto: null, cidade: '', bio: '' },
     plano: planoPadrao(),
     onboarding: { concluidoEm: null },
@@ -36,6 +37,9 @@ export function estadoInicial() {
     simulados: [], // { id, tipo, data, questoes, respostas, resultado }
     bonus: [], // { tipo: personagem|bau|pares|perfeito, id, xp, data }
     pares: {}, // aulaId → { venceu, perfeito, melhorTempo, jogadas }
+    flashcards: {}, // questão → card de revisão espaçada (ver flashcards.js)
+    diagnostico: null, // último diagnóstico de entrada e grade (ver diagnostico.js)
+    cicloEstudo: null, // ciclo de estudos em fila de sessões (ver ciclo.js)
   };
 }
 
@@ -51,6 +55,8 @@ export function migrar(s) {
     perfil: { ...base.perfil, ...(s.perfil || {}) },
     plano: { ...base.plano, ...(s.plano || {}) },
     onboarding: s.onboarding || (antigo ? { concluidoEm: 'migrado' } : base.onboarding),
+    // Perfis de antes dos flashcards: os erros já registrados viram cards (um por questão).
+    flashcards: s.flashcards && typeof s.flashcards === 'object' ? s.flashcards : cardsDosErros(s.erros || [], s.tentativas || []),
   };
 }
 
@@ -76,7 +82,10 @@ export function registrarTentativa(s, q, { escolha, confianca, duracaoMs, data, 
   const nova = !s.tentativas.some((t) => t.questao === q.id);
   const t = { id: uid('t'), questao: q.id, versaoQuestao: q.versao, skill: q.skill, disciplina: q.disciplina, topico: q.topico, escolha, correta, confianca, causa: null, duracaoMs, data, quando, contexto, nova };
   s.tentativas.push(t);
-  if (!correta) s.erros.push({ id: uid('e'), tentativa: t.id, questao: q.id, topico: q.topico, causa: null, correcao: '', data });
+  if (!correta) {
+    s.erros.push({ id: uid('e'), tentativa: t.id, questao: q.id, topico: q.topico, causa: null, correcao: '', data });
+    registrarErroCard(s.flashcards || (s.flashcards = {}), { questao: q.id, disciplina: q.disciplina, topico: q.topico, skill: q.skill }, data);
+  }
   return t;
 }
 

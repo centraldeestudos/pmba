@@ -15,10 +15,11 @@ export function recomendar({ estado, licoes = [], aulas = [], discursivas = [], 
     const erro = ts.find((t) => !t.correta);
     const chute = ts.find((t) => t.correta && t.confianca === 'chute');
     const VERBO = { confusao: 'confundiu', interpretacao: 'interpretou de outro modo', desconhecimento: 'ainda não conhecia', calculo: 'errou um cálculo em', tempo: 'ficou sem tempo em' };
-    const verbo = erro ? (VERBO[erro.causa] || 'errou') : chute ? 'acertou no chute' : null;
-    const motivo = verbo
-      ? `Recomendado porque você ${verbo} “${nome}” e a revisão está prevista para ${atraso > 0 ? fmtDate(top.vence) : 'hoje'}.`
-      : `Revisão de “${nome}” prevista para ${atraso > 0 ? fmtDate(top.vence) : 'hoje'} (estudo anterior em ${fmtDate(top.ultimoEstudo)}). Recuperar da memória fortalece a retenção.`;
+    const VERBO_MOTIVO = { nao_sabia: 'ainda não conhecia', atencao: 'errou por desatenção em', pegadinha: 'caiu numa pegadinha de' };
+    const verbo = erro ? (VERBO[erro.causa] || VERBO_MOTIVO[erro.motivo] || 'errou') : chute ? 'acertou no chute' : null;
+    let motivo;
+    if (verbo) motivo = `Recomendado porque você ${verbo} “${nome}” e a revisão está prevista para ${atraso > 0 ? fmtDate(top.vence) : 'hoje'}.`;
+    else motivo = `Revisão de “${nome}” prevista para ${atraso > 0 ? fmtDate(top.vence) : 'hoje'} (estudo anterior em ${fmtDate(top.ultimoEstudo)}). Recuperar da memória fortalece a retenção.`;
     opcoes.push({ tipo: 'revisao', titulo: due.length === 1 ? '1 revisão' : `${due.length} revisões`, minutos: Math.max(3, due.length * 3), motivo, href: '#/revisao' });
   }
 
