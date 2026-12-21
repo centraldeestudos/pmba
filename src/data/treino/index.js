@@ -1,5 +1,8 @@
-// Banco de treino. Para cada matéria, crie um arquivo (ex.: port-1.js):
-//   import { criarTreino } from './base.js'; const t = criarTreino('PORT');
-//   export const TREINO_PORT_1 = [t('tr-port01-1', 'PORT-01', 'enunciado', 'jeito simples', [['correta', 'comentário'], ['errada', 'comentário'], ...])];
-// e junte aqui.
-export const QUESTOES_TREINO = [];
+// Banco de treino da PMBA: questões de 5 alternativas no estilo FCC (formato em fcc.js). Autorais, em revisão.
+import { TREINO_DCON, TREINO_DHUM, TREINO_DADM, TREINO_DPEN, TREINO_DPM, TREINO_IGUA } from './direito.js';
+import { TREINO_PORT, TREINO_ING, TREINO_MAT, TREINO_INFO, TREINO_HIST, TREINO_GEOG, TREINO_ATUA, TREINO_CNAT, TREINO_CGMED, TREINO_LSAU } from './gerais.js';
+
+export const QUESTOES_TREINO = [
+  ...TREINO_PORT, ...TREINO_ING, ...TREINO_MAT, ...TREINO_INFO, ...TREINO_HIST, ...TREINO_GEOG, ...TREINO_ATUA, ...TREINO_CNAT,
+  ...TREINO_DCON, ...TREINO_DHUM, ...TREINO_DADM, ...TREINO_DPEN, ...TREINO_DPM, ...TREINO_IGUA, ...TREINO_CGMED, ...TREINO_LSAU,
+];
