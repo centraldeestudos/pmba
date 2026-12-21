@@ -87,11 +87,15 @@ function salvar(msg) {
 let toastT;
 function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3200); }
 
+const TITULO_BASE = document.title;
 function aplicarAjustes() {
   const a = S?.ajustes || { fonte: 18, tema: 'horario', movimento: 'sistema' };
   document.documentElement.style.setProperty('--fs', `${a.fonte}px`);
   document.documentElement.dataset.tema = temaEfetivo(a.tema);
   document.documentElement.dataset.movimento = a.movimento;
+  document.documentElement.dataset.contraste = a.contraste || 'normal';
+  document.documentElement.dataset.espaco = a.espaco || 'normal';
+  document.documentElement.dataset.letra = a.letra || 'padrao';
   configurarEfeitos({ sons: a.sons !== false, sonsBotoes: a.sonsBotoes === true, animacoes: a.comemoracoes !== false, reduzido: a.movimento === 'reduzido' || matchMedia('(prefers-reduced-motion: reduce)').matches });
 }
 
@@ -189,6 +193,8 @@ function render() {
     if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
     window.scrollTo(0, 0);
   }
+  const tituloTela = $main.querySelector('h1')?.textContent.trim();
+  document.title = tituloTela ? `${tituloTela} · ${TITULO_BASE}` : TITULO_BASE;
   ctl.depois?.();
   if (P && S?.onboarding?.concluidoEm) { marcarPontoDaRota(partes); if (partes[0] === 'hoje' && S.ajustes.passeioPendente) setTimeout(iniciarPasseio, 400); }
   let explodirId = null; try { explodirId = sessionStorage.getItem('cde:explodir'); } catch { /* */ }
@@ -3129,7 +3135,10 @@ function viewAjustes() {
     <p style="margin:.8rem 0 0"><a class="btn small" href="#/diagnostico">${S.diagnostico ? 'Ver ou refazer o diagnóstico' : 'Fazer o diagnóstico de entrada'}</a> <span class="hint">${S.diagnostico?.aplicado ? 'Seu ciclo segue a grade do diagnóstico.' : 'O diagnóstico sugere meta, dias e a fatia de cada matéria.'}</span></p></section>
 
   <section class="card"><h2 style="margin-top:0">Leitura</h2>
-    <fieldset><legend>Tamanho do texto</legend><div class="chips">${[16, 18, 20, 22, 24].map((v) => opt('fonte', v, `${v} px`, a.fonte)).join('')}</div></fieldset>
+    <fieldset><legend>Tamanho do texto</legend><div class="chips">${[16, 18, 20, 22, 24, 28, 32].map((v) => opt('fonte', v, `${v} px`, a.fonte)).join('')}</div></fieldset>
+    <fieldset><legend>Contraste</legend><div class="chips">${opt('contraste', 'normal', 'Normal', a.contraste || 'normal')}${opt('contraste', 'alto', 'Alto contraste', a.contraste || 'normal')}</div></fieldset>
+    <fieldset><legend>Espaço entre linhas e letras</legend><div class="chips">${opt('espaco', 'normal', 'Normal', a.espaco || 'normal')}${opt('espaco', 'amplo', 'Mais espaçado', a.espaco || 'normal')}</div></fieldset>
+    <fieldset><legend>Tipo de letra</legend><div class="chips">${opt('letra', 'padrao', 'Padrão do app', a.letra || 'padrao')}${opt('letra', 'simples', 'Letra simples e larga', a.letra || 'padrao')}</div><p class="hint">A letra simples ajuda quem tem dislexia ou cansa a vista com letra estreita.</p></fieldset>
     <fieldset><legend>Tema</legend><div class="chips">${opt('tema', 'horario', 'Automático (escuro das 18h às 6h)', a.tema)}${opt('tema', 'sistema', 'Do aparelho', a.tema)}${opt('tema', 'claro', 'Claro', a.tema)}${opt('tema', 'escuro', 'Escuro', a.tema)}</div></fieldset>
     <fieldset><legend>Movimento</legend><div class="chips">${opt('movimento', 'sistema', 'Do sistema', a.movimento)}${opt('movimento', 'reduzido', 'Sempre reduzido', a.movimento)}</div></fieldset>
     ${leitor ? `<label class="field" for="voz-sel">Voz do professor</label>
@@ -3417,7 +3426,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v11';
+const VERSAO_APP = 'v12';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash, `/${CURSO.id}/`);
