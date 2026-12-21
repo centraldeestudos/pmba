@@ -7,6 +7,8 @@ import hist04 from './lote-ciencias-hist-04.js';
 import hist05 from './lote-ciencias-hist-05.js';
 import hist06 from './lote-ciencias-hist-06.js';
 import hist07 from './lote-ciencias-hist-07.js';
+import geog01 from './lote-ciencias-geog-01.js';
+import geog02 from './lote-ciencias-geog-02.js';
 
 export const LOTES_CIENCIAS = [
   ...hist01,
@@ -16,4 +18,6 @@ export const LOTES_CIENCIAS = [
   ...hist05,
   ...hist06,
   ...hist07,
+  ...geog01,
+  ...geog02,
 ];
