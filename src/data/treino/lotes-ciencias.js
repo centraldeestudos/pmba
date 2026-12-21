@@ -6,6 +6,7 @@ import hist03 from './lote-ciencias-hist-03.js';
 import hist04 from './lote-ciencias-hist-04.js';
 import hist05 from './lote-ciencias-hist-05.js';
 import hist06 from './lote-ciencias-hist-06.js';
+import hist07 from './lote-ciencias-hist-07.js';
 
 export const LOTES_CIENCIAS = [
   ...hist01,
@@ -14,4 +15,5 @@ export const LOTES_CIENCIAS = [
   ...hist04,
   ...hist05,
   ...hist06,
+  ...hist07,
 ];
