@@ -1,6 +1,7 @@
 // Lotes extras do banco de treino (Direito PMBA). Cada sessão cria arquivos lote-direito-NN.js e só importa aqui.
 // Autoral, em revisão.
 import { LOTE_DADM_01 } from './lote-direito-dadm-01.js';
+import { LOTE_DADM_02 } from './lote-direito-dadm-02.js';
 import { LOTE_DCON_01 } from './lote-direito-dcon-01.js';
 import { LOTE_DCON_02 } from './lote-direito-dcon-02.js';
 import { LOTE_DHUM_01 } from './lote-direito-dhum-01.js';
@@ -10,4 +11,4 @@ import { LOTE_DPM_01 } from './lote-direito-dpm-01.js';
 import { LOTE_IGUA_01 } from './lote-direito-igua-01.js';
 import { LOTE_LSAU_01 } from './lote-direito-lsau-01.js';
 
-export const LOTES_DIREITO = [...LOTE_DADM_01, ...LOTE_DCON_01, ...LOTE_DCON_02, ...LOTE_DHUM_01, ...LOTE_DHUM_02, ...LOTE_DPEN_01, ...LOTE_DPM_01, ...LOTE_IGUA_01, ...LOTE_LSAU_01];
+export const LOTES_DIREITO = [...LOTE_DADM_01, ...LOTE_DADM_02, ...LOTE_DCON_01, ...LOTE_DCON_02, ...LOTE_DHUM_01, ...LOTE_DHUM_02, ...LOTE_DPEN_01, ...LOTE_DPM_01, ...LOTE_IGUA_01, ...LOTE_LSAU_01];
