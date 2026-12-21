@@ -1,4 +1,9 @@
 // Lotes extras do banco de treino (História, Geografia, Atualidades, Ciências, Área Médica PMBA). Cada sessão cria arquivos lote-ciencias-NN.js e só importa aqui.
 // Autoral, em revisão.
+import hist01 from './lote-ciencias-hist-01.js';
+import hist02 from './lote-ciencias-hist-02.js';
 
-export const LOTES_CIENCIAS = [];
+export const LOTES_CIENCIAS = [
+  ...hist01,
+  ...hist02,
+];
