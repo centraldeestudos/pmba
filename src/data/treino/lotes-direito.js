@@ -3,5 +3,8 @@
 import { LOTE_DADM_01 } from './lote-direito-dadm-01.js';
 import { LOTE_DCON_01 } from './lote-direito-dcon-01.js';
 import { LOTE_DHUM_01 } from './lote-direito-dhum-01.js';
+import { LOTE_DPEN_01 } from './lote-direito-dpen-01.js';
+import { LOTE_DPM_01 } from './lote-direito-dpm-01.js';
+import { LOTE_IGUA_01 } from './lote-direito-igua-01.js';
 
-export const LOTES_DIREITO = [...LOTE_DADM_01, ...LOTE_DCON_01, ...LOTE_DHUM_01];
+export const LOTES_DIREITO = [...LOTE_DADM_01, ...LOTE_DCON_01, ...LOTE_DHUM_01, ...LOTE_DPEN_01, ...LOTE_DPM_01, ...LOTE_IGUA_01];
