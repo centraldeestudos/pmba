@@ -23,6 +23,7 @@ import atua06 from './lote-ciencias-atua-06.js';
 import cnat01 from './lote-ciencias-cnat-01.js';
 import cnat02 from './lote-ciencias-cnat-02.js';
 import cnat03 from './lote-ciencias-cnat-03.js';
+import cnat04 from './lote-ciencias-cnat-04.js';
 
 export const LOTES_CIENCIAS = [
   ...hist01,
@@ -48,4 +49,5 @@ export const LOTES_CIENCIAS = [
   ...cnat01,
   ...cnat02,
   ...cnat03,
+  ...cnat04,
 ];
