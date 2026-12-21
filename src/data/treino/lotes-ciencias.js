@@ -2,8 +2,12 @@
 // Autoral, em revisão.
 import hist01 from './lote-ciencias-hist-01.js';
 import hist02 from './lote-ciencias-hist-02.js';
+import hist03 from './lote-ciencias-hist-03.js';
+import hist04 from './lote-ciencias-hist-04.js';
 
 export const LOTES_CIENCIAS = [
   ...hist01,
   ...hist02,
+  ...hist03,
+  ...hist04,
 ];
