@@ -11,6 +11,8 @@ import { videoDaAula } from './data/videos.js';
 import { configurarEfeitos, som, celebrar, explodir, ligarSonsDeInterface } from './logic/efeitos.js';
 import { criarLeitor, escolherVoz, vozesPortugues } from './logic/voz.js';
 import { audioDaCamada } from './logic/narracao.js';
+import { blocosQuestao, blocosExplicacao, blocosVespera, audioDoTexto } from './logic/ouvir.js';
+import { VOZ } from './data/voz.js';
 import { personagemSVG, personagemDaPosicao, TURMA } from './logic/turma.js';
 import { animarTurma } from './logic/boneco.js';
 import * as jg from './logic/jogo.js';
@@ -153,7 +155,7 @@ function rota() {
 }
 
 function render() {
-  leitor?.parar(); pararAudio(); fecharFolha(); pararRelogioPares();
+  leitor?.parar(); pararAudio(); LEITURAS.clear(); fecharFolha(); pararRelogioPares();
   carregar();
   aplicarAjustes();
   const { partes, query } = rota();
@@ -195,6 +197,7 @@ function render() {
     window.scrollTo(0, 0);
   }
   const tituloTela = $main.querySelector('h1')?.textContent.trim();
+  lerSozinho();
   document.title = tituloTela ? `${tituloTela} · ${TITULO_BASE}` : TITULO_BASE;
   ctl.depois?.();
   if (P && S?.onboarding?.concluidoEm) { marcarPontoDaRota(partes); if (partes[0] === 'hoje' && S.ajustes.passeioPendente) setTimeout(iniciarPasseio, 400); }
@@ -293,6 +296,7 @@ function questaoHTML(q, { chave, tentativa, rotuloBotao = 'Confirmar resposta', 
     inicioQuestao[chave] = performance.now();
     return `<form data-form="responder" data-chave="${esc(chave)}" data-q="${esc(q.id)}" class="card">
       <p class="eyebrow" style="margin-bottom:.6rem">${numero ? `Questão ${numero} · ` : ''}${esc(q.topico)} · ${q.origem ? `espelho da Q${q.origem.questao} · ${esc(rotuloProva(q.origem.prova))}` : 'autoral'}</p>
+      ${VOZ.semVoz.includes(q.disciplina) ? '' : ouvirHTML(`q-${q.id}`, blocosQuestao(q), 'Ouvir a questão')}
       <fieldset><legend>${esc(q.enunciado)}</legend>
       ${q.alternativas.map((a, i) => `<label class="opt"><input type="radio" name="alt" value="${i}" required><span class="letra" aria-hidden="true">${LETRAS[i]}</span><span><span class="sr-only">${LETRAS[i]}) </span>${esc(a.texto)}</span></label>`).join('')}
       </fieldset>
@@ -318,6 +322,7 @@ function feedbackHTML(q, t) {
     ${fb}${chute}${porqueHTML(t, q)}
     ${q.armadilha ? `<div class="info-box"><strong>A pegadinha:</strong> ${esc(q.armadilha)}</div>` : ''}
     ${q.simples ? `<div class="info-box"><strong>Jeito simples de entender:</strong> ${esc(q.simples)}</div>` : ''}
+    ${VOZ.semVoz.includes(q.disciplina) ? '' : ouvirHTML(`x-${q.id}`, blocosExplicacao(q), 'Ouvir a explicação')}
     <h3>Comentário de todas as alternativas</h3>
     <ol class="clean alts-review">${q.alternativas.map((a, i) => `<li class="${a.correta ? 'gab' : ''} ${i === t.escolha ? 'marcada' : ''}">
       <div class="split"><strong>${LETRAS[i]}) ${esc(a.texto)}</strong><span>${a.correta ? '<span class="tag ok">Gabarito</span>' : ''} ${i === t.escolha ? '<span class="tag info">Sua resposta</span>' : ''}</span></div>
@@ -481,6 +486,38 @@ function ligarTTS(textoFn, audioFn = null) {
   ctl.pausarVoz = () => (audioEl ? audioEl.pause() : leitor?.pausar());
   ctl.continuarVoz = () => (audioEl ? audioEl.play().catch(() => {}) : leitor?.continuar());
   ctl.pararVoz = () => { pararAudio(); leitor?.parar(); };
+}
+
+// Botão “Ouvir” das questões, explicações e resumos (textos em logic/ouvir.js). Um toque lê, outro toque para.
+const LEITURAS = new Map(); const lidasSozinhas = new Set(); let botaoLendo = null;
+function ouvirHTML(id, blocos, rotulo) {
+  const au = audioDoTexto(id, blocos);
+  if (!au && !leitor) return '';
+  LEITURAS.set(id, { blocos, au });
+  return `<div class="tts no-print"><button type="button" class="btn small" data-ler="${esc(id)}" data-rotulo="${esc(rotulo)}" aria-pressed="false">▶ ${esc(rotulo)}</button></div>`;
+}
+function soltarBotao() { if (botaoLendo) { botaoLendo.textContent = `▶ ${botaoLendo.dataset.rotulo}`; botaoLendo.setAttribute('aria-pressed', 'false'); botaoLendo = null; } }
+function lerBotao(b) {
+  const l = LEITURAS.get(b.dataset.ler); const parar = botaoLendo === b;
+  leitor?.parar(); pararAudio(); soltarBotao();
+  if (!l || parar) return;
+  botaoLendo = b; b.textContent = '■ Parar a leitura'; b.setAttribute('aria-pressed', 'true');
+  const fim = () => { if (botaoLendo === b) soltarBotao(); };
+  const velocidade = S.ajustes.vozVelocidade || 1;
+  const falar = () => (leitor ? leitor.ler(l.blocos, { voz: vozAtual(), velocidade, onFim: fim }) : fim());
+  if (!l.au) { falar(); return; }
+  const el = new Audio(l.au.src); audioEl = el; el.playbackRate = velocidade;
+  el.onended = () => { if (audioEl === el) audioEl = null; fim(); };
+  el.play().catch(() => { if (audioEl === el) { audioEl = null; falar(); } });
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-ler]'); if (b) { e.preventDefault(); lerBotao(b); } else if (e.target.closest('[data-act="ouvir"]')) soltarBotao(); });
+// Leitura automática (Ajustes): lê o que acabou de aparecer na tela; com várias questões juntas, espera o aluno escolher.
+function lerSozinho() {
+  soltarBotao();
+  if (!S?.ajustes?.vozAuto) return;
+  const novos = [...$main.querySelectorAll('[data-ler]')].filter((b) => !lidasSozinhas.has(b.dataset.ler));
+  novos.forEach((b) => lidasSozinhas.add(b.dataset.ler));
+  if (novos.length === 1) lerBotao(novos[0]);
 }
 
 // ---------- HOJE ----------
@@ -1045,6 +1082,7 @@ function viewVespera(id) {
   const aula = aulasDoTopico(id)[0];
   return `<div class="no-print vespera-nav"><a href="#/vespera?d=${d.id}" class="btn ghost small" style="padding-left:0">← Resumos de ${esc(d.nome)}</a>
     <button class="btn primary small" data-act="imprimir">Imprimir / salvar PDF</button></div>
+  ${VOZ.semVoz.includes(d.id) ? '' : ouvirHTML(`v-${id}`, blocosVespera(t.titulo, r, SECOES_VESPERA), 'Ouvir o resumo')}
   <article class="vespera" aria-labelledby="vesp-h">
     <header class="vespera-cab"><div class="eyebrow">Resumo de véspera · ${esc(d.nome)} · ${esc(id)}</div>
       <h1 id="vesp-h">${esc(t.titulo)}</h1><p class="small muted" style="margin:.1rem 0 0">${esc(t.escopo)}</p></header>
@@ -3147,6 +3185,7 @@ function viewAjustes() {
     <select id="voz-sel" data-change="voz">${listaVozes.length ? listaVozes.map((v) => `<option value="${esc(v.name)}" ${vozAtual()?.name === v.name ? 'selected' : ''}>${esc(v.name)}</option>`).join('') : '<option value="">Voz padrão do aparelho</option>'}</select>
     <p class="hint">A melhor voz masculina em português do seu aparelho já vem escolhida. Para uma voz bem natural, use o navegador Microsoft Edge (vozes “Natural”, como Antonio).</p>
     <p><button class="btn small" data-act="testarVoz">▶ Ouvir exemplo</button></p>` : ''}
+    <fieldset><legend>Ler questões, explicações e resumos em voz alta</legend><div class="chips">${opt('vozAuto', '', 'Só quando eu tocar em Ouvir', a.vozAuto || '')}${opt('vozAuto', 'sim', 'Ler sozinho ao abrir', a.vozAuto || '')}</div></fieldset>
     <fieldset><legend>Velocidade da leitura em voz alta</legend><div class="chips">${opt('vozVelocidade', 0.8, 'Lenta', a.vozVelocidade)}${opt('vozVelocidade', 1, 'Normal', a.vozVelocidade)}${opt('vozVelocidade', 1.2, 'Rápida', a.vozVelocidade)}</div></fieldset>
   </section>
 
@@ -3428,7 +3467,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v15';
+const VERSAO_APP = 'v16';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash, `/${CURSO.id}/`);

@@ -68,7 +68,7 @@ export function frasesComPausas(blocos) {
   for (const bloco of blocos) {
     const texto = prepararTexto(bloco);
     if (!texto) continue;
-    const partes = texto.match(/[^.!?;:]+[.!?;:]+["”’)]*|[^.!?;:]+$/g) || [texto];
+    const partes = texto.match(/.+?[.!?;:]+["”’)]*(?=\s|$)|.+$/gs) || [texto];
     partes.forEach((p, i) => {
       const f = p.trim(); if (!f) return;
       const fim = f.replace(/["”’)]+$/, '').slice(-1);
