@@ -86,3 +86,16 @@ test('CFO-Saúde: os 13 cargos têm aulas, 80 questões no simulado e 110 pontos
     assert.equal(new Set(ids).size, 80, `${c.codigo}: simulado com ${ids.length}`);
   }
 });
+
+test('CFO-Saúde: três simulados completos por cargo sem repetir questão', async () => {
+  const { montarCompleto } = await import('../src/logic/relatorio.js');
+  const { CARGOS_SAUDE, disciplinasDaTrilha } = await import('../src/data/trilhas.js');
+  const { QUESTOES_AULAS } = await import('../src/data/aulas.js');
+  const { QUESTOES_TREINO } = await import('../src/data/treino/index.js');
+  const qs = [...QUESTOES_AULAS, ...QUESTOES_TREINO];
+  for (const c of CARGOS_SAUDE) {
+    const feitas = new Set();
+    for (let i = 0; i < 3; i++) for (const id of montarCompleto(qs, disciplinasDaTrilha('cfo-saude', c.codigo), { feitas: new Set(feitas) })) feitas.add(id);
+    assert.equal(feitas.size, 240, c.codigo);
+  }
+});

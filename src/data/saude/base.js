@@ -1,6 +1,7 @@
 // CFO-Saúde: monta aula completa, exercício interativo e questões de 5 alternativas a partir de um texto curto.
 // Questão: [enunciado, explicação, correta, errada1, errada2, errada3, errada4]. As 3 primeiras viram exercícios da aula; as demais, treino.
 // Conteúdo autoral, EM REVISÃO: precisa de revisor da área da saúde antes de ser marcado como validado.
+import { EXTRA } from './extra/index.js';
 const CONSULTA = '2026-12-22';
 const autoria = (topico, tipo = 'autoral') => ({ tipo, autor: 'Claude (assistente de IA)', revisaoTecnica: 'Revisão por profissional de saúde pendente', validacaoHumana: null, edital: 'edital-pmba', topico, versao: 1 });
 const ref = (titulo, autor, url, publicacao, trechos) => ({ titulo, autor, url, publicacao, consulta: CONSULTA, trechos });
@@ -29,7 +30,7 @@ const alvo = [];
 export const SAUDE = alvo;
 export function topico(id, slug, o) {
   const disciplina = id.split('-')[0]; const skill = `saude-${id.toLowerCase()}`; const curto = id.toLowerCase().replace('-', '');
-  const questoes = o.qs.map(([enunciado, explicacao, correta, ...erradas], i) => {
+  const questoes = [...o.qs, ...(EXTRA[id] || [])].map(([enunciado, explicacao, correta, ...erradas], i) => {
     const naAula = i < 3; const qid = naAula ? `aula-${curto}-q${i + 1}` : `tr-pmba-${curto}-${String(i - 2).padStart(3, '0')}`;
     const alts = [{ texto: correta, comentario: `Correta. ${explicacao}`, correta: true }, ...erradas.map((e) => (Array.isArray(e) ? { texto: e[0], comentario: `Incorreta. ${e[1]}` } : { texto: e, comentario: `Incorreta. ${explicacao}` }))];
     return { id: qid, disciplina, topico: id, versao: 1, skill, autoria: autoria(id, naAula ? 'autoral' : 'autoral-treino'), enunciado, simples: explicacao, alternativas: girar(qid, alts), ...(naAula ? { pistas: [o.prova[i % o.prova.length], o.outra[i % o.outra.length]].map((x) => x.replace(/\*\*/g, '')) } : {}) };
