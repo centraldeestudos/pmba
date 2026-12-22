@@ -15,7 +15,7 @@ export const LOTE_GERAIS_MAT_04 = questoesFCC('MAT', 'pmba-mat-l04', [
   ['MAT-01', 'Os números x, x + 3 e x + 9, nessa ordem, formam uma PG. A razão dessa PG é:', '(x + 3)² = x(x + 9) → 6x + 9 = 9x → x = 3. Termos: 3, 6, 12; razão 2.',
     '2', ['3', 'É o valor de x.'], ['6', 'É o termo central.'], ['1/2', 'Inverteu.'], ['4', 'Dividiu 12 por 3, pulando um termo.']],
   ['MAT-01', 'A soma dos múltiplos de 7 compreendidos entre 1 e 100 é:', 'Múltiplos: 7, 14, ..., 98 (14 termos). S = (7 + 98) · 14/2 = 735.',
-    '735', ['700', 'Erro no número de termos.'], ['1.470', 'Não dividiu por 2.'], ['105', 'Somou só os extremos.'], ['742', 'Incluiu um termo a mais.']],
+    '735', ['700', 'Calculou 7 · 100, sem a fórmula da soma.'], ['1.470', 'Não dividiu por 2.'], ['105', 'Somou só os extremos.'], ['742', 'Incluiu um termo a mais.']],
   ['MAT-01', 'O valor de i¹⁵ + i¹⁶ é:', 'i¹⁵ = i³ = −i; i¹⁶ = i⁰ = 1. Soma: 1 − i.',
     '1 − i', ['1 + i', 'Usou i³ = i.'], ['0', 'Supôs cancelamento.'], ['−1 − i', 'Erro de sinal.'], ['2', 'Supôs i¹⁵ = i¹⁶ = 1.']],
   ['MAT-01', 'O número complexo z = 2(cos 60° + i · sen 60°), na forma algébrica, é:', '2 · (1/2) + 2 · (√3/2)i = 1 + √3 i.',
