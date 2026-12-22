@@ -20,6 +20,7 @@ export function estadoInicial() {
     versao: VERSAO_ESTADO,
     editalSelecionado: `edital-${CURSO.id}`,
     trilhaAtiva: 'soldado', // 'soldado' | 'cfo-pm' | 'cfo-bm' | 'cfoa' | 'cfo-saude'
+    cargoSaude: '401', // cargo escolhido na trilha CFO-Saúde (código do edital)
     bonusOficial: null, // lembrança local: { data, nota } (não é cupom válido)
     ultimoDesafioOficial: null, // { data, nota, acertos, total, passou }
     ajustes: { fonte: 18, tema: 'horario', movimento: 'sistema', vozVelocidade: 1 },

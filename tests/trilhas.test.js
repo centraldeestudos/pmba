@@ -1,11 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TRILHAS, trilhaPorId, disciplinasDaTrilha } from '../src/data/trilhas.js';
+import { TRILHAS, trilhaPorId, disciplinasDaTrilha, CARGOS_SAUDE } from '../src/data/trilhas.js';
 import { AULAS_SOLDADO, QUESTOES_AULAS, aulasDoTopico } from '../src/data/aulas.js';
 import { estadoInicial } from '../src/logic/state.js';
 import { statusDesafioOficial, sortearQuestoesDesafio, registrarResultadoDesafio, QUESTOES_DESAFIO } from '../src/logic/oficial.js';
 import { pontuar } from '../src/logic/scoring.js';
 import { recomendar } from '../src/logic/recommend.js';
+import { montarCompleto } from '../src/logic/relatorio.js';
+import { QUESTOES_TREINO } from '../src/data/treino/index.js';
 
 test('trilhas de Oficial: 4 trilhas configuradas com tópicos cobertos por aulas', () => {
   assert.deepEqual(TRILHAS.map((t) => t.id), ['cfo-pm', 'cfo-bm', 'cfoa', 'cfo-saude']);
@@ -68,4 +70,19 @@ test('pontuar e recomendar funcionam nas trilhas de Oficial e com LICOES vazio',
   const rec = recomendar({ estado: s, licoes: [], aulas: AULAS_SOLDADO, discursivas: [], hoje: '2026-12-18', fase: { minutos: 60 } });
   assert.equal(rec.principal.tipo, 'licao');
   assert.equal(rec.principal.href, `#/aula/${AULAS_SOLDADO[0].id}`);
+});
+
+test('CFO-Saúde: os 13 cargos têm aulas, 80 questões no simulado e 110 pontos', () => {
+  assert.equal(CARGOS_SAUDE.length, 13);
+  const qs = [...QUESTOES_AULAS, ...QUESTOES_TREINO];
+  for (const c of CARGOS_SAUDE) {
+    const ds = disciplinasDaTrilha('cfo-saude', c.codigo);
+    assert.equal(ds.reduce((t, d) => t + d.questoes, 0), 80, c.codigo);
+    assert.equal(ds.reduce((t, d) => t + d.questoes * d.peso, 0), 110, c.codigo);
+    const tids = ds.flatMap((d) => d.topicos.map((t) => t.id));
+    assert.equal(tids.includes('LSAU-02'), c.corporacao === 'Bombeiros', c.codigo);
+    for (const id of tids) assert.ok(aulasDoTopico(id).length, `${c.codigo}: ${id} sem aula`);
+    const ids = montarCompleto(qs, ds);
+    assert.equal(new Set(ids).size, 80, `${c.codigo}: simulado com ${ids.length}`);
+  }
 });

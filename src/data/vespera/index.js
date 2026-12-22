@@ -17,8 +17,24 @@ import { VESPERA_ING } from './ing.js';
 import { VESPERA_CNAT } from './cnat.js';
 import { VESPERA_LSAU } from './lsau.js';
 import { VESPERA_CGMED } from './cgmed.js';
+import { VESPERA_ODG } from './odg.js';
+import { VESPERA_CLIN } from './clin.js';
+import { VESPERA_UROL } from './urol.js';
+import { VESPERA_GINE } from './gine.js';
+import { VESPERA_GAST } from './gast.js';
+import { VESPERA_DERM } from './derm.js';
+import { VESPERA_PSIQ } from './psiq.js';
+import { VESPERA_ENDC } from './endc.js';
+import { VESPERA_OFTA } from './ofta.js';
+import { VESPERA_CDEN } from './cden.js';
+import { VESPERA_EMER } from './emer.js';
+import { VESPERA_ODPE } from './odpe.js';
+import { VESPERA_ENDT } from './endt.js';
+import { VESPERA_CGMED2 } from './cgmed2.js';
+import { VESPERA_LSAU2 } from './lsau2.js';
 
-export const VESPERA = { ...VESPERA_PORT, ...VESPERA_HIST, ...VESPERA_GEOG, ...VESPERA_MAT, ...VESPERA_ATUA, ...VESPERA_INFO, ...VESPERA_DCON, ...VESPERA_DHUM, ...VESPERA_DADM, ...VESPERA_DPEN, ...VESPERA_IGUA, ...VESPERA_DPM, ...VESPERA_ING, ...VESPERA_CNAT, ...VESPERA_LSAU, ...VESPERA_CGMED };
+export const VESPERA = { ...VESPERA_PORT, ...VESPERA_HIST, ...VESPERA_GEOG, ...VESPERA_MAT, ...VESPERA_ATUA, ...VESPERA_INFO, ...VESPERA_DCON, ...VESPERA_DHUM, ...VESPERA_DADM, ...VESPERA_DPEN, ...VESPERA_IGUA, ...VESPERA_DPM, ...VESPERA_ING, ...VESPERA_CNAT, ...VESPERA_LSAU, ...VESPERA_CGMED,
+  ...VESPERA_ODG, ...VESPERA_CLIN, ...VESPERA_UROL, ...VESPERA_GINE, ...VESPERA_GAST, ...VESPERA_DERM, ...VESPERA_PSIQ, ...VESPERA_ENDC, ...VESPERA_OFTA, ...VESPERA_CDEN, ...VESPERA_EMER, ...VESPERA_ODPE, ...VESPERA_ENDT, ...VESPERA_CGMED2, ...VESPERA_LSAU2 };
 export const SECOES_VESPERA = [['cai', 'O que mais cai'], ['numeros', 'Números, prazos e listas'], ['pegadinhas', 'Pegadinhas de prova'], ['base', 'Base legal e referências']];
 export const vespera = (topicoId) => VESPERA[topicoId] || null;
 export const tamanhoVespera = (r) => SECOES_VESPERA.reduce((t, [k]) => t + (r[k] || []).join('').length, 0);

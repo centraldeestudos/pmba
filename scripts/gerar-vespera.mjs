@@ -19,9 +19,13 @@ function corta(s) {
   for (const f of frases) { if ((out + ' ' + f).trim().length > MAX_ITEM) break; out = (out + ' ' + f).trim(); }
   return out || s.slice(0, MAX_ITEM).replace(/\s+\S*$/, '') + '…';
 }
-const chave = (s) => limpa(s).toLowerCase().replace(/[*"“”().,;:!?—–-]/g, '').slice(0, 70);
+const chave = (s) => limpa(s).replace(/^\*\*(Erro comum|Item errado):\*\*\s*/, '').toLowerCase().replace(/[*"“”().,;:!?—–-]/g, '').slice(0, 70);
 const temNumero = (s) => /\d/.test(s.replace(/\*\*/g, '')) && !/^\*\*[^*]*\d/.test(s) === false || /\d+\s*(dias?|anos?|meses|%|horas?)/.test(s);
-const semPrefixo = (c) => limpa(c).replace(/^(Incorreta|Correta|Isso|Reveja|Errado|Certo)\.\s*/i, '');
+const semPrefixo = (c) => limpa(c).replace(/^(Incorreta|Correta|Isso|Reveja o julgamento|Reveja|Você acertou|Errado|Certo)\.\s*/i, '');
+// Explicação do item: quando o "jeito simples" é uma pergunta de dica ou frase genérica, usa o comentário da alternativa certa.
+const explica = (q, ok) => { const s = limpa(q.simples); return s && !s.endsWith('?') && !/^Julgue a afirmação/.test(s) ? s : semPrefixo(ok?.comentario); };
+// Alterna conceito e dica de prova, para o resumo não começar só por exceções.
+const alterna = (a, b) => { const out = []; for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) out.push(a[i]); if (i % 2 && b[(i - 1) / 2]) out.push(b[(i - 1) / 2]); } return out; };
 
 const all = [...QUESTOES_AULAS, ...QUESTOES_TREINO];
 const res = {};
@@ -32,7 +36,7 @@ for (const d of [...ed.DISCIPLINAS, ...EXTRAS_D]) for (const t of d.topicos) {
   const cai = [...(x.cai || [])], num = [...(x.numeros || [])], peg = [...(x.pegadinhas || [])], base = [...(x.base || [])];
   for (const a of aulas) {
     const c = a.camadas || {};
-    cai.push(...(c.prova || []), ...(c.zero || []), ...(c.melhor || []));
+    cai.push(...alterna([...(c.zero || []), ...(c.melhor || [])], c.prova || []));
     num.push(...(a.definicao?.itens || []));
     for (const e of a.errosFrequentes || []) peg.push(Array.isArray(e) ? `**Erro comum:** ${((t) => t.charAt(0).toLowerCase() + t.slice(1))(limpa(e[0]).replace(/\.$/, ''))}. **Certo:** ${limpa(e[1])}` : limpa(e));
     for (const r of a.referencias || []) base.push(r.trechos ? `${limpa(r.titulo)} — ${limpa(r.trechos)}` : limpa(r.titulo));
@@ -43,7 +47,7 @@ for (const d of [...ed.DISCIPLINAS, ...EXTRAS_D]) for (const t of d.topicos) {
     if (alts.length === 2) { // certo/errado
       const afirm = limpa(q.enunciado);
       if (ok?.texto === 'Certo') cai.push(afirm);
-      else peg.push(`**Item errado:** "${afirm}" **Certo:** ${limpa(q.simples || '')}`);
+      else peg.push(`**Item errado:** "${afirm}" **Certo:** ${explica(q, ok)}`);
     } else if (ok) {
       const enun = limpa(q.enunciado).replace(/[:.]\s*$/, '');
       if (enun.length < 230) cai.push(`${enun}: **${limpa(ok.texto).replace(/\.$/, '')}**.`);

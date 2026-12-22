@@ -2,9 +2,14 @@
 // Reaproveita as aulas e questões da base de Soldado e soma apenas as aulas novas de Oficial.
 // Os títulos oficiais com ano ficam aqui apenas para a tela "Sobre e fontes" (nunca nas telas de estudo).
 import { DISCIPLINAS, registrarDisciplinasExtras } from './edital.js';
+import { AULAS_SAUDE } from './saude/index.js';
 
 const discSoldado = (id) => DISCIPLINAS.find((d) => d.id === id);
 const topicosDe = (...ids) => ids.flatMap((id) => discSoldado(id)?.topicos || []);
+
+// Tópicos das especialidades do CFO-Saúde: título e escopo saem da própria aula.
+const topicosSaude = (disc) => AULAS_SAUDE.filter((a) => a.disciplina === disc).map((a) => [a.topico, a.titulo, a.objetivo]);
+const especialidade = (id, sigla, nome) => ({ id, sigla, nome, grupo: 'Específicos', questoes: 30, peso: 2, topicos: topicosSaude(id), notas: ['Conhecimentos Específicos do CFO-Saúde (30 questões, peso 2). Conteúdo em revisão: falta a conferência de um profissional de saúde.'] });
 
 // Disciplinas exclusivas das trilhas de Oficial (cujos tópicos também são reconhecidos por topico() em edital.js).
 export const DISCIPLINAS_OFICIAL_EXTRAS = [
@@ -19,11 +24,26 @@ export const DISCIPLINAS_OFICIAL_EXTRAS = [
   ], notas: ['Integra Ciências Humanas e Naturais na trilha CFO-BM.'] },
   { id: 'LSAU', sigla: 'LS', nome: 'Legislação (Saúde Militar)', grupo: 'Gerais', questoes: 10, peso: 1, topicos: [
     ['LSAU-01', 'Proteção Social Militar (BA) e Urgência/Emergência', 'Lei Estadual nº 14.265/2020 (SPSM-BA) e Portaria MS nº 2.048/2002 (Urgência e Emergência).', 'normativo'],
+    ['LSAU-02', 'Organização do Corpo de Bombeiros (BA)', 'Lei Estadual nº 14.572/2023: finalidade, competências, estrutura e quadros do CBMBA. Só para os cargos do Corpo de Bombeiros.', 'normativo'],
   ], notas: ['Complementa Estatuto PMBA e CF/88-CE/BA na trilha CFO-Saúde.'] },
   { id: 'CGMED', sigla: 'CM', nome: 'Conhecimentos Gerais da Área Médica', grupo: 'Específicos', questoes: 15, peso: 1, topicos: [
     ['CGMED-01', 'Emergências clínicas e choque', 'Classificação do choque, crise hipertensiva, síndrome coronariana aguda e insuficiência cardíaca.'],
     ['CGMED-02', 'Cirurgia geral, IRAS e saúde pública', 'Resposta ao trauma (REMIT), antibioticoprofilaxia cirúrgica, prevenção de IRAS e princípios do SUS.'],
+    ...topicosSaude('CGMED'),
   ], notas: ['Parte comum da área médica no CFO-Saúde.'] },
+  { id: 'ODG', sigla: 'OG', nome: 'Conhecimentos Gerais da Área Odontológica', grupo: 'Específicos', questoes: 15, peso: 1, topicos: topicosSaude('ODG'), notas: ['Parte comum da área odontológica no CFO-Saúde.'] },
+  especialidade('CLIN', 'CL', 'Clínica Geral'),
+  especialidade('UROL', 'UR', 'Urologia'),
+  especialidade('GINE', 'GI', 'Ginecologia'),
+  especialidade('GAST', 'GA', 'Gastroenterologia'),
+  especialidade('DERM', 'DE', 'Dermatologia'),
+  especialidade('PSIQ', 'PQ', 'Psiquiatria'),
+  especialidade('ENDC', 'EN', 'Endocrinologia'),
+  especialidade('OFTA', 'OF', 'Oftalmologia'),
+  especialidade('CDEN', 'CD', 'Cirurgião-Dentista'),
+  especialidade('EMER', 'ME', 'Medicina de Emergência'),
+  especialidade('ODPE', 'OP', 'Odontopediatria'),
+  especialidade('ENDT', 'ET', 'Endodontia'),
 ].map((d) => ({
   ...d,
   topicos: d.topicos.map(([id, titulo, escopo, flag]) => ({ id, titulo, escopo, alertaNormativo: flag === 'normativo' })),
@@ -31,6 +51,34 @@ export const DISCIPLINAS_OFICIAL_EXTRAS = [
 
 const discExtra = (id) => DISCIPLINAS_OFICIAL_EXTRAS.find((d) => d.id === id);
 registrarDisciplinasExtras(DISCIPLINAS_OFICIAL_EXTRAS);
+
+// Cargos do CFO-Saúde (edital SAEB nº 03/2026): cada um tem a sua matéria específica.
+export const CARGOS_SAUDE = [
+  ['401', 'Clínico Geral', 'PMBA', 5, 'CLIN'], ['402', 'Urologista', 'PMBA', 1, 'UROL'], ['403', 'Ginecologista', 'PMBA', 1, 'GINE'],
+  ['404', 'Gastroenterologista', 'PMBA', 1, 'GAST'], ['405', 'Dermatologista', 'PMBA', 1, 'DERM'], ['406', 'Psiquiatra', 'PMBA', 1, 'PSIQ'],
+  ['407', 'Endocrinologista', 'PMBA', 1, 'ENDC'], ['408', 'Oftalmologista', 'PMBA', 1, 'OFTA'], ['409', 'Cirurgião-Dentista', 'PMBA', 4, 'CDEN'],
+  ['410', 'Medicina de Emergência', 'Bombeiros', 16, 'EMER'], ['411', 'Odontopediatra', 'Bombeiros', 1, 'ODPE'], ['412', 'Endodontista', 'Bombeiros', 1, 'ENDT'],
+  ['413', 'Cirurgião-Dentista', 'Bombeiros', 6, 'CDEN'],
+].map(([codigo, nome, corporacao, vagas, disc]) => ({ codigo, nome, corporacao, vagas, disc, area: ['CDEN', 'ODPE', 'ENDT'].includes(disc) ? 'ODG' : 'CGMED' }));
+export const cargoSaude = (codigo) => CARGOS_SAUDE.find((c) => c.codigo === codigo) || CARGOS_SAUDE[0];
+
+function disciplinasSaude(codigo) {
+  const c = cargoSaude(codigo);
+  return [
+    { ...discSoldado('PORT'), questoes: 15, peso: 1, fontesDisc: ['PORT'] },
+    { id: 'LSAU', sigla: 'LS', nome: 'Legislação', grupo: 'Gerais', questoes: 10, peso: 1,
+      topicos: [
+        ...discSoldado('DADM').topicos.filter((t) => t.id === 'DADM-03'),
+        ...discSoldado('DCON').topicos.filter((t) => t.id === 'DCON-03'),
+        ...discExtra('LSAU').topicos.filter((t) => t.id !== 'LSAU-02' || c.corporacao === 'Bombeiros'),
+      ],
+      fontesDisc: ['DADM', 'DCON', 'LSAU'],
+      notas: ['Reúne Estatuto PMBA (Lei 7.990/2001), Militares/Segurança Pública (CF/88 e CE/BA), SPSM-BA (Lei 14.265/2020) e Portaria MS 2.048/2002. Nos cargos do Corpo de Bombeiros, soma a Lei 14.572/2023.'] },
+    { ...discSoldado('IGUA'), questoes: 10, peso: 1, fontesDisc: ['IGUA'] },
+    { ...discExtra(c.area), questoes: 15, peso: 1, fontesDisc: [c.area] },
+    { ...discExtra(c.disc), fontesDisc: [c.disc] },
+  ];
+}
 
 // Mapeia disciplinas virtuais compostas (ex.: CHUM, CHN, DIR) para as disciplinas reais cujas questões/aulas cobrem o assunto.
 export const TRILHAS = [
@@ -125,27 +173,15 @@ export const TRILHAS = [
     subtitulo: 'Quadro de Oficiais de Saúde (Médico e Odontólogo)',
     publico: 'Médicos e odontólogos (nível superior)',
     avisoEntrada: null,
-    avisoCobertura: 'Esta trilha cobre apenas a parte comum do edital (Português, Legislação, Igualdade Racial e de Gênero e Conhecimentos Gerais da área médica). Os 30 itens de Conhecimentos Específicos (peso 2) de cada especialidade ficam fora por enquanto.',
+    avisoCobertura: 'Escolha o seu cargo. A trilha junta a parte comum do edital (Português, Legislação, Igualdade e Conhecimentos Gerais da área) com os Conhecimentos Específicos da especialidade (30 questões, peso 2). O conteúdo de saúde está em revisão: falta a conferência de um profissional da área.',
     edital: {
       titulo: 'Edital SAEB nº 03/2026 (1º Tenente QOSPM / QOSBM — Saúde)',
       banca: 'Instituto AOCP',
-      publicacao: '2026-08-20',
+      publicacao: '2026-08-21',
       resumoProva: '80 questões objetivas (50 comuns peso 1 + 30 específicas peso 2; mínimo 70 pontos) + Discursiva.',
       fonte: 'edital-cfo-saude.pdf (Anexo I — Conteúdo Programático)',
     },
-    disciplinas: [
-      { ...discSoldado('PORT'), questoes: 15, peso: 1, fontesDisc: ['PORT'] },
-      { id: 'LSAU', sigla: 'LS', nome: 'Legislação', grupo: 'Gerais', questoes: 10, peso: 1,
-        topicos: [
-          ...discSoldado('DADM').topicos.filter((t) => t.id === 'DADM-03'),
-          ...discSoldado('DCON').topicos.filter((t) => t.id === 'DCON-03'),
-          ...discExtra('LSAU').topicos,
-        ],
-        fontesDisc: ['DADM', 'DCON', 'LSAU'],
-        notas: ['Reúne Estatuto PMBA (Lei 7.990/2001), Militares/Segurança Pública (CF/88 e CE/BA), SPSM-BA (Lei 14.265/2020) e Portaria MS 2.048/2002.'] },
-      { ...discSoldado('IGUA'), questoes: 10, peso: 1, fontesDisc: ['IGUA'] },
-      { ...discExtra('CGMED'), questoes: 15, peso: 1, fontesDisc: ['CGMED'] },
-    ],
+    disciplinas: disciplinasSaude('401'),
   },
 ];
 
@@ -153,7 +189,8 @@ export function trilhaPorId(id) {
   return TRILHAS.find((t) => t.id === id) || null;
 }
 
-export function disciplinasDaTrilha(trilhaId) {
+export function disciplinasDaTrilha(trilhaId, cargo) {
+  if (trilhaId === 'cfo-saude' && cargo) return disciplinasSaude(cargo);
   const t = trilhaPorId(trilhaId);
   return t ? t.disciplinas : DISCIPLINAS;
 }

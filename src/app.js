@@ -20,7 +20,7 @@ import { ponteSVG, temPonte } from './logic/esquema.js';
 import { labHTML, estadoLab, labClassificar, labSequenciar, labLimpar, labValor } from './logic/lab.js';
 import { marcarPegadinhas } from './data/pegadinhas.js';
 import { AULAS, AULAS_SOLDADO, QUESTOES_AULAS, aula as aulaPorId, aulasDoTopico } from './data/aulas.js';
-import { TRILHAS, trilhaPorId, disciplinasDaTrilha } from './data/trilhas.js';
+import { TRILHAS, trilhaPorId, disciplinasDaTrilha, CARGOS_SAUDE, cargoSaude } from './data/trilhas.js';
 import { statusDesafioOficial, sortearQuestoesDesafio, registrarResultadoDesafio, QUESTOES_DESAFIO, MIN_PCT_DESAFIO, MIN_PCT_SOLDADO } from './logic/oficial.js';
 import { REMEDIOS, TRIAGEM, CASOS, FRASES_CRASE, CHAVES, RESULTADO_CHAVE, OBJETIVOS_CRIPTO, DOMINIOS, ATIVIDADES, PROGRAMAS, CAMADAS, PROTOCOLOS,
   ANATOMIA, CASOS_OBRIG, CASOS_CAPAC, TRIBUTOS_ANT, dataMinima, fmtBR, octal, deOctal, lsString, simbolico, DESAFIOS_PERM, ESTADOS_UF, estadoITCMD,
@@ -62,8 +62,23 @@ function questao(id) { return questaoLicao(id) || ESPELHO_ID.get(id); }
 function todasQuestoes() { return [...QUESTOES, ...QUESTOES_AULAS, ...QUESTOES_ESPELHO, ...LOTES_EXTRA, ...QUESTOES_TREINO]; }
 marcarPegadinhas(todasQuestoes());
 function trilhaAtual() { return trilhaPorId(S?.trilhaAtiva); }
-function disciplinasAtivas() { return disciplinasDaTrilha(S?.trilhaAtiva); }
-function disciplinaAtiva(id) { return disciplinasAtivas().find((d) => d.id === id) || disciplina(id); }
+function disciplinasAtivas() { return disciplinasDaTrilha(S?.trilhaAtiva, S?.cargoSaude); }
+// Questões da trilha em estudo: quem estuda para Soldado não recebe questão de especialidade médica, e vice-versa.
+function questoesAtivas() { const tids = new Set(disciplinasAtivas().flatMap((d) => d.topicos.map((t) => t.id))); return todasQuestoes().filter((q) => tids.has(q.topico)); }
+// Escolha do cargo na trilha CFO-Saúde (cada cargo tem a sua especialidade).
+function seletorCargoHTML() {
+  const atual = cargoSaude(S.cargoSaude);
+  const op = (corp) => CARGOS_SAUDE.filter((c) => c.corporacao === corp).map((c) => `<option value="${c.codigo}" ${c.codigo === atual.codigo ? 'selected' : ''}>${c.codigo} · ${esc(c.nome)} (${c.vagas} ${c.vagas === 1 ? 'vaga' : 'vagas'})</option>`).join('');
+  return `<label class="small" for="cargo-saude"><b>Seu cargo no CFO-Saúde</b></label>
+    <select id="cargo-saude" data-change="cargoSaude" style="display:block;width:100%;margin:.3rem 0 .8rem"><optgroup label="Polícia Militar">${op('PMBA')}</optgroup><optgroup label="Corpo de Bombeiros">${op('Bombeiros')}</optgroup></select>`;
+}
+function trocarCargo(el) { S.cargoSaude = el.value; filaBanco = null; salvar(`Cargo: ${cargoSaude(el.value).nome} (${cargoSaude(el.value).corporacao}).`); render(); }
+function disciplinaAtiva(id) { return disciplinasAtivas().find((d) => d.id === id) || disciplina(id) || TRILHAS.flatMap((t) => t.disciplinas).find((d) => d.id === id); }
+// Matéria do edital em estudo a que a questão pertence (nas trilhas de Oficial, uma matéria pode juntar várias).
+function disciplinaDaQuestao(q) { return disciplinasAtivas().find((d) => d.topicos.some((t) => t.id === q.topico)) || disciplina(q.disciplina); }
+const naMateriaAtiva = (q) => ({ ...q, disciplina: disciplinaDaQuestao(q).id });
+// O diagnóstico só orienta o ciclo da trilha em que foi feito.
+function diagDaTrilha() { const g = S.diagnostico; return g?.grade && disciplinasAtivas().filter((x) => !x.complementar && x.questoes > 0).every((x) => g.grade.some((y) => y.id === x.id)) ? g : null; }
 function questoesDaDiscAtiva(d) {
   if (!d) return [];
   const tids = new Set((d.topicos || []).map((t) => t.id));
@@ -865,7 +880,9 @@ const CORES_DISC = {
   ATUA: ['#eff6ff', '#1d4ed8'], INFO: ['#e8efff', '#1e3a8a'], DCON: ['#fdeef3', '#9d174d'], DHUM: ['#fdf2f8', '#86198f'],
   DADM: ['#eef2f7', '#334155'], DPEN: ['#fee2e2', '#991b1b'], IGUA: ['#f5f3ff', '#6d28d9'], DPM: ['#f1ecff', '#5b21b6'],
   ING: ['#e0f2fe', '#075985'], CNAT: ['#dcfce7', '#166534'], CHUM: ['#fef3c7', '#854d0e'], CHN: ['#dcfce7', '#166534'],
-  DIR: ['#fdeef3', '#9d174d'], LSAU: ['#eef2f7', '#334155'], CGMED: ['#fee2e2', '#991b1b'],
+  DIR: ['#fdeef3', '#9d174d'], LSAU: ['#eef2f7', '#334155'], CGMED: ['#fee2e2', '#991b1b'], ODG: ['#e0f2fe', '#075985'],
+  CLIN: ['#e6f7f3', '#0f766e'], UROL: ['#fef3c7', '#854d0e'], GINE: ['#fdf2f8', '#86198f'], GAST: ['#fff1e6', '#9a3412'], DERM: ['#fdeef3', '#9d174d'], PSIQ: ['#f5f3ff', '#6d28d9'],
+  ENDC: ['#ecfdf5', '#065f46'], OFTA: ['#eff6ff', '#1d4ed8'], CDEN: ['#e0f2fe', '#075985'], EMER: ['#fee2e2', '#991b1b'], ODPE: ['#dcfce7', '#166534'], ENDT: ['#f1ecff', '#5b21b6'],
 };
 const corDisc = (id) => CORES_DISC[id] || ['#eef2f7', '#334155'];
 let filtroTrilha = 'todas';
@@ -893,12 +910,13 @@ function contagemHTML(c) {
 function cicloCardHTML() {
   const c = S.cicloEstudo; const s = cc.sessaoAtual(c);
   if (!s) return `<div class="info-box small" style="margin-top:.7rem"><b>Novo: ciclo de estudos.</b> Uma fila de sessões com o tempo de cada matéria, inspirada no método de Alexandre Meirelles. <a href="#/ciclo">Montar meu ciclo</a></div>`;
-  const ds = disciplina(s.disciplina);
+  const ds = disciplinaAtiva(s.disciplina);
   return `<a class="btn block" style="margin-top:.5rem" href="#/ciclo">Ciclo de estudos: sessão ${c.pos + 1} de ${c.fila.length} · ${esc(ds.nome)} (${s.minutos} min)</a>`;
 }
 function dicon(d) { const [bg, fg] = corDisc(d.id); const sg = d.sigla || d.id.slice(0, 2); return `<span class="dicon" style="background:${bg};color:${fg}" aria-hidden="true">${esc(sg)}</span>`; }
 
 function viewTrilha() {
+  ctl.cargoSaude = trocarCargo;
   ctl.filtro = (el) => { filtroTrilha = el.dataset.f; render(); };
   const tr = trilhaAtual();
   const discs = disciplinasAtivas();
@@ -908,6 +926,7 @@ function viewTrilha() {
     <span class="small muted">Trilha atual: <strong>${tr ? esc(`${tr.nome} (${tr.cargo})`) : 'Soldado PMBA (base)'}</strong></span>
     <a class="btn small" href="#/oficial">Trilhas de Oficial</a>
   </div>
+  ${tr?.id === 'cfo-saude' ? seletorCargoHTML() : ''}
   ${tr?.avisoCobertura ? `<p class="info-box">${esc(tr.avisoCobertura)}</p>` : ''}
   <div class="seg" role="group" aria-label="Filtrar disciplinas">
     ${[['todas', 'Todas'], ['esp', 'Específicas'], ['ger', 'Gerais']].map(([f, t]) => `<button data-act="filtro" data-f="${f}" aria-pressed="${filtroTrilha === f}">${t}</button>`).join('')}
@@ -932,6 +951,7 @@ function viewTrilha() {
 }
 
 function viewOficial() {
+  ctl.cargoSaude = trocarCargo;
   const d = hoje();
   const des = statusDesafioOficial(S, AULAS_SOLDADO, d);
   const ativa = S.trilhaAtiva || 'soldado';
@@ -987,7 +1007,8 @@ function viewOficial() {
     <p class="small muted" style="margin:.2rem 0 .5rem">${esc(t.edital.resumoProva)}</p>
     ${t.avisoEntrada ? `<p class="small"><strong>Aviso:</strong> ${esc(t.avisoEntrada)}</p>` : ''}
     ${t.avisoCobertura ? `<p class="small muted">${esc(t.avisoCobertura)}</p>` : ''}
-    <div class="chips-row" style="margin-bottom:.6rem">${t.disciplinas.map((dd) => `<span class="chip">${esc(dd.nome)} (${dd.questoes}q)</span>`).join('')}</div>
+    ${t.id === 'cfo-saude' ? seletorCargoHTML() : ''}
+    <div class="chips-row" style="margin-bottom:.6rem">${disciplinasDaTrilha(t.id, S.cargoSaude).map((dd) => `<span class="chip">${esc(dd.nome)} (${dd.questoes}q)</span>`).join('')}</div>
     ${ativa === t.id ? '<a class="btn small primary" href="#/trilha">Estudar esta trilha</a>' : `<button class="btn small" data-act="escolherTrilha" data-id="${t.id}">Entrar direto em ${esc(t.nome)} (sem bônus)</button>`}
   </section>`).join('')}
   <p class="nota-rodape">${ICO.info}<span>Os títulos oficiais e detalhes dos editais ficam em <a href="#/sobre">Sobre e fontes</a>.</span></p>`;
@@ -1126,7 +1147,7 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.cla
 const EXEMPLOS_BUSCA = ['ICMS', 'Lei 7.014', 'art. 3º CTN', 'crase', 'SQL', 'licitação', 'princípio da legalidade', 'Scrum'];
 function viewBusca(consulta) {
   ctl.buscar = (f) => { const v = new FormData(f).get('q')?.toString().trim() || ''; location.hash = v ? `#/busca?q=${encodeURIComponent(v)}` : '#/busca'; };
-  const r = consulta ? bs.buscar(consulta, { disciplinas: DISCIPLINAS, aulas: AULAS, vespera, questoes: todasQuestoes() }) : null;
+  const r = consulta ? bs.buscar(consulta, { disciplinas: disciplinasAtivas(), aulas: aulasAtivas(), vespera, questoes: questoesAtivas() }) : null;
   const nomeT = (id) => topico(id)?.titulo || id;
   const bloco = (titulo, itens, html) => itens.length ? `<section class="card busca-grupo"><h2>${titulo} <span class="chip">${itens.length}</span></h2><ul class="clean busca-lista">${itens.map(html).join('')}</ul></section>` : '';
   let res = '';
@@ -1150,7 +1171,7 @@ function viewBusca(consulta) {
 }
 
 function viewVesperaLista(discId) {
-  const ds = DISCIPLINAS.filter((d) => d.topicos.some((t) => vespera(t.id)) && (!discId || d.id === discId));
+  const ds = (discId ? [disciplinaAtiva(discId)].filter(Boolean) : disciplinasAtivas()).filter((d) => d.topicos.some((t) => vespera(t.id)));
   return `<p style="margin:0 0 .6rem"><a href="${discId ? `#/trilha/${discId}` : '#/trilha'}" class="btn ghost small" style="padding-left:0">← Voltar</a></p>
   <h1>Resumos de véspera</h1>
   <p class="sub">Uma página por assunto com o que mais cai, números, pegadinhas e artigos-chave. Abra um e toque em “Imprimir / salvar PDF” para levar no papel.</p>
@@ -2014,7 +2035,7 @@ function viewAula(id) {
   <div class="eyebrow">${esc(a.topico)} · aula completa · ≈${a.duracaoMin} min</div>
   <h1 class="titulo-licao">${esc(a.titulo)}</h1>
   <p class="sub">${esc(a.subtitulo)}</p>
-  <p class="aviso small">Rascunho em revisão: conferido pelo autor contra a fonte citada no fim da aula; revisão humana pendente.</p>
+  <p class="aviso small">${esc(a.aviso || 'Rascunho em revisão: conferido pelo autor contra a fonte citada no fim da aula; revisão humana pendente.')}</p>
   ${vespera(a.topico) ? `<p style="margin:0 0 1rem"><a class="btn ghost small" href="#/vespera/${a.topico}">📄 Resumo de véspera</a></p>` : ''}
 
   <section class="card"><div class="eyebrow">Objetivo</div><p style="margin:.2rem 0 0;font-size:1.05rem">${esc(a.objetivo)}</p></section>
@@ -2385,21 +2406,21 @@ let relogioCiclo = null;
 function pararRelogioCiclo() { clearInterval(relogioCiclo); relogioCiclo = null; }
 function viewCiclo() {
   const d = hoje();
-  const dps = DISCIPLINAS.filter((x) => !x.complementar);
+  const dps = disciplinasAtivas().filter((x) => !x.complementar);
   const c = S.cicloEstudo;
   const montar = (form) => {
     const fd = new FormData(form);
     const dificuldade = Object.fromEntries(dps.map((x) => [x.id, fd.get(`dif-${x.id}`) || 'media']));
-    S.cicloEstudo = cc.novoCiclo({ disciplinas: dps, diag: S.diagnostico, horas: Number(fd.get('horas')), sessaoMin: Number(fd.get('sessao')), dificuldade, data: d });
+    S.cicloEstudo = cc.novoCiclo({ disciplinas: dps, diag: diagDaTrilha(), horas: Number(fd.get('horas')), sessaoMin: Number(fd.get('sessao')), dificuldade, data: d });
     cronoCiclo = null; pararRelogioCiclo();
     salvar('Ciclo montado. Siga a fila: terminou uma sessão, passe para a próxima.'); render();
   };
   if (!c || editandoCiclo) {
     ctl.montarCiclo = (form) => { editandoCiclo = false; montar(form); };
     ctl.cancelarCiclo = () => { editandoCiclo = false; render(); };
-    const horas = c?.horas || (S.diagnostico?.respostas ? Math.max(6, Math.round(S.diagnostico.respostas.horasDia * S.diagnostico.respostas.dias.length)) : 20);
+    const horas = c?.horas || (diagDaTrilha()?.respostas ? Math.max(6, Math.round(diagDaTrilha().respostas.horasDia * diagDaTrilha().respostas.dias.length)) : 20);
     const sessao = c?.sessaoMin || 60;
-    const fat = cc.fatias(dps, S.diagnostico);
+    const fat = cc.fatias(dps, diagDaTrilha());
     return `<h1>Ciclo de estudos</h1>
     <p class="muted">Inspirado no método de Alexandre Meirelles. Em vez de prender cada matéria a um dia da semana, você segue uma fila de sessões: terminou uma, passa para a próxima; terminou a fila, começa outra volta. Se um dia não der para estudar, nada se perde: a fila espera por você.</p>
     <form class="card" data-form="montarCiclo">
@@ -2409,14 +2430,14 @@ function viewCiclo() {
       <div class="row" style="gap:.4rem;flex-wrap:wrap">${cc.SESSAO_OPCOES.map((m) => `<label class="tag"><input type="radio" name="sessao" value="${m}" ${m === sessao ? 'checked' : ''}> ${m} min</label>`).join('')}</div>
       <p class="small muted">Sessões de 60 minutos são um bom começo: dá para ver a teoria e resolver questões. Com pouco tempo no dia, use 30 ou 45.</p>
       <h2 style="font-size:1.2rem">3. Como cada matéria é para você?</h2>
-      <p class="small muted" style="margin-top:0">Matéria difícil ganha mais sessões; matéria fácil, menos. Toda matéria da prova entra pelo menos uma vez por volta.${S.diagnostico ? ' A sugestão vem do seu diagnóstico.' : ''}</p>
-      <ul class="clean ciclo-dif">${dps.filter((x) => fat[x.id] > 0).map((x) => { const atual = c?.dificuldade?.[x.id] || cc.dificuldadeSugerida(S.diagnostico, x.id); return `<li><span class="small"><b>${esc(x.nome)}</b> <span class="muted">· ${Math.round(fat[x.id] * 100)}% ${S.diagnostico?.aplicado ? 'da sua grade' : 'da prova'}</span></span>
+      <p class="small muted" style="margin-top:0">Matéria difícil ganha mais sessões; matéria fácil, menos. Toda matéria da prova entra pelo menos uma vez por volta.${diagDaTrilha() ? ' A sugestão vem do seu diagnóstico.' : ''}</p>
+      <ul class="clean ciclo-dif">${dps.filter((x) => fat[x.id] > 0).map((x) => { const atual = c?.dificuldade?.[x.id] || cc.dificuldadeSugerida(diagDaTrilha(), x.id); return `<li><span class="small"><b>${esc(x.nome)}</b> <span class="muted">· ${Math.round(fat[x.id] * 100)}% ${diagDaTrilha()?.aplicado ? 'da sua grade' : 'da prova'}</span></span>
         <select name="dif-${x.id}" aria-label="Dificuldade de ${esc(x.nome)}">${Object.entries(cc.DIFICULDADE).map(([k, v]) => `<option value="${k}" ${k === atual ? 'selected' : ''}>${v.rotulo}</option>`).join('')}</select></li>`; }).join('')}</ul>
       <div class="stack"><button class="btn primary block" type="submit">${c ? 'Remontar o ciclo' : 'Montar meu ciclo'}</button>${c ? '<button class="btn block" type="button" data-act="cancelarCiclo">Cancelar</button>' : ''}</div>
       ${c ? '<p class="small muted">Remontar começa uma fila nova. As horas que você já estudou continuam no histórico.</p>' : ''}
     </form>`;
   }
-  const s = cc.sessaoAtual(c); const ds = disciplina(s.disciplina);
+  const s = cc.sessaoAtual(c); const ds = disciplinaAtiva(s.disciplina);
   const res = cc.resumoVolta(c);
   const semana = cc.minutosSemana(c, addDays(d, -6));
   const fmtMin = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ''}` : `${m} min`);
@@ -2456,9 +2477,9 @@ function viewCiclo() {
     <span class="bar grossa" role="img" aria-label="Volta ${res.pct}% concluída"><i style="width:${res.pct}%"></i></span>
     <p class="small muted">${fmtMin(res.totalFeito)} de ${fmtMin(res.totalPlan)} nesta volta · ${c.voltas} ${c.voltas === 1 ? 'volta completa' : 'voltas completas'} · ${fmtMin(semana)} nos últimos 7 dias.</p>
     <h3 class="small" style="margin:.6rem 0 .3rem">Próximas da fila</h3>
-    <ol class="clean ciclo-fila">${proximas.map((x) => `<li>${dicon(disciplina(x.disciplina))}<span class="small">${esc(disciplina(x.disciplina).nome)}</span><span class="small muted num">${x.minutos} min</span></li>`).join('')}</ol>
+    <ol class="clean ciclo-fila">${proximas.map((x) => `<li>${dicon(disciplinaAtiva(x.disciplina))}<span class="small">${esc(disciplinaAtiva(x.disciplina).nome)}</span><span class="small muted num">${x.minutos} min</span></li>`).join('')}</ol>
     <details style="margin-top:.6rem"><summary class="small">Tempo de cada matéria na volta</summary>
-      <ul class="clean ciclo-lista">${res.linhas.map((l) => `<li><span class="small">${esc(disciplina(l.id).nome)}</span><span class="bar fina dupla" role="img" aria-label="Planejado ${fmtMin(l.planejado)}, feito ${fmtMin(l.feito)}"><i class="alvo" style="width:${Math.round((l.planejado / res.totalPlan) * 100 * 3)}%"></i><i class="real" style="width:${Math.min(100, Math.round((l.feito / res.totalPlan) * 100 * 3))}%"></i></span><span class="small num muted">${fmtMin(l.feito)}/${fmtMin(l.planejado)}</span></li>`).join('')}</ul></details>
+      <ul class="clean ciclo-lista">${res.linhas.map((l) => `<li><span class="small">${esc(disciplinaAtiva(l.id).nome)}</span><span class="bar fina dupla" role="img" aria-label="Planejado ${fmtMin(l.planejado)}, feito ${fmtMin(l.feito)}"><i class="alvo" style="width:${Math.round((l.planejado / res.totalPlan) * 100 * 3)}%"></i><i class="real" style="width:${Math.min(100, Math.round((l.feito / res.totalPlan) * 100 * 3))}%"></i></span><span class="small num muted">${fmtMin(l.feito)}/${fmtMin(l.planejado)}</span></li>`).join('')}</ul></details>
   </section>
   <details class="card"><summary>Como funciona o ciclo</summary>
     <ul class="small">
@@ -2475,7 +2496,7 @@ let editandoCiclo = false;
 
 function viewDiagnostico() {
   const d = hoje();
-  const dps = DISCIPLINAS.filter((x) => !x.complementar);
+  const dps = disciplinasAtivas().filter((x) => !x.complementar);
   ctl.sair = () => { diagFluxo = null; location.hash = '#/hoje'; };
   ctl.refazer = () => { diagFluxo = { passo: 'questionario' }; render(); };
   const topo = (txt = '') => `<div class="sessao-top"><button class="btn small" data-act="sair">Sair</button><span class="etapa">${txt}</span></div>`;
@@ -2492,7 +2513,7 @@ function viewDiagnostico() {
       const erros = dg.validarQuestionario(respostas);
       if (erros.length) { toast(erros[0]); return; }
       const feitas = new Set(S.tentativas.map((t) => t.questao));
-      const ids = dg.escolherQuestoesDiagnostico(todasQuestoes(), DISCIPLINAS, { semente: jg.sementeDe(P.id + new Date().toISOString()), feitas });
+      const ids = dg.escolherQuestoesDiagnostico(questoesAtivas().map(naMateriaAtiva), disciplinasAtivas(), { semente: jg.sementeDe(P.id + new Date().toISOString()), feitas });
       diagFluxo = { passo: 'questoes', respostas, ids, idx: 0, escolhas: {} };
       render();
     };
@@ -2533,7 +2554,7 @@ function viewDiagnostico() {
 function concluirDiagnostico() {
   const f = diagFluxo;
   const qs = f.ids.map((id) => questao(id));
-  const novo = dg.criarDiagnostico({ respostas: f.respostas, questoes: qs, escolhas: f.escolhas, disciplinas: DISCIPLINAS, data: hoje() });
+  const novo = dg.criarDiagnostico({ respostas: f.respostas, questoes: qs.map(naMateriaAtiva), escolhas: f.escolhas, disciplinas: disciplinasAtivas(), data: hoje() });
   S.diagnostico = { ...novo, vezes: (S.diagnostico?.vezes || 0) + 1, tentativas: Object.fromEntries(qs.map((q) => [q.id, S.tentativas.filter((t) => t.questao === q.id && t.contexto === 'diagnostico').at(-1)?.id || null])) };
   diagFluxo = null;
   salvar('Diagnóstico concluído. Veja sua grade.');
@@ -2625,7 +2646,7 @@ function viewSimulados() {
   return `<h1>Simulados</h1>
   <section class="card destaque"><div class="kicker">Novo · prova inteira com relógio</div>
     <h2 style="margin:.3rem 0 .4rem">Simulado completo cronometrado</h2>
-    <p>${totalQuestoes(DISCIPLINAS)} questões sorteadas do banco na quantidade de cada matéria do edital, com cronômetro. No fim, um relatório mostra onde você perde pontos: matéria, assunto, tipo de erro e tempo.</p>
+    <p>${totalQuestoes(disciplinasAtivas())} questões sorteadas do banco na quantidade de cada matéria do edital, com cronômetro. No fim, um relatório mostra onde você perde pontos: matéria, assunto, tipo de erro e tempo.</p>
     <a class="btn primary" href="#/simulados/completo">${comp ? `Continuar (questão ${comp.idx + 1} de ${comp.questoes.length})` : 'Começar simulado completo'}</a>
     ${res('completo').length ? `<ul class="clean list" style="margin-top:.8rem">${res('completo').slice(-3).reverse().map(linhaRes).join('')}</ul>` : ''}
   </section>
@@ -2641,7 +2662,7 @@ function viewSimulados() {
     ${res('mini').length ? `<ul class="clean list" style="margin-top:.8rem">${res('mini').slice(-3).reverse().map(linhaRes).join('')}</ul>` : ''}
   </section>
   <section class="card"><h2 style="margin-top:0">Banco de questões</h2>
-    <p>${todasQuestoes().length} questões com comentário logo após cada resposta. Escolha a matéria e pratique no seu ritmo.</p>
+    <p>${questoesAtivas().length} questões com comentário logo após cada resposta. Escolha a matéria e pratique no seu ritmo.</p>
     <a class="btn" href="#/questoes">Praticar por matéria</a></section>
   ${PROVAS.length ? `<section class="card"><h2 style="margin-top:0">Provas anteriores</h2>
     <p>Catálogo das provas anteriores e o mapa de assuntos que a banca cobrou.</p>
@@ -2691,8 +2712,8 @@ function viewSimulado(tipo) {
       const sel = document.getElementById('tempo-sim'); const limiteMin = sel ? Number(sel.value) : 0;
       if (tipo === 'espelho') ordem = QUESTOES_ESPELHO.map((q) => q.id);
       else if (tipo === 'desafio-oficial') ordem = sortearQuestoesDesafio(todasQuestoes(), S);
-      else if (tipo === 'completo') ordem = rel.montarCompleto(todasQuestoes(), DISCIPLINAS, { feitas: new Set(S.tentativas.map((t) => t.questao)) });
-      else if (tipo === 'pegadinha') ordem = jg.embaralhar(jg.questoesPegadinha(todasQuestoes()), jg.sementeDe(String(Date.now()))).slice(0, 10).map((q) => q.id);
+      else if (tipo === 'completo') ordem = rel.montarCompleto(todasQuestoes(), disciplinasAtivas(), { feitas: new Set(S.tentativas.map((t) => t.questao)) });
+      else if (tipo === 'pegadinha') ordem = jg.embaralhar(jg.questoesPegadinha(questoesAtivas()), jg.sementeDe(String(Date.now()))).slice(0, 10).map((q) => q.id);
       else {
         const tids = new Set(disciplinasAtivas().flatMap((dd) => dd.topicos.map((t) => t.id)));
         const pool = todasQuestoes().filter((q) => tids.has(q.topico));
@@ -2708,13 +2729,13 @@ function viewSimulado(tipo) {
       <select id="tempo-sim" style="display:block;margin:.3rem 0 1rem">${rel.TEMPOS_SIMULADO.map((t) => `<option value="${t.min}" ${t.min === 240 ? 'selected' : ''}>${t.rotulo}</option>`).join('')}</select>
       <p class="small muted">Confira no edital o tempo da prova. O relógio só corre com o simulado aberto: ao pausar, ele para. Quando o tempo acaba, as questões que faltam ficam em branco, como na prova.</p>` : '';
     const info = tipo === 'completo'
-      ? `<ul><li>${totalQuestoes(DISCIPLINAS)} questões sorteadas do banco, na quantidade de cada matéria do edital (as que você ainda não fez vêm primeiro).</li><li>Uma por tela, sem comentário até o fim, como na prova.</li><li>Pontuação com os pesos do edital (máximo ${maxObjetiva(DISCIPLINAS)}).</li><li>No fim: relatório de onde você perde pontos.</li></ul><p class="small muted">Questões autorais, em revisão.</p>`
+      ? `<ul><li>${totalQuestoes(disciplinasAtivas())} questões sorteadas do banco, na quantidade de cada matéria do edital (as que você ainda não fez vêm primeiro).</li><li>Uma por tela, sem comentário até o fim, como na prova.</li><li>Pontuação com os pesos do edital (máximo ${maxObjetiva(disciplinasAtivas())}).</li><li>No fim: relatório de onde você perde pontos.</li></ul><p class="small muted">Questões autorais, em revisão.</p>`
       : tipo === 'espelho'
       ? `<ul><li>${QUESTOES_ESPELHO.length} questões, na ordem da prova anterior.</li><li>Comentários de todas as alternativas no fim.</li><li>Pontuação com os pesos do edital (máximo ${maxObjetiva(DISCIPLINAS)}).</li><li>Pode pausar e continuar quando quiser.</li></ul>
          <p class="small muted">Questões autorais “espelho”: mesmo assunto da questão original, com texto e situação próprios. A prova original não é reproduzida.</p>`
       : tipo === 'desafio-oficial'
         ? `<ul><li>${QUESTOES_DESAFIO} questões das disciplinas em comum entre Soldado e Oficial.</li><li>Sem comentários até o final.</li><li>Acertou ${MIN_PCT_DESAFIO}% ou mais (14 de 20): conquista o bônus de Oficial.</li><li>Se não atingir ${MIN_PCT_DESAFIO}%, poderá refazer depois de 3 dias.</li></ul>`
-      : tipo === 'pegadinha' ? `<ul><li>${Math.min(10, jg.questoesPegadinha(todasQuestoes()).length)} questões com armadilhas clássicas de banca, uma por tela.</li><li>No fim, cada comentário explica qual era a pegadinha.</li><li>Pode pausar e continuar depois.</li></ul><p class="small muted">Questões autorais, em revisão.</p>`
+      : tipo === 'pegadinha' ? `<ul><li>${Math.min(10, jg.questoesPegadinha(questoesAtivas()).length)} questões com armadilhas clássicas de banca, uma por tela.</li><li>No fim, cada comentário explica qual era a pegadinha.</li><li>Pode pausar e continuar depois.</li></ul><p class="small muted">Questões autorais, em revisão.</p>`
         : '<ul><li>10 questões variadas da trilha ativa, uma por tela.</li><li>Comentários no fim.</li><li>Pontuação pelo peso de cada disciplina.</li><li>Pode pausar e continuar depois.</li></ul>';
     return `<p><a href="${tipo === 'desafio-oficial' ? '#/oficial' : '#/simulados'}">← Voltar</a></p><h1>${ROTULO_SIM[tipo]}</h1>${info}${escolhaTempo}
       <button class="btn primary block" data-act="iniciar">Começar</button>`;
@@ -2734,7 +2755,7 @@ function viewSimulado(tipo) {
     relogioHTML = `<span class="relogio-sim ${r < 15 * 60000 ? 'alerta' : ''}" role="timer" aria-label="Tempo restante"><b id="relogio-sim" class="num">${fmtRelogio(r)}</b></span>`;
   }
   const q = questao(sim.questoes[sim.idx]);
-  const disc = disciplina(q.disciplina);
+  const disc = ['espelho', 'desafio-oficial'].includes(tipo) ? disciplina(q.disciplina) : disciplinaDaQuestao(q);
   const topo = `<div class="sessao-top"><button class="btn small" data-act="sair">Pausar e sair</button>${relogioHTML}<span class="etapa">Questão ${sim.idx + 1} de ${sim.questoes.length}</span></div>
     <div class="progress" aria-hidden="true" style="margin-bottom:1rem"><span style="width:${Math.round((sim.idx / sim.questoes.length) * 100)}%"></span></div>`;
   ctl.responder = (form) => {
@@ -2799,7 +2820,7 @@ function viewResultadoSimulado(id) {
 
 function relatorioPerdasHTML(sim) {
   const itens = sim.questoes.map((qid) => {
-    const q = questao(qid); const t = S.tentativas.find((x) => x.id === sim.tentativas[qid]); const dd = disciplina(q.disciplina);
+    const q = questao(qid); const t = S.tentativas.find((x) => x.id === sim.tentativas[qid]); const dd = ['espelho', 'desafio-oficial'].includes(sim.tipo) ? disciplina(q.disciplina) : disciplinaDaQuestao(q);
     return { disciplina: dd.id, nome: dd.nome, topico: q.topico, topicoNome: topico(q.topico)?.titulo || q.topico, peso: dd.peso, correta: Boolean(t?.correta), confianca: t?.confianca, duracaoMs: t?.duracaoMs || 0, branco: Boolean(sim.respostas[qid]?.branco) };
   });
   const r = rel.relatorioPerdas(itens);
@@ -2812,7 +2833,7 @@ function relatorioPerdasHTML(sim) {
     <h3 class="small">Por matéria</h3>
     <ul class="clean ciclo-lista">${r.porMateria.filter((g) => g.perdidos).map((g) => `<li><span class="small">${esc(g.nome)}</span><span class="bar fina" role="img" aria-label="${pct(g.pctDoPerdido)} dos pontos perdidos"><i style="width:${pct(g.pctDoPerdido)}"></i></span><span class="small num muted">−${g.perdidos} (${g.erros}/${g.total})</span></li>`).join('')}</ul>
     <h3 class="small">Assuntos que mais tiraram pontos</h3>
-    <ol class="small">${r.porAssunto.slice(0, 6).map((g) => `<li><b>${esc(g.nome)}</b> <span class="muted">(${esc(disciplina(g.disciplina).nome)})</span>: ${g.erros} de ${g.total} erradas, −${g.perdidos} pontos · <a href="#/questoes/praticar?t=${g.id}">praticar</a> · <a href="#/vespera/${g.id}">resumo</a></li>`).join('')}</ol>
+    <ol class="small">${r.porAssunto.slice(0, 6).map((g) => `<li><b>${esc(g.nome)}</b> <span class="muted">(${esc(disciplinaAtiva(g.disciplina)?.nome || g.disciplina)})</span>: ${g.erros} de ${g.total} erradas, −${g.perdidos} pontos · <a href="#/questoes/praticar?t=${g.id}">praticar</a> · <a href="#/vespera/${g.id}">resumo</a></li>`).join('')}</ol>
     <h3 class="small">Tipo de erro</h3>
     <ul class="small">${causas.map(([k, rot, dica]) => `<li><b>${rot}</b>: ${r.causas[k]} ${r.causas[k] === 1 ? 'questão' : 'questões'} (−${r.pontosCausa[k]} pontos), ${dica}.</li>`).join('')}</ul>
     ${r.sorte ? `<p class="small muted">Atenção: ${r.sorte} dos seus pontos vieram de acertos com dúvida ou chute. Na prova, eles podem escapar.</p>` : ''}
@@ -2936,7 +2957,7 @@ function viewQuestoes() {
   return `<p style="margin:0 0 .6rem"><a href="#/simulados" class="btn ghost small" style="padding-left:0">← Simulados</a></p>
   <h1>Banco de questões</h1>
   <p class="muted">Responda e veja na hora o comentário de cada alternativa, com um jeito simples de entender o assunto.</p>
-  <a class="card materia destaque" href="#/questoes/praticar?d=todas"><span class="topo"><span class="kicker">Todas as matérias</span><span class="pct num">${feitas(qs)}/${qs.length} feitas</span></span><span class="nome">Praticar misturado</span></a>
+  <a class="card materia destaque" href="#/questoes/praticar?d=todas"><span class="topo"><span class="kicker">Todas as matérias</span><span class="pct num">${feitas(questoesAtivas())}/${questoesAtivas().length} feitas</span></span><span class="nome">Praticar misturado</span></a>
   ${PROVAS.filter((pp) => pp.espelho === 'disponivel').map((pp) => { const l = qs.filter((q) => q.origem?.prova === pp.id); return `<a class="card materia" href="#/questoes/praticar?p=${pp.id}"><span class="topo"><span class="kicker">Espelho · ${esc(pp.banca)} ${pp.ano}</span><span class="pct num">${feitas(l)}/${l.length} feitas</span></span><span class="nome">${esc(pp.rotulo || pp.orgao)} · ${esc(pp.cargo.split(' — ').length > 1 && !pp.rotulo ? pp.cargo.split(' — ').pop() : pp.cargo.split(' (')[0].replace(' — Prova 1', '').replace(' — Prova 2', ''))}</span></a>`; }).join('')}
   ${discs.map((dd) => { const l = questoesDaDiscAtiva(dd); if (!l.length) return ''; return `<a class="card materia" href="#/questoes/praticar?d=${dd.id}"><span class="topo"><span class="kicker">${dd.grupo === 'Específicos' ? 'Específica' : 'Geral'} · peso ${dd.peso}</span><span class="pct num">${feitas(l)}/${l.length} feitas</span></span><span class="nome">${esc(dd.nome)}</span></a>`; }).join('')}
   <p class="nota-rodape">${ICO.info}<span>Questões autorais. As do tipo “espelho” seguem o assunto de uma questão real e indicam a prova de origem.</span></p>`;
@@ -2945,14 +2966,14 @@ function viewQuestoes() {
 function viewPraticar(disc) {
   if ((!filaBanco || filaBanco.disc !== disc) && (disc === 'mistura' || disc === 'volta')) {
     const sem = Date.now() % 100000;
-    filaBanco = { disc, ids: disc === 'mistura' ? ap.filaMisturada(todasQuestoes(), S.tentativas, { semente: sem }) : ap.filaRetorno(todasQuestoes(), S.tentativas, { semente: sem }), idx: 0, tid: null };
+    filaBanco = { disc, ids: disc === 'mistura' ? ap.filaMisturada(questoesAtivas(), S.tentativas, { semente: sem }) : ap.filaRetorno(questoesAtivas(), S.tentativas, { semente: sem }), idx: 0, tid: null };
   }
   if (!filaBanco || filaBanco.disc !== disc) {
     const ultimo = (id) => S.tentativas.filter((t) => t.questao === id).at(-1)?.quando || '';
     const dObj = !disc.startsWith('prova:') && !disc.startsWith('topico:') && disc !== 'todas' ? disciplinaAtiva(disc) : null;
     const lista = (dObj
       ? questoesDaDiscAtiva(dObj)
-      : todasQuestoes().filter((q) => disc === 'todas' || (disc.startsWith('prova:') ? q.origem?.prova === disc.slice(6) : q.topico === disc.slice(7)))
+      : (disc === 'todas' ? questoesAtivas() : todasQuestoes()).filter((q) => disc === 'todas' || (disc.startsWith('prova:') ? q.origem?.prova === disc.slice(6) : q.topico === disc.slice(7)))
     ).sort((a, b) => ultimo(a.id).localeCompare(ultimo(b.id)));
     filaBanco = { disc, ids: lista.slice(0, 10).map((q) => q.id), idx: 0, tid: null };
   }
@@ -3052,7 +3073,7 @@ function viewDiscursiva(id) {
 function viewCaderno(aba) {
   const { query } = rota();
   const topicoPre = query.get('topico') || '';
-  const todos = DISCIPLINAS.flatMap((d) => d.topicos.map((t) => ({ ...t, disc: d.nome })));
+  const todos = disciplinasAtivas().flatMap((d) => d.topicos.map((t) => ({ ...t, disc: d.nome })));
   const opcoes = (sel) => todos.map((t) => `<option value="${t.id}" ${t.id === sel ? 'selected' : ''}>${esc(t.id)} — ${esc(t.titulo)}</option>`).join('');
 
   ctl.salvarNota = (f) => {
@@ -3467,7 +3488,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v16';
+const VERSAO_APP = 'v17';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash, `/${CURSO.id}/`);

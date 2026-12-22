@@ -8,7 +8,9 @@ export function montarCompleto(questoes, disciplinas, { feitas = new Set(), sort
   const cota = (d) => d.questoes || (d.itensBloco ? Math.round(d.itensBloco / disciplinas.filter((x) => x.grupo === d.grupo).length) : 0);
   for (const d of disciplinas) {
     if (!cota(d)) continue;
-    const qs = questoes.filter((q) => q.disciplina === d.id).map((q) => ({ id: q.id, nova: feitas.has(q.id) ? 1 : 0, r: sorte() }));
+    // Matéria de trilha pode juntar assuntos de várias disciplinas: aí a escolha é pelo assunto.
+    const tids = d.fontesDisc && new Set(d.topicos.map((t) => t.id));
+    const qs = questoes.filter((q) => (tids ? tids.has(q.topico) : q.disciplina === d.id)).map((q) => ({ id: q.id, nova: feitas.has(q.id) ? 1 : 0, r: sorte() }));
     qs.sort((a, b) => a.nova - b.nova || a.r - b.r);
     ids.push(...qs.slice(0, cota(d)).map((x) => x.id));
   }
