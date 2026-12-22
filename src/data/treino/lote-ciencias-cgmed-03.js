@@ -127,7 +127,7 @@ export default questoesFCC('CGMED', 'pmba-cgmed-l03', [
     '30:2.',
     ['15:1.', 'Não é a recomendação para adulto.'],
     ['5:1.', 'Recomendação antiga e abandonada.'],
-    ['2:30.', 'Invertido.'],
+    ['2:30.', 'Inverte a ordem: são 30 compressões para 2 ventilações.'],
     ['15:2.', 'É a relação de dois socorristas em crianças.']],
   ['CGMED-01', 'Na reanimação de adulto, a profundidade de compressão torácica recomendada é de',
     'Pelo menos 5 cm, sem exceder 6 cm, permitindo o retorno completo do tórax.',

@@ -69,7 +69,7 @@ export default questoesFCC('CGMED', 'pmba-cgmed-l01', [
   ['CGMED-01', 'O lactato sérico elevado no paciente em choque indica',
     'Metabolismo anaeróbio por hipoperfusão tecidual, e serve para estimar gravidade e acompanhar a resposta ao tratamento.',
     'metabolismo anaeróbio por hipoperfusão.',
-    ['boa perfusão dos tecidos.', 'É o contrário.'],
+    ['boa perfusão dos tecidos.', 'Lactato alto indica hipoperfusão, não boa perfusão.'],
     ['infecção urinária específica.', 'Não é específico de infecção alguma.'],
     ['hidratação venosa excessiva do paciente.', 'Indica hipoperfusão, não excesso de volume.'],
     ['ausência de choque.', 'Sugere hipoperfusão.']],

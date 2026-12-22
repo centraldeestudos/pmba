@@ -128,7 +128,7 @@ export default questoesFCC('GEOG', 'pmba-geog-l01', [
     'Ao crescimento desproporcional de uma grande cidade em relação às demais da rede urbana, concentrando serviços e população.',
     'à concentração excessiva numa só cidade.',
     ['a uma rede de cidades médias equilibrada.', 'É o contrário da macrocefalia.'],
-    ['ao esvaziamento das grandes metrópoles.', 'É o contrário.'],
+    ['ao esvaziamento das grandes metrópoles.', 'É a concentração excessiva de população nas metrópoles, não o esvaziamento.'],
     ['ao crescimento vertical por prédios altos.', 'Isso é verticalização.'],
     ['à união física de duas ou mais cidades.', 'Isso é conurbação.']],
   ['GEOG-02', 'A segregação socioespacial nas cidades brasileiras expressa-se, por exemplo,',

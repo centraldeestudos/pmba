@@ -112,7 +112,7 @@ export default questoesFCC('GEOG', 'pmba-geog-l03', [
     'Percentual da propriedade rural que deve manter vegetação nativa, variando por bioma e região (maior na Amazônia Legal).',
     'parcela do imóvel rural com mata nativa.',
     ['área urbana destinada a parques.', 'É instituto rural.'],
-    ['área de desmatamento livre.', 'É o contrário.'],
+    ['área de desmatamento livre.', 'A Reserva Legal é área de vegetação nativa protegida.'],
     ['margem de rio protegida (APP).', 'APP é outro instituto do Código Florestal.'],
     ['percentual fixo de 50% em todo o território nacional.', 'O percentual varia por região e bioma.']],
 

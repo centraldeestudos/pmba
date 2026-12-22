@@ -104,7 +104,7 @@ export default questoesFCC('GEOG', 'pmba-geog-l05', [
   ['GEOG-01', 'A brisa marítima, que sopra do mar para a terra durante o dia, ocorre porque',
     'A terra aquece mais rápido, forma baixa pressão, e o ar do mar (mais frio, alta pressão) desloca-se para o continente.',
     'a terra aquece mais rápido que o mar.',
-    ['o mar aquece mais rápido que a terra.', 'É o contrário.'],
+    ['o mar aquece mais rápido que a terra.', 'A terra aquece mais rápido que o mar durante o dia.'],
     ['a pressão é maior sobre a terra.', 'De dia a pressão é menor sobre a terra.'],
     ['o ar sobre o mar é mais quente.', 'De dia o ar sobre o mar é mais frio.'],
     ['a terra esfria mais rápido de dia.', 'De dia a terra aquece.']],
