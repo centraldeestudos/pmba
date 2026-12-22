@@ -478,13 +478,13 @@ let vozes = [];
 function carregarVozes() { vozes = window.speechSynthesis?.getVoices() || []; }
 if (leitor) { carregarVozes(); window.speechSynthesis.onvoiceschanged = () => { carregarVozes(); if (location.hash.startsWith('#/ajustes')) render(); }; }
 const vozAtual = () => escolherVoz(vozes, S?.ajustes?.voz);
-// Narração neural gravada (voz Antonio): quando a aula tem áudio atualizado, toca o arquivo; senão, usa a voz do aparelho.
+// Narração neural gravada (voz Brian): quando a aula tem áudio atualizado, toca o arquivo; senão, usa a voz do aparelho.
 let audioEl = null;
 function pararAudio() { if (audioEl) { audioEl.pause(); audioEl.removeAttribute('src'); audioEl = null; } }
 const nomeVoz = (v) => v.name.replace(/^Microsoft\s+/, '').replace(/\s*-\s*Portuguese.*$/i, '');
 function ttsHTML(temAudio = false) {
   if (!temAudio && !leitor) return '';
-  const rotulo = temAudio ? 'Voz: Antonio (narração gravada)' : vozAtual() ? `Voz: ${nomeVoz(vozAtual())}` : '';
+  const rotulo = temAudio ? 'Voz: Brian (narração gravada)' : vozAtual() ? `Voz: ${nomeVoz(vozAtual())}` : '';
   return `<div class="tts" aria-label="Leitura em voz alta"><button class="btn small" data-act="ouvir">▶ Ouvir</button><button class="btn small" data-act="pausarVoz">Pausar</button><button class="btn small" data-act="continuarVoz">Retomar</button><button class="btn small" data-act="pararVoz">Parar</button>${rotulo ? `<span class="small muted voz-nome">${esc(rotulo)}</span>` : ''}</div>`;
 }
 function ligarTTS(textoFn, audioFn = null) {
@@ -3488,7 +3488,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v17';
+const VERSAO_APP = 'v18';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash, `/${CURSO.id}/`);

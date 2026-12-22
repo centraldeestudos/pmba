@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { AULAS } from '../src/data/aulas.js';
 import { NARRACAO } from '../src/data/narracao.js';
+import { VESPERA } from '../src/data/vespera/index.js';
 import { textosNarracao, hashTexto, audioDaCamada } from '../src/logic/narracao.js';
 
 const a = AULAS.find((x) => x.id === 'rlm-02-conjuntos') || AULAS[0];
@@ -23,10 +24,10 @@ test('áudio só é usado quando corresponde ao texto atual da aula', () => {
   assert.equal(audioDaCamada(a, 'prova', {}), null);
 });
 
-test('mapa da narração: cada áudio aponta para uma aula existente e o arquivo existe', () => {
-  const ids = new Set(AULAS.flatMap((x) => ['zero', 'melhor', 'prova'].map((c) => `${x.id}-${c}`)));
+test('mapa da narração: cada áudio aponta para uma aula ou resumo existente e o arquivo existe', () => {
+  const ids = new Set([...AULAS.flatMap((x) => ['zero', 'melhor', 'prova'].map((c) => `${x.id}-${c}`)), ...Object.keys(VESPERA).map((k) => `v-${k}`)]);
   for (const [id, reg] of Object.entries(NARRACAO)) {
-    assert.ok(ids.has(id), `${id} não é uma aula/camada`);
+    assert.ok(ids.has(id), `${id} não é aula/camada nem resumo`);
     assert.ok(reg.d > 5, `${id} curto demais`);
     assert.ok(existsSync(new URL(`../audio/${id}.mp3`, import.meta.url)), `${id}.mp3 ausente`);
   }
