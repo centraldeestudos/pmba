@@ -279,7 +279,7 @@ export default questoesFCC('GEOG', 'pmba-geog-l04', [
     ['embarcar turistas para a Chapada.', 'A Chapada fica no interior.'],
     ['escoar apenas as frutas irrigadas de Juazeiro.', 'Não é a principal função.'],
     ['receber cruzeiros turísticos.', 'Os cruzeiros usam o porto de Salvador.'],
-    ['escoar a soja do oeste por via ferroviária.', 'O pré-sal é petróleo, não soja.']],
+    ['escoar o cacau, no lugar do porto de Ilhéus.', 'O cacau do sul baiano sai pelo porto de Ilhéus.']],
   ['GEOG-03', 'O candomblé, religião afro-brasileira com forte presença na Bahia,',
     'Cultua orixás, inquices ou voduns, conforme a nação, e tem terreiros tombados como patrimônio, como a Casa Branca do Engenho Velho.',
     'cultua divindades de origem africana.',
