@@ -3,7 +3,7 @@ import { questoesFCC } from './fcc.js';
 
 export const LOTE_GERAIS_MAT_01 = questoesFCC('MAT', 'pmba-mat-l01', [
   ['MAT-01', 'Em uma progressão aritmética, o primeiro termo é 7 e a razão é 4. O 20º termo dessa progressão é:', 'an = a1 + (n − 1)r = 7 + 19 · 4 = 7 + 76 = 83.',
-    '83', ['80', 'Calculou 20 · 4 e esqueceu o primeiro termo.'], ['87', 'Usou n · r = 80 e somou 7.'], ['79', 'Usou (n − 2)r.'], ['84', 'Erro de soma.']],
+    '83', ['80', 'Calculou 20 · 4 e esqueceu o primeiro termo.'], ['87', 'Usou n · r = 80 e somou 7.'], ['79', 'Usou (n − 2)r.'], ['84', 'Usou a1 = 8: 8 + 19 · 4.']],
   ['MAT-01', 'A soma dos 50 primeiros números ímpares positivos (1 + 3 + 5 + ... + 99) é:', 'A soma dos n primeiros ímpares é n²: 50² = 2.500.',
     '2.500', ['2.450', 'Somou 49 termos.'], ['5.000', 'Usou n · 100.'], ['2.550', 'É a soma 2 + 4 + ... + 100.'], ['1.250', 'Dividiu por 2 sem motivo.']],
   ['MAT-01', 'Em uma progressão geométrica de primeiro termo 3 e razão 2, o 6º termo é:', 'an = a1 · q^(n−1) = 3 · 2⁵ = 3 · 32 = 96.',
@@ -95,7 +95,7 @@ export const LOTE_GERAIS_MAT_01 = questoesFCC('MAT', 'pmba-mat-l01', [
   ['MAT-05', 'A distância entre os pontos A(1, 2) e B(4, 6) é:', 'd = √((4 − 1)² + (6 − 2)²) = √(9 + 16) = 5.',
     '5', ['7', 'Somou 3 + 4.'], ['25', 'Esqueceu a raiz.'], ['√7', 'Somou antes de elevar.'], ['12', 'Multiplicou as diferenças 3 · 4.']],
   ['MAT-05', 'O valor de sen 30° + cos 60° é:', 'sen 30° = 1/2 e cos 60° = 1/2. Soma = 1.',
-    '1', ['√3', 'Usou sen 60° + cos 30°.'], ['1/2', 'Considerou só um termo.'], ['√3/2', 'Erro de tabela.'], ['0', 'Supôs que se anulam.']],
+    '1', ['√3', 'Usou sen 60° + cos 30°.'], ['1/2', 'Considerou só um termo.'], ['√3/2', 'Usou o valor de sen 60° ou cos 30°.'], ['0', 'Supôs que se anulam.']],
   ['MAT-05', 'Uma escada de 5 m está apoiada em uma parede, com o pé a 3 m da base da parede. A altura atingida pela escada é:', 'Pitágoras: h² = 5² − 3² = 16 → h = 4 m.',
     '4 m', ['2 m', 'Subtraiu 5 − 3.'], ['8 m', 'Somou 5 + 3.'], ['√34 m', 'Somou os quadrados.'], ['16 m', 'Esqueceu a raiz.']],
   ['MAT-05', 'A soma dos ângulos internos de um hexágono convexo é:', 'S = (n − 2) · 180° = 4 · 180° = 720°.',
