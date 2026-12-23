@@ -19,8 +19,10 @@ export function blocosExplicacao(q) {
   const i = q.alternativas.findIndex((a) => a.correta); const certa = q.alternativas[i];
   return preparar([ehCertoErrado(q) ? `O item está ${certa.texto.trim().toLowerCase()}.` : `A resposta é a alternativa ${LETRAS[i]}. ${certa.texto}`, certa.comentario.replace(/^(isso|exato|correto|certo|perfeito)[.!]\s*/i, ''), q.armadilha && `A pegadinha. ${q.armadilha}`]);
 }
+// A abertura é uma frase bem brasileira de propósito: a voz gravada escolhe o idioma pelas primeiras palavras, e um
+// título solto (“Cálculos, infecções…”) saía em espanhol, italiano ou inglês.
 export function blocosVespera(titulo, resumo, secoes) {
-  return preparar([titulo, ...secoes.filter(([k]) => k !== 'base' && resumo[k]?.length).flatMap(([k, nome]) => [nome, ...resumo[k]])]);
+  return preparar([`Vamos à revisão de hoje. O assunto é: ${titulo}`, ...secoes.filter(([k]) => k !== 'base' && resumo[k]?.length).flatMap(([k, nome]) => [nome, ...resumo[k]])]);
 }
 export function audioDoTexto(id, blocos, mapa = NARRACAO) {
   const reg = mapa[id];

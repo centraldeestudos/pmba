@@ -24,7 +24,7 @@ test('ouvir: a explicação diz o gabarito e o motivo', () => {
 });
 test('ouvir: o resumo lê o conteúdo e pula as referências', () => {
   const b = blocosVespera('Crase', { cai: ['**Regra**'], base: ['Lei'] }, [['cai', 'O que mais cai'], ['base', 'Base legal']]);
-  assert.deepEqual(b, ['Crase.', 'O que mais cai.', 'Regra.']);
+  assert.deepEqual(b, ['Vamos à revisão de hoje. O assunto é: Crase.', 'O que mais cai.', 'Regra.']);
 });
 test('ouvir: gravação só vale enquanto o texto for o mesmo', () => {
   const b = ['Um texto.']; const mapa = { x: { h: hashTexto('Um texto.'), d: 2 } };
