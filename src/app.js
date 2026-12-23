@@ -1,4 +1,5 @@
 import { CURSO } from './curso.js';
+import { TERMOS } from './data/termos.js';
 import { EDITAL, DISCIPLINAS, disciplina, topico } from './data/edital.js';
 import { LICOES, QUESTOES, DISCURSIVAS, licao, questao as questaoLicao, questoesDaSkill, discursiva, etapasDa } from './data/licoes.js';
 import { QUESTOES_ESPELHO, LOTES_EXTRA } from './data/espelho/index.js';
@@ -188,7 +189,7 @@ function render() {
     if (partes[0] !== 'ciclo') { pararRelogioCiclo(); editandoCiclo = false; }
     if (partes[0] !== 'simulados' || !['completo', 'espelho'].includes(partes[1])) pausarRelogioSim();
     if (partes[1] !== 'praticar') filaBanco = null;
-    const publica = { opiniao: viewOpiniao, privacidade: viewPrivacidade }[partes[0]];
+    const publica = { opiniao: viewOpiniao, privacidade: viewPrivacidade, termos: viewTermos }[partes[0]];
     if (P && !S.onboarding?.concluidoEm && partes[0] !== 'boas-vindas' && !publica) { location.replace('#/boas-vindas'); return; }
     html = publica ? publica() : P ? rotear(partes, query) : viewPerfis(true);
   } catch (e) {
@@ -654,11 +655,11 @@ function botaoTema() {
   return `<button type="button" class="icon-btn btn-tema" data-act="trocarTema" aria-label="Tema: ${TEMAS[t][0]}. Tocar muda para ${TEMAS[PROX_TEMA[t]][0]}" title="Tema: ${TEMAS[t][0]}">${TEMAS[t][1]}</button>`;
 }
 
-// Rodapé: Termos e Cancelamento ficam desligados até haver texto aprovado (o app não tem cobrança).
+// Rodapé: Cancelamento fica desligado enquanto o app não tem cobrança.
 function rodapeHTML() {
   const off = (t) => `<span class="link-off" aria-disabled="true" title="Em breve">${t}<span class="sr-only"> (em breve)</span></span>`;
   return `<div class="rodape-in"><span class="empresa">Copyright © ${hoje().slice(0, 4)}. by Klogan Labs.</span>
-    <nav aria-label="Links institucionais">${off('Termos')}<span aria-hidden="true">·</span><a href="#/privacidade">Privacidade</a><span aria-hidden="true">·</span>${off('Cancelamento')}<span aria-hidden="true">·</span><a href="#/opiniao">Contato</a></nav></div>`;
+    <nav aria-label="Links institucionais"><a href="#/termos">Termos</a><span aria-hidden="true">·</span><a href="#/privacidade">Privacidade</a><span aria-hidden="true">·</span>${off('Cancelamento')}<span aria-hidden="true">·</span><a href="#/opiniao">Contato</a></nav></div>`;
 }
 
 function capaHTML({ comBotao = true } = {}) {
@@ -3363,11 +3364,21 @@ function viewCobertura() {
   <p class="nota-rodape">${ICO.info}<span>Estados: em pesquisa → em produção → em revisão → publicado. Nenhum conteúdo aparece como “validado” sem revisor humano identificado.</span></p>`;
 }
 
+// ---------- TERMOS DE USO ----------
+function viewTermos() {
+  const lista = (itens) => `<ul>${itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  return `<p style="margin:0 0 .6rem"><a href="${P ? '#/hoje' : '#/'}" class="btn ghost small" style="padding-left:0">← Voltar</a></p>
+  <h1>Termos de Uso</h1>
+  <p class="muted">Versão ${esc(TERMOS.versao)}, em vigor desde ${esc(TERMOS.vigencia)}. Veja também a <a href="#/privacidade">Privacidade</a> e o <a href="#/opiniao">Contato</a>.</p>
+  <section class="card"><h2 style="margin-top:0">Em poucas palavras</h2>${lista(TERMOS.resumo)}<p class="small muted" style="margin-bottom:0">Este resumo ajuda na leitura. O que vale é o texto completo abaixo.</p></section>
+  ${TERMOS.secoes.map((s) => `<section class="card"><h2 style="margin-top:0">${esc(s.titulo)}</h2>${s.destaque ? '<p><b>Atenção: leia esta parte com cuidado.</b></p>' : ''}${lista(s.itens)}</section>`).join('')}`;
+}
+
 // ---------- PRIVACIDADE (resumo prático) ----------
 function viewPrivacidade() {
   return `<p style="margin:0 0 .6rem"><a href="${P ? '#/hoje' : '#/'}" class="btn ghost small" style="padding-left:0">← Voltar</a></p>
   <h1>Privacidade</h1>
-  <p class="muted">Resumo de como a Central de Estudos trata seus dados hoje. Não substitui um texto jurídico, que será publicado pela Klogan Labs quando houver contas online.</p>
+  <p class="muted">Como a Central de Estudos trata seus dados hoje. Leia também os <a href="#/termos">Termos de Uso</a>.</p>
   <section class="card"><h2 style="margin-top:0">O que fica no seu aparelho</h2><ul>
     <li>Perfil (nome, foto, objetivo, data da prova), respostas (com o “Por que errei?”, quando você marca), diagnóstico de entrada e grade de estudo, notas, revisões, flashcards dos erros e simulados ficam no armazenamento do navegador deste aparelho, separados por perfil.</li>
     <li>A foto é reduzida no próprio aparelho antes de ser guardada.</li>
@@ -3488,7 +3499,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v19';
+const VERSAO_APP = 'v20';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash, `/${CURSO.id}/`);
