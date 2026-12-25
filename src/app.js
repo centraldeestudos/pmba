@@ -2548,7 +2548,7 @@ function viewCiclo() {
   if (cronoCiclo && !cronoCiclo.pausa && !relogioCiclo) relogioCiclo = setInterval(tique, 1000);
   const proximas = [];
   for (let i = 1; i <= Math.min(6, c.fila.length - 1); i++) proximas.push(c.fila[(c.pos + i) % c.fila.length]);
-  const nQ = todasQuestoes().filter((q) => q.disciplina === ds.id).length;
+  const nQ = questoesDaDiscAtiva(ds).length;
   return `<h1>Ciclo de estudos</h1>
   <p class="muted small">Inspirado no método de Alexandre Meirelles · ${c.horas} h por volta · sessões de ${c.sessaoMin} min${c.usaGrade ? ' · fatias da sua grade' : ''}.</p>
   <section class="card missao" aria-labelledby="cs-t">
@@ -2801,8 +2801,8 @@ function viewSimulado(tipo) {
       let ordem;
       const sel = document.getElementById('tempo-sim'); const limiteMin = sel ? Number(sel.value) : 0;
       if (tipo === 'espelho') ordem = QUESTOES_ESPELHO.map((q) => q.id);
-      else if (tipo === 'desafio-oficial') ordem = sortearQuestoesDesafio(todasQuestoes(), S);
-      else if (tipo === 'completo') ordem = rel.montarCompleto(todasQuestoes(), disciplinasAtivas(), { feitas: new Set(S.tentativas.map((t) => t.questao)) });
+      else if (tipo === 'desafio-oficial') { const doSoldado = new Set(DISCIPLINAS.flatMap((d) => d.topicos.map((t) => t.id))); ordem = sortearQuestoesDesafio(todasQuestoes().filter((q) => doSoldado.has(q.topico)), S); }
+      else if (tipo === 'completo') ordem = rel.montarCompleto(questoesAtivas(), disciplinasAtivas(), { feitas: new Set(S.tentativas.map((t) => t.questao)) });
       else if (tipo === 'pegadinha') ordem = jg.embaralhar(jg.questoesPegadinha(questoesAtivas()), jg.sementeDe(String(Date.now()))).slice(0, 10).map((q) => q.id);
       else {
         const tids = new Set(disciplinasAtivas().flatMap((dd) => dd.topicos.map((t) => t.id)));
@@ -3591,7 +3591,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v22';
+const VERSAO_APP = 'v23';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash, `/${CURSO.id}/`);

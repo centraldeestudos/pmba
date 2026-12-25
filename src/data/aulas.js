@@ -18,6 +18,7 @@ import { AULAS_DPM_L, QUESTOES_DPM_L } from './aulas-dpm-lote.js';
 import './trilhas.js';
 import { AULAS_OFICIAL_L, QUESTOES_OFICIAL_L } from './aulas-oficial-lote.js';
 import { AULAS_SAUDE, QUESTOES_AULAS_SAUDE } from './saude/index.js';
+import { AULAS_CFOA, QUESTOES_CFOA } from './cfoa/index.js';
 
 export const QUESTOES_AULAS = [
   ...QUESTOES_PORT_L,
@@ -34,6 +35,7 @@ export const QUESTOES_AULAS = [
   ...QUESTOES_DPM_L,
   ...QUESTOES_OFICIAL_L,
   ...QUESTOES_AULAS_SAUDE,
+  ...QUESTOES_CFOA,
 ];
 
 export const AULAS_SOLDADO = [
@@ -55,6 +57,7 @@ export const AULAS = [
   ...AULAS_SOLDADO,
   ...AULAS_OFICIAL_L,
   ...AULAS_SAUDE,
+  ...AULAS_CFOA,
 ];
 
 // Liga os laboratórios genéricos às aulas que não têm visual próprio.

@@ -1,0 +1,148 @@
+// CFOA — Direito Administrativo: Lei nº 13.201/2014, LGPD, Lei nº 14.751/2023 e Estatuto (arts. 60 em diante). Autoral, em revisão.
+import { cfoa, ref } from './base.js';
+const L13201 = (t) => ref('Lei estadual nº 13.201/2014 (Organização Básica da PMBA)', 'Legisla Bahia', 'https://www.legislabahia.ba.gov.br/documentos/lei-no-13201-de-09-de-dezembro-de-2014', '2014 (texto atualizado)', t);
+const L7990 = (t) => ref('Lei estadual nº 7.990/2001 (Estatuto dos Policiais Militares da Bahia)', 'Legisla Bahia', 'https://www.legislabahia.ba.gov.br/documentos/lei-no-7990-de-27-de-dezembro-de-2001', '2001 (texto atualizado)', t);
+const LGPD = (t) => ref('Lei nº 13.709/2018 (LGPD)', 'Presidência da República (Planalto)', 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm', '2018 (texto compilado)', t);
+const LOB = (t) => ref('Lei nº 14.751/2023 (Lei Orgânica Nacional das PMs e dos CBMs)', 'Presidência da República (Planalto)', 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14751.htm', '2023', t);
+
+export const A2 = [
+cfoa({ id: 'cfoa-dadm-lob-pmba', topico: 'DADM-05', min: 17,
+  titulo: 'Organização Básica da PMBA (Lei nº 13.201/2014)', sub: 'Finalidade, comando, órgãos, unidades operacionais e quadros', desafio: 'Quem manda, quem assessora, quem executa?',
+  objetivo: 'Identificar a natureza e as competências da PMBA, a cadeia de comando, os principais órgãos e os quadros de oficiais e praças.',
+  pre: [['Lei de organização x Estatuto', 'A Lei nº 13.201/2014 diz como a corporação se organiza. O Estatuto, Lei nº 7.990/2001, trata da vida funcional do policial militar.']],
+  situacao: 'Em uma operação, a PMBA segue o planejamento operacional da Secretaria da Segurança Pública. Isso quer dizer que ela é subordinada administrativamente à Secretaria?',
+  zero: [
+    '**O que é a PMBA:** órgão em regime especial de Administração Direta, vinculado à Secretaria da Segurança Pública (art. 1º).',
+    '**Comando Supremo:** é do **Governador do Estado** (art. 1º, § 1º).',
+    '**Comandante-Geral:** oficial da ativa da PMBA, do **último posto do QOPM**, nomeado pelo Governador (art. 4º). O Subcomandante-Geral sai dos Coronéis da ativa do mesmo quadro e é o substituto imediato (art. 5º).',
+    '**Dois colegiados:** o **Alto Comando** e o **Colégio de Coronéis** (art. 6º).'],
+  melhor: [
+    '**Vinculação x subordinação:** nas ações de ordem pública, a PMBA segue vinculação, orientação, planejamento e controle **operacional** do órgão de segurança pública. A subordinação **administrativa** é ao Governador (art. 1º, § 2º).',
+    '**Alto Comando (art. 7º):** nove membros, presidido pelo Comandante-Geral. O Colégio de Coronéis (art. 9º) é órgão **consultivo e propositivo**, convocado e presidido pelo Comandante-Geral.',
+    '**Corregedoria (art. 25):** cuida da atividade correicional. **Academia (art. 38):** instituição de ensino superior que forma oficiais. **CFAP (art. 39):** forma e aperfeiçoa praças. **Instituto de Ensino e Pesquisa (art. 36):** planeja e fiscaliza o ensino.',
+    '**Unidades operacionais (art. 42):** o Batalhão de Polícia de **Choque** e o Batalhão de **Operações Policiais Especiais** são tropas de reação do Comando-Geral.'],
+  prova: [
+    '**Quadros de oficiais (art. 46):** QOPM, QOSPM Médico, QOSPM Odontólogo e QOAPM. **Praças:** QPPM. Quadros já revogados podem aparecer como pegadinha.',
+    '**QOAPM (art. 51):** recebe **unicamente Subtenentes**. As vagas do processo seletivo se dividem em 50% por antiguidade e 50% por provas.',
+    '**Teto do QOAPM:** Tenente-Coronel. Para Major e Tenente-Coronel, exige-se diploma de nível superior. É vedada a matrícula no Curso Superior de Polícia.',
+    '**Princípios (art. 2º):** são dezesseis, a começar por hierarquia e disciplina, e incluem respeito aos direitos humanos, transparência e autonomia institucional.'],
+  outro: ['Pense em três camadas: o Governador é o topo, o Comandante-Geral dirige a corporação, e os órgãos planejam, ensinam, fiscalizam ou executam.', 'Vinculação é a coordenação do trabalho. Subordinação administrativa é a linha de comando do órgão.'],
+  exemplos: ['Um Coronel da ativa do QOPM é nomeado Comandante-Geral pelo Governador: atende ao art. 4º.', 'Um Subtenente com muitos anos de serviço concorre ao QOAPM pela metade das vagas de antiguidade.', 'O Colégio de Coronéis discute um tema relevante e propõe medida: atuação consultiva e propositiva.'],
+  ana: ['Uma grande escola pública.', 'A estrutura da PMBA.', [['O governo que nomeia a direção', 'Governador, Comando Supremo'], ['O diretor', 'Comandante-Geral'], ['O conselho que aconselha', 'Colégio de Coronéis'], ['As salas de aula em funcionamento', 'Unidades operacionais']], 'Na escola não há hierarquia militar. Na PMBA, hierarquia e disciplina abrem a lista de princípios.'],
+  def: ['Artigos que mais ajudam', ['Art. 1º: natureza, finalidade e competências.', 'Arts. 4º e 5º: Comandante-Geral e Subcomandante-Geral.', 'Arts. 6º a 9º: estrutura, Alto Comando e Colégio de Coronéis.', 'Arts. 36 a 39: ensino. Art. 42: unidades operacionais.', 'Arts. 46 a 51: quadros de oficiais e praças.']],
+  res: ['Seguir o planejamento operacional da Secretaria torna a PMBA subordinada a ela?', ['**Separe os dois planos.** Um é operacional, outro é administrativo.', '**Operacional.** Há vinculação e controle do órgão de segurança pública.', '**Administrativo.** A subordinação é ao Governador do Estado. Logo, a resposta é não.']],
+  erros: [['Dizer que o Comando Supremo é do Comandante-Geral.', 'O Comando Supremo é do Governador do Estado.'], ['Achar que o 1º Sargento ainda ingressa no QOAPM.', 'Pela redação atual do art. 51, unicamente o Subtenente.'], ['Chamar o Colégio de Coronéis de órgão deliberativo.', 'O art. 9º o define como consultivo e propositivo.']],
+  explique: 'Com suas palavras: qual é a diferença entre vinculação operacional e subordinação administrativa da PMBA?',
+  revisao: [['Quem exerce o Comando Supremo da PMBA?', 'O Governador do Estado.'], ['Quem pode ingressar no QOAPM?', 'Unicamente o Subtenente PM, por antiguidade ou provas, com o curso de formação específico.'], ['Quem preside o Alto Comando?', 'O Comandante-Geral.']],
+  refs: [L13201('Arts. 1º a 9º, 25, 36 a 42 e 46 a 51')],
+  q: [
+    ['De acordo com a Lei estadual nº 13.201/2014, o Comando Supremo da Polícia Militar da Bahia é exercido pelo', ['não é um militar da corporação.', 'é o chefe do Executivo estadual.', 'nomeia o Comandante-Geral.'], 'O Comando Supremo é exercido pelo Governador do Estado, na forma da Constituição Estadual.', 'Governador do Estado.', ['Comandante-Geral da Polícia Militar.', 'Ele comanda a corporação, mas não exerce o Comando Supremo.'], ['Secretário da Segurança Pública.', 'A Secretaria exerce vinculação operacional, não o Comando Supremo.'], ['Presidente da República.', 'A PMBA é instituição estadual.'], ['Presidente do Colégio de Coronéis.', 'O Colégio é órgão consultivo e propositivo.']],
+    ['O ingresso no Quadro de Oficiais Auxiliares Policiais Militares (QOAPM), na redação vigente, destina-se', ['é quadro de quem veio das praças.', 'só uma graduação concorre.', 'a mais alta das praças.'], 'O QOAPM recebe unicamente ocupantes da graduação de Subtenente PM.', 'unicamente aos ocupantes da graduação de Subtenente PM.', ['aos Subtenentes e 1º Sargentos com curso de aperfeiçoamento.', 'Essa era a redação original, já alterada.'], ['a qualquer praça com diploma de nível superior.', 'O diploma é exigido para promoção a Major e Tenente-Coronel, não abre o quadro a toda praça.'], ['a civis aprovados em concurso público.', 'O QOAPM é formado por militares oriundos da carreira de praças.'], ['aos Aspirantes formados pela Academia.', 'A formação de Aspirantes liga-se ao QOPM.']],
+    ['O Colégio de Coronéis é definido pela Lei nº 13.201/2014 como órgão', ['ele não decide no lugar do comando.', 'dá opinião e apresenta propostas.', 'dois adjetivos.'], 'O art. 9º define o Colégio de Coronéis como órgão consultivo e propositivo.', 'consultivo e propositivo.', ['deliberativo e correicional.', 'A atividade correicional é da Corregedoria.'], ['executivo e operacional.', 'A execução operacional é das unidades operacionais.'], ['julgador de processos disciplinares.', 'A lei não lhe atribui essa função.'], ['de ensino superior de segurança pública.', 'Essa é a definição da Academia de Polícia Militar.']],
+  ] }),
+
+cfoa({ id: 'cfoa-dadm-lgpd', topico: 'DADM-06', min: 17,
+  titulo: 'LGPD: arts. 1º a 32', sub: 'Fundamentos, definições, princípios, bases legais, direitos e Poder Público', desafio: 'Que dado é esse e quem responde por ele?',
+  objetivo: 'Distinguir dado pessoal, sensível e anonimizado, reconhecer controlador, operador e encarregado, e aplicar bases legais e direitos do titular, inclusive no Poder Público.',
+  pre: [['Dado pessoal', 'É a informação ligada a uma pessoa natural identificada ou que pode ser identificada: nome, matrícula, foto, placa associada a alguém.']],
+  situacao: 'Uma unidade guarda as fichas médicas dos policiais e quer publicá-las em um grupo de mensagens para organizar escalas. Pode?',
+  zero: [
+    '**Quem a lei protege:** a pessoa natural, nos meios digitais **e também** fora deles (art. 1º).',
+    '**Dado sensível (art. 5º, II):** origem racial ou étnica, religião, opinião política, filiação a sindicato ou a organização religiosa, filosófica ou política, saúde, vida sexual, genética e biometria.',
+    '**Controlador** decide. **Operador** trata os dados em nome do controlador. **Encarregado** é o canal entre controlador, titulares e a ANPD.',
+    '**Agentes de tratamento** são só dois: controlador e operador.'],
+  melhor: [
+    '**Consentimento não é a única base:** o art. 7º traz dez hipóteses. Entre elas estão a obrigação legal, a execução de políticas públicas pela Administração, o contrato e a proteção da vida.',
+    '**Consentimento (art. 8º):** por escrito ou outro meio que mostre a vontade. O ônus da prova é do controlador, autorização **genérica é nula**, e a revogação é gratuita e facilitada.',
+    '**Princípios (art. 6º):** finalidade, adequação, necessidade, livre acesso, qualidade dos dados, transparência, segurança, prevenção, não discriminação e responsabilização e prestação de contas.',
+    '**Direitos do titular (art. 18):** confirmar que há tratamento, acessar, corrigir, pedir anonimização, bloqueio ou eliminação do que for excessivo, portabilidade, informação sobre compartilhamento e revogação do consentimento.'],
+  prova: [
+    '**A LGPD não se aplica (art. 4º)** ao uso particular e não econômico por pessoa natural, a fins exclusivamente jornalísticos, artísticos ou acadêmicos, nem a fins exclusivos de **segurança pública, defesa nacional, segurança do Estado** e **investigação e repressão de infrações penais**.',
+    '**Dado anonimizado** não é dado pessoal, salvo se o processo puder ser revertido com meios próprios ou esforços razoáveis (art. 12).',
+    '**Resposta ao titular (art. 19):** formato simplificado, imediatamente; declaração completa, em até **15 dias**.',
+    '**Poder Público (arts. 23 e 26):** trata dados para a finalidade pública e indica encarregado. É vedado transferir a entidades privadas os dados de suas bases, salvo as exceções da lei.'],
+  outro: ['Pergunte três coisas: esse dado identifica alguém? Quem decide o que fazer com ele? Qual é a base legal para usar?', 'A exceção da segurança pública vale para fins exclusivos dela. Dados de pessoal, saúde e folha de pagamento da corporação continuam na LGPD.'],
+  exemplos: ['Ficha com tipo sanguíneo e doenças: dado sensível de saúde.', 'Empresa contratada que hospeda o sistema da corporação: operadora.', 'Pesquisa com dados sem possibilidade razoável de identificar as pessoas: dados anonimizados.'],
+  ana: ['A chave da sua casa entregue a um chaveiro.', 'O tratamento de dados pessoais.', [['Você, dono da casa', 'Titular'], ['Quem contratou o serviço e decide', 'Controlador'], ['O chaveiro que executa', 'Operador'], ['A pessoa que atende reclamações', 'Encarregado']], 'Na casa, você sempre autoriza. Na LGPD, algumas bases permitem o tratamento sem consentimento, como a obrigação legal.'],
+  def: ['Definições do art. 5º', ['Dado pessoal: pessoa natural identificada ou identificável.', 'Dado sensível: lista fechada do inciso II, com saúde e biometria.', 'Controlador: a quem competem as decisões.', 'Operador: trata em nome do controlador.', 'Encarregado: canal com titulares e ANPD.']],
+  res: ['A unidade pode divulgar as fichas médicas no grupo?', ['**Que dado é?** De saúde: dado pessoal sensível.', '**É fim exclusivo de segurança pública?** Não. É gestão de pessoal, então a LGPD se aplica.', '**Conclusão.** A divulgação fere a finalidade, a necessidade e a segurança. Não pode.']],
+  erros: [['Achar que todo tratamento exige consentimento.', 'O consentimento é apenas uma das bases legais do art. 7º.'], ['Incluir o encarregado entre os agentes de tratamento.', 'Agentes de tratamento são o controlador e o operador.'], ['Dizer que a LGPD protege dados de empresas.', 'O titular é sempre pessoa natural.']],
+  explique: 'Com suas palavras: por que a LGPD pode valer para o setor de pessoal da PM, mas não para uma investigação criminal?',
+  revisao: [['Quem são os agentes de tratamento?', 'O controlador e o operador.'], ['Biometria é dado sensível?', 'Sim, quando vinculada a uma pessoa natural.'], ['Em quanto tempo sai a declaração completa pedida pelo titular?', 'Em até quinze dias.']],
+  refs: [LGPD('Arts. 1º a 32')],
+  q: [
+    ['Nos termos da LGPD, a pessoa natural ou jurídica a quem competem as decisões referentes ao tratamento de dados pessoais é o', ['quem decide.', 'não é quem só executa.', 'começa com C.'], 'Controlador é quem decide sobre o tratamento dos dados.', 'controlador.', ['operador.', 'O operador trata os dados em nome do controlador.'], ['encarregado.', 'O encarregado é o canal de comunicação.'], ['titular.', 'Titular é a pessoa natural a quem os dados se referem.'], ['fiscalizador.', 'Essa figura não está entre as definições do art. 5º.']],
+    ['A LGPD não se aplica ao tratamento de dados pessoais realizado para fins exclusivos de', ['veja o art. 4º.', 'é área ligada ao Estado e à ordem.', 'há lei específica para isso.'], 'O art. 4º afasta a LGPD quando os fins são exclusivamente de segurança pública, entre outros.', 'segurança pública.', ['marketing de empresa pública.', 'Fim comercial não está entre as exclusões.'], ['gestão da folha de pagamento.', 'A gestão de pessoal não é exclusão do art. 4º.'], ['cadastro de clientes.', 'É tratamento típico alcançado pela lei.'], ['oferta de serviços digitais.', 'A oferta de bens e serviços atrai a aplicação da LGPD.']],
+    ['As autorizações genéricas para o tratamento de dados pessoais são, segundo a LGPD,', ['o consentimento precisa de finalidade determinada.', 'não produzem efeito.', 'a palavra é forte.'], 'O consentimento deve referir-se a finalidades determinadas, e as autorizações genéricas são nulas.', 'nulas.', ['válidas por cinco anos.', 'A lei não prevê esse prazo de validade.'], ['válidas, se escritas.', 'A forma escrita não salva a falta de finalidade determinada.'], ['admitidas para dados sensíveis.', 'Para dados sensíveis, exige-se forma específica e destacada.'], ['permitidas apenas a órgãos públicos.', 'Não há essa exceção.']],
+  ] }),
+
+cfoa({ id: 'cfoa-dadm-lei-14751', topico: 'DADM-07', min: 16,
+  titulo: 'Lei Orgânica Nacional das PMs e dos Bombeiros (Lei nº 14.751/2023)', sub: 'Natureza, princípios, hierarquia, ingresso, quadros, garantias e vedações', desafio: 'A regra nacional da carreira',
+  objetivo: 'Conhecer as normas gerais nacionais sobre a organização das polícias militares e dos corpos de bombeiros militares e as regras de ingresso, quadros, garantias e vedações.',
+  pre: [['Norma geral', 'A União edita normas gerais para as PMs e os CBMs. Cada Estado completa com a sua própria lei, de iniciativa do governador.']],
+  situacao: 'Um policial militar quer ser sócio-administrador de uma loja. Um colega diz que ele pode, no máximo, ser cotista. Quem tem razão?',
+  zero: [
+    '**O que são (art. 2º):** instituições militares **permanentes, exclusivas e típicas de Estado**, essenciais à Justiça Militar, forças auxiliares e reserva do Exército.',
+    '**A quem se subordinam (art. 7º):** aos governadores dos Estados, do Distrito Federal e dos Territórios.',
+    '**Quem comanda:** oficial da ativa do **último posto** do quadro de oficiais de Estado-Maior (QOEM).',
+    '**Lei de cada Estado (art. 9º):** iniciativa **privativa do governador**, observadas as normas gerais.'],
+  melhor: [
+    '**Hierarquia (art. 12):** oficiais superiores são coronel, tenente-coronel e major. Capitão é oficial intermediário. Primeiro e segundo tenentes são subalternos. Aspirante e cadete são praças especiais.',
+    '**Quadros (art. 15):** QOEM, para o oficialato com bacharelado em direito nas polícias militares; **QOE**, formado por oficiais oriundos das praças; QOS, de saúde; e os quadros de praças.',
+    '**Cursos (art. 16):** formação de oficiais leva a aspirante; aperfeiçoamento de oficiais habilita a major; comando e Estado-Maior habilita a coronel.',
+    '**Garantias (art. 18):** entre elas, estabilidade após **três anos** de efetivo serviço e prisão somente por ordem escrita da autoridade competente ou em flagrante.'],
+  prova: [
+    '**Vedação empresarial (art. 19):** o militar da ativa não pode participar de sociedade comercial, **exceto** como acionista, cotista ou comanditário. Também não pode gerir a empresa, salvo durante licença para tratar de interesse particular.',
+    '**Imagem de custodiado:** há vedação de divulgar imagens de pessoas sob custódia sem autorização judicial.',
+    '**Integração:** as corporações integram o Sistema Único de Segurança Pública (Susp), além de sistemas como o de proteção e defesa civil.',
+    '**Comandante-geral (art. 29):** apresenta plano de comando no prazo de **60 dias** e relatório anual de gestão.'],
+  outro: ['Guarde a divisão: a lei nacional dá o molde, a lei estadual preenche. As PMs continuam sendo dos Estados.', 'Para a carreira de quem vem das praças, o nome nacional é QOE. Na Bahia, a lei estadual usa QOAPM.'],
+  exemplos: ['Projeto de lei de organização da PM apresentado por deputado estadual: fere a iniciativa privativa do governador.', 'Policial militar com cotas de uma empresa, sem administrar: situação permitida.', 'Capitão concluindo o curso de aperfeiçoamento de oficiais: habilita-se para o posto de major.'],
+  ana: ['Uma planta padrão de escola usada em todo o país.', 'A Lei nº 14.751/2023 e as leis estaduais.', [['A planta padrão', 'Normas gerais da União'], ['O acabamento de cada cidade', 'Lei de cada Estado'], ['O prefeito que propõe a obra', 'Governador, com iniciativa privativa']], 'A planta pode ser trocada por outra. A norma geral obriga todos os Estados.'],
+  def: ['Pontos do texto', ['Art. 2º: natureza das instituições.', 'Art. 7º: subordinação aos governadores.', 'Art. 12: hierarquia. Art. 15: quadros. Art. 16: cursos.', 'Art. 18: garantias. Art. 19: vedações.', 'Art. 29: comandante-geral.']],
+  res: ['O policial pode ser sócio-administrador da loja?', ['**Qual é a regra?** O militar da ativa não participa de sociedade comercial.', '**Qual é a exceção?** Acionista, cotista ou comanditário.', '**Conclusão.** Em atividade e sem licença para interesse particular, administrar não pode. O colega tem razão.']],
+  erros: [['Dizer que as PMs passaram a ser subordinadas à União.', 'Elas continuam subordinadas aos governadores.'], ['Classificar o capitão como oficial superior.', 'Capitão é oficial intermediário.'], ['Achar que qualquer deputado pode propor a lei de organização da PM.', 'A iniciativa é privativa do governador.']],
+  explique: 'Com suas palavras: o que a lei nacional pode definir e o que fica para a lei do Estado?',
+  revisao: [['Quais são os postos de oficial superior?', 'Coronel, tenente-coronel e major.'], ['Em que condição o militar da ativa pode participar de sociedade comercial?', 'Como acionista, cotista ou comanditário.'], ['Que quadro reúne os oficiais oriundos das praças na lei nacional?', 'O QOE.']],
+  refs: [LOB('Arts. 1º a 29')],
+  q: [
+    ['Segundo a Lei nº 14.751/2023, a lei que organiza a polícia militar de cada Estado é de iniciativa', ['pense no chefe a quem a PM se subordina.', 'só ele pode propor.', 'privativa.'], 'A organização é fixada em lei de iniciativa privativa do governador, observadas as normas gerais.', 'privativa do governador.', ['privativa do comandante-geral.', 'O comandante-geral não tem iniciativa de lei.'], ['de qualquer deputado estadual.', 'A iniciativa é privativa do governador.'], ['popular.', 'A lei reserva a iniciativa ao governador.'], ['do Presidente da República.', 'A União edita normas gerais; a lei estadual é do Estado.']],
+    ['Nas polícias militares, o posto de capitão corresponde ao círculo de oficial', ['não é superior.', 'não é subalterno.', 'fica no meio.'], 'Capitão é oficial intermediário.', 'intermediário.', ['superior.', 'Superiores são coronel, tenente-coronel e major.'], ['subalterno.', 'Subalternos são os primeiros e segundos tenentes.'], ['general.', 'As polícias militares não têm postos de oficial general.'], ['especial.', 'Praças especiais são aspirantes e cadetes.']],
+    ['É permitido ao militar estadual da ativa participar de sociedade comercial na condição de', ['a lei abre uma exceção sem poder de gestão.', 'três figuras.', 'uma delas tem cotas.'], 'A participação é admitida como acionista, cotista ou comanditário, sem administrar.', 'cotista, sem exercer a administração.', ['administrador.', 'A gestão empresarial é incompatível com a vedação.'], ['gerente comercial.', 'A função é de gestão do comércio, vedada ao militar da ativa.'], ['diretor remunerado.', 'Não está entre as exceções da lei.'], ['procurador com poderes de gestão.', 'A exceção só alcança acionista, cotista e comanditário.']],
+  ] }),
+
+cfoa({ id: 'cfoa-dadm-estatuto-2', topico: 'DADM-08', min: 18,
+  titulo: 'Estatuto da PMBA: processo disciplinar, direitos e inatividade', sub: 'Lei nº 7.990/2001, do art. 52 em diante', desafio: 'Prazo de quê?',
+  objetivo: 'Diferenciar sindicância, processo sumário e processo administrativo disciplinar, com prazos e sanções, e conhecer promoções, licenças, reserva, reforma, exoneração e demissão.',
+  pre: [['Continuação do Estatuto', 'A aula anterior do Estatuto vai do ingresso às transgressões. Esta segue com a apuração da falta e o restante da carreira.']],
+  situacao: 'Um praça responde por falta que, em tese, leva à demissão. A autoridade abre processo sumário com um único apurador. Está certo?',
+  zero: [
+    '**Sanções (art. 52):** advertência, detenção, demissão e cassação de proventos de inatividade.',
+    '**Sindicância (art. 60):** apura o fato e a autoria. Prazo de até **30 dias**, prorrogável pela **metade**.',
+    '**Processo disciplinar sumário:** para falta punida, em tese, com **advertência ou detenção**. Prazo de 30 dias, prorrogável pela metade (art. 61).',
+    '**Processo administrativo disciplinar (PAD):** para falta que, em tese, leve à **demissão**. Comissão de **três** policiais militares, de hierarquia igual ou superior à do acusado. Prazo de **60 dias**, prorrogável por igual período (art. 63).'],
+  melhor: [
+    '**Detenção (art. 55):** no máximo **30 dias**, cumprida em área livre do quartel. **Cancelamento do registro (art. 56):** 2 anos para advertência e 4 anos para detenção, sem nova infração.',
+    '**Oficial:** só perde o posto e a patente por decisão do **Tribunal de Justiça do Estado da Bahia** (arts. 66 e 189).',
+    '**Defesa:** o acusado tem contraditório e ampla defesa. O pedido de reconsideração vai à mesma autoridade em **15 dias corridos** (art. 95), e o recurso, à autoridade superior. A **revisão** cabe a qualquer tempo, com fatos novos (art. 91).',
+    '**Promoções (art. 126):** antiguidade, merecimento, bravura, post mortem, ressarcimento de preterição e condições especiais. Para **Coronel**, somente merecimento (art. 127).'],
+  prova: [
+    '**Reserva x reforma:** a reserva remunerada pode ser a pedido ou de ofício (art. 175). A **reforma é sempre de ofício** (art. 178), por idade, incapacidade definitiva e outras causas.',
+    '**Reserva a pedido com remuneração integral (art. 176):** 35 anos de serviço, com pelo menos 30 de atividade militar.',
+    '**Licença para interesse particular (art. 147):** mais de dez anos de serviço, até três anos, sem remuneração e sem contar o tempo.',
+    '**Exoneração x demissão:** a exoneração não é castigo e pode ser a pedido ou de ofício (art. 185). A demissão é **sanção** (art. 193).'],
+  outro: ['Para escolher o processo, olhe a pena possível: leve vai para o sumário, demissão vai para o PAD.', 'Reserva é como ficar no banco, ainda ligado à corporação. Reforma é a saída definitiva do serviço.'],
+  exemplos: ['Falta ao serviço sem justificativa, punível em tese com advertência: processo sumário.', 'Prática de tortura contra cidadão: a lei prevê demissão, então cabe PAD.', 'Policial julgado definitivamente incapaz por ferimento em operação: reforma com remuneração integral (art. 181).'],
+  ana: ['O atendimento em um hospital.', 'A escolha do procedimento disciplinar.', [['Triagem', 'Sindicância'], ['Consulta simples', 'Processo sumário'], ['Cirurgia com equipe', 'PAD com comissão de três'], ['Segunda opinião', 'Recurso à autoridade superior']], 'Na triagem sempre se passa antes. No PAD, a sindicância só vem antes se faltarem elementos sobre o fato ou a autoria (art. 62, § 2º).'],
+  def: ['Prazos para memorizar', ['Sindicância: 30 dias, mais metade.', 'Processo sumário: 30 dias, mais metade.', 'PAD: 60 dias, mais 60.', 'Reconsideração: 15 dias corridos.', 'Direito de requerer: 5 anos para demissão e créditos; 120 dias nos demais casos (art. 97).']],
+  res: ['Falta punível com demissão pode ser apurada em processo sumário por um só apurador?', ['**Qual é a pena possível?** Demissão.', '**Qual é o rito?** PAD, com comissão de três policiais militares.', '**Conclusão.** Está errado: o sumário serve para advertência e detenção.']],
+  erros: [['Trocar os prazos do sumário e do PAD.', 'Sumário: 30 dias mais metade. PAD: 60 dias mais igual período.'], ['Dizer que o Comandante-Geral retira o posto do oficial.', 'A perda do posto e da patente depende do Tribunal de Justiça.'], ['Falar em reforma a pedido.', 'Pelo art. 178, a reforma é de ofício.']],
+  explique: 'Com suas palavras: qual é a diferença entre ser exonerado e ser demitido?',
+  revisao: [['Quantos membros tem a comissão do PAD?', 'Três policiais militares, de hierarquia igual ou superior à do acusado.'], ['Qual é o limite da detenção disciplinar?', 'Trinta dias.'], ['Qual é o critério de promoção a Coronel?', 'Somente merecimento.']],
+  refs: [L7990('Arts. 52 a 100 (sanções, sindicância, processos e direitos), 126 e 127 (promoções), 145 a 154 (licenças) e 175 a 193 (inatividade e desligamento)')],
+  q: [
+    ['Pelo Estatuto dos Policiais Militares da Bahia, a comissão do processo administrativo disciplinar será composta por', ['número ímpar.', 'veja a hierarquia em relação ao acusado.', 'três, de grau igual ou superior.'], 'A comissão tem três policiais militares de hierarquia igual ou superior à do acusado.', 'três policiais militares de hierarquia igual ou superior à do acusado.', ['um oficial superior, designado pelo Governador.', 'O PAD exige comissão de três membros.'], ['cinco oficiais superiores da corporação, escolhidos por sorteio público.', 'A lei fala em três e em designação por portaria.'], ['três servidores civis estáveis.', 'Os membros são policiais militares.'], ['dois praças e um oficial, sempre.', 'A regra é a hierarquia igual ou superior à do acusado.']],
+    ['A falta disciplinar para a qual se comina, em tese, pena de advertência ou detenção deve ser apurada em', ['não é o rito da demissão.', 'rito mais curto.', 'sumário.'], 'O processo disciplinar sumário serve para faltas punidas com advertência e detenção.', 'processo disciplinar sumário.', ['processo administrativo disciplinar.', 'O PAD é instaurado quando a pena em tese é a demissão.'], ['inquérito policial civil.', 'Inquérito apura crime, não transgressão disciplinar.'], ['ação penal militar.', 'A ação penal cuida de crimes militares.'], ['mandado de segurança.', 'É ação judicial, não meio de apuração.']],
+    ['Quanto à reforma do policial militar, a Lei nº 7.990/2001 estabelece que ela se dará', ['compare com a reserva.', 'não depende de pedido.', 'ex officio.'], 'O art. 178 prevê que a reforma se dará ex officio.', 'ex officio.', ['somente a pedido do interessado.', 'O pedido é próprio da reserva remunerada e da exoneração.'], ['por eleição do Alto Comando.', 'Não há essa previsão.'], ['a pedido, após dez anos de serviço.', 'Dez anos é requisito da licença para interesse particular.'], ['como sanção disciplinar de advertência.', 'Reforma não é advertência; é forma de inatividade.']],
+  ] }),
+];

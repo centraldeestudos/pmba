@@ -11,6 +11,46 @@ const topicosDe = (...ids) => ids.flatMap((id) => discSoldado(id)?.topicos || []
 const topicosSaude = (disc) => AULAS_SAUDE.filter((a) => a.disciplina === disc).map((a) => [a.topico, a.titulo, a.objetivo]);
 const especialidade = (id, sigla, nome) => ({ id, sigla, nome, grupo: 'Específicos', questoes: 30, peso: 2, topicos: topicosSaude(id), notas: ['Conhecimentos Específicos do CFO-Saúde (30 questões, peso 2). Conteúdo em revisão: falta a conferência de um profissional de saúde.'] });
 
+// Assuntos que só o edital do CFOA cobra. Ficam fora de DISCIPLINAS, para não entrarem no edital de Soldado.
+// Mesma sigla da matéria-base: o id repete de propósito, e disciplina(id) continua achando a de Soldado primeiro.
+export const TOPICOS_CFOA = {
+  PORT: [
+    ['PORT-07', 'Funções da linguagem, figuras e vozes verbais', 'Funções da linguagem, figuras de linguagem e vozes do verbo (ativa, passiva e reflexiva).'],
+    ['PORT-08', 'Redação: regras, estrutura e argumentação', 'Prova discursiva do CFOA: 15 a 25 linhas, 20 pontos, mínimo de 10 (Edital IEP 014/2026, itens 4.5 a 4.8).'],
+  ],
+  HIST: [
+    ['HIST-05', 'Povos indígenas, rebeliões coloniais, período joanino e República de 1946 a 1985', 'Povos indígenas, consolidação territorial, rebeliões nativistas e separatistas, Corte no Brasil, República Populista e Regime Militar.'],
+  ],
+  GEOG: [
+    ['GEOG-04', 'Localização, domínios morfoclimáticos, regionalização e economia', 'Localização e extensão, fusos, domínios morfoclimáticos, regionalização, industrialização e agropecuária.'],
+  ],
+  ATUA: [
+    ['ATUA-04', 'Fatos do Brasil e do mundo de 2024 a 2026', 'Fatos divulgados de 1º/1/2024 a 17/9/2026 (Anexo II do edital).'],
+  ],
+  DCON: [
+    ['DCON-04', 'Estado de defesa, estado de sítio e Forças Armadas', 'CF/88, arts. 136 a 142.', 'normativo'],
+  ],
+  DHUM: [
+    ['DHUM-04', 'Teoria, história e proteção dos direitos humanos no Brasil', 'Teoria geral, afirmação histórica, responsabilidade do Estado, tratados internacionais, Política Nacional de Direitos Humanos e Lei nº 10.678/2003.', 'normativo'],
+    ['DHUM-05', 'Estatuto da Igualdade Racial da Bahia', 'Lei Estadual nº 13.182/2014.', 'normativo'],
+  ],
+  DADM: [
+    ['DADM-04', 'Atos administrativos', 'Conceito, elementos, requisitos, classificação, anulação, revogação e efeitos.'],
+    ['DADM-05', 'Organização Básica da PMBA', 'Lei Estadual nº 13.201/2014.', 'normativo'],
+    ['DADM-06', 'Lei Geral de Proteção de Dados', 'Lei nº 13.709/2018, arts. 1º a 32.', 'normativo'],
+    ['DADM-07', 'Lei Orgânica Nacional das PMs e dos Bombeiros', 'Lei nº 14.751/2023.', 'normativo'],
+    ['DADM-08', 'Estatuto da PMBA: processo disciplinar, direitos e inatividade', 'Lei Estadual nº 7.990/2001, do art. 52 em diante.', 'normativo'],
+  ],
+  DPEN: [
+    ['DPEN-05', 'Crimes contra a Administração, a paz pública e estelionato', 'Código Penal: arts. 171, 286 a 288-A e 312 a 334-A.', 'normativo'],
+    ['DPEN-06', 'Abuso de autoridade e Lei nº 7.437/1985', 'Lei nº 13.869/2019 e contravenções por preconceito.', 'normativo'],
+    ['DPEN-07', 'Estatuto da Criança e do Adolescente', 'Lei nº 8.069/1990: arts. 1º a 6º, 15 a 18-B, 98 a 130 e 225 a 258.', 'normativo'],
+  ],
+  DPM: [
+    ['DPM-04', 'Parte geral do Código Penal Militar', 'Lei penal militar no tempo e no espaço, crime militar e comum, lugar do crime e excludentes de ilicitude.', 'normativo'],
+  ],
+};
+
 // Disciplinas exclusivas das trilhas de Oficial (cujos tópicos também são reconhecidos por topico() em edital.js).
 export const DISCIPLINAS_OFICIAL_EXTRAS = [
   { id: 'ING', sigla: 'EN', nome: 'Língua Inglesa', grupo: 'Gerais', questoes: 5, peso: 1.25, topicos: [
@@ -44,6 +84,7 @@ export const DISCIPLINAS_OFICIAL_EXTRAS = [
   especialidade('EMER', 'ME', 'Medicina de Emergência'),
   especialidade('ODPE', 'OP', 'Odontopediatria'),
   especialidade('ENDT', 'ET', 'Endodontia'),
+  ...Object.entries(TOPICOS_CFOA).map(([id, topicos]) => ({ ...discSoldado(id), topicos, soCfoa: true, notas: ['Assuntos exclusivos da trilha CFOA.'] })),
 ].map((d) => ({
   ...d,
   topicos: d.topicos.map(([id, titulo, escopo, flag]) => ({ id, titulo, escopo, alertaNormativo: flag === 'normativo' })),
@@ -51,6 +92,10 @@ export const DISCIPLINAS_OFICIAL_EXTRAS = [
 
 const discExtra = (id) => DISCIPLINAS_OFICIAL_EXTRAS.find((d) => d.id === id);
 registrarDisciplinasExtras(DISCIPLINAS_OFICIAL_EXTRAS);
+
+// Matéria da trilha CFOA = assuntos da base de Soldado + os que só o edital do CFOA cobra.
+const discCfoa = (id, questoes, mais = []) => ({ ...discSoldado(id), questoes, peso: 1, fontesDisc: [id, ...mais.map((t) => t.split('-')[0])],
+  topicos: [...discSoldado(id).topicos, ...(discExtra(id)?.topicos || []), ...mais.flatMap((t) => discSoldado(t.split('-')[0]).topicos.filter((x) => x.id === t))] });
 
 // Cargos do CFO-Saúde (edital SAEB nº 03/2026): cada um tem a sua matéria específica.
 export const CARGOS_SAUDE = [
@@ -146,24 +191,24 @@ export const TRILHAS = [
     subtitulo: 'Curso de Formação de Oficiais Auxiliares Policiais Militares',
     publico: 'Exclusivo para praças da PMBA',
     avisoEntrada: 'Este processo é só para quem já é praça da PMBA.',
-    avisoCobertura: null,
+    avisoCobertura: 'Trilha montada pelo edital de 2026, cuja prova estava marcada para 18/10/2026. Serve de base para o próximo processo seletivo: quando sair o novo edital, confira se as matérias mudaram.',
     edital: {
       titulo: 'Edital nº IEP 014/CPCP/2026 (CFOAPM)',
-      banca: 'Instituto de Ensino e Pesquisa (IEP / PMBA)',
-      publicacao: '2026-03-19',
+      banca: 'MS Concursos (aplicação), para o Instituto de Ensino e Pesquisa (IEP / PMBA)',
+      publicacao: null,
       resumoProva: '80 questões objetivas (peso 1 = 80 pontos; mínimo 40) + Redação (20 pontos; mínimo 10).',
       fonte: 'edital-cfoa.pdf (Item 4.2–4.8, p. 6–7; Anexo II)',
     },
     disciplinas: [
-      { ...discSoldado('PORT'), questoes: 15, peso: 1, fontesDisc: ['PORT'] },
-      { ...discSoldado('DCON'), questoes: 10, peso: 1, fontesDisc: ['DCON'] },
-      { ...discSoldado('DHUM'), questoes: 10, peso: 1, fontesDisc: ['DHUM'] },
-      { ...discSoldado('DADM'), questoes: 10, peso: 1, fontesDisc: ['DADM'] },
-      { ...discSoldado('DPEN'), questoes: 10, peso: 1, fontesDisc: ['DPEN'] },
-      { ...discSoldado('DPM'), questoes: 10, peso: 1, fontesDisc: ['DPM'] },
-      { ...discSoldado('HIST'), questoes: 5, peso: 1, fontesDisc: ['HIST'] },
-      { ...discSoldado('GEOG'), questoes: 5, peso: 1, fontesDisc: ['GEOG'] },
-      { ...discSoldado('ATUA'), questoes: 5, peso: 1, fontesDisc: ['ATUA'] },
+      discCfoa('PORT', 15),
+      discCfoa('DCON', 10),
+      discCfoa('DHUM', 10),
+      discCfoa('DADM', 10),
+      discCfoa('DPEN', 10, ['IGUA-03']),
+      discCfoa('DPM', 10),
+      discCfoa('HIST', 5),
+      discCfoa('GEOG', 5),
+      discCfoa('ATUA', 5),
     ],
   },
   {

@@ -105,6 +105,261 @@ export const NARRACAO = {
   "d": 32.1,
   "v": "brian"
  },
+ "cfoa-atua-2024-2026-melhor": {
+  "h": "88410d93",
+  "d": 54.9,
+  "v": "brian"
+ },
+ "cfoa-atua-2024-2026-prova": {
+  "h": "4348432b",
+  "d": 63.9,
+  "v": "brian"
+ },
+ "cfoa-atua-2024-2026-zero": {
+  "h": "d7978d40",
+  "d": 65.8,
+  "v": "brian"
+ },
+ "cfoa-dadm-atos-melhor": {
+  "h": "7795214d",
+  "d": 70.6,
+  "v": "brian"
+ },
+ "cfoa-dadm-atos-prova": {
+  "h": "f833aba2",
+  "d": 51.3,
+  "v": "brian"
+ },
+ "cfoa-dadm-atos-zero": {
+  "h": "1a6867",
+  "d": 54.8,
+  "v": "brian"
+ },
+ "cfoa-dadm-estatuto-2-melhor": {
+  "h": "26fa5b9a",
+  "d": 63.7,
+  "v": "brian"
+ },
+ "cfoa-dadm-estatuto-2-prova": {
+  "h": "f08c57dd",
+  "d": 52.4,
+  "v": "brian"
+ },
+ "cfoa-dadm-estatuto-2-zero": {
+  "h": "2accdcc0",
+  "d": 63.3,
+  "v": "brian"
+ },
+ "cfoa-dadm-lei-14751-melhor": {
+  "h": "ef856380",
+  "d": 54.7,
+  "v": "brian"
+ },
+ "cfoa-dadm-lei-14751-prova": {
+  "h": "648008b",
+  "d": 44.5,
+  "v": "brian"
+ },
+ "cfoa-dadm-lei-14751-zero": {
+  "h": "b0c5dba1",
+  "d": 48.4,
+  "v": "brian"
+ },
+ "cfoa-dadm-lgpd-melhor": {
+  "h": "afc9e6c2",
+  "d": 61.3,
+  "v": "brian"
+ },
+ "cfoa-dadm-lgpd-prova": {
+  "h": "b2fb7e83",
+  "d": 55.0,
+  "v": "brian"
+ },
+ "cfoa-dadm-lgpd-zero": {
+  "h": "2566953f",
+  "d": 52.3,
+  "v": "brian"
+ },
+ "cfoa-dadm-lob-pmba-melhor": {
+  "h": "22bc5a86",
+  "d": 67.7,
+  "v": "brian"
+ },
+ "cfoa-dadm-lob-pmba-prova": {
+  "h": "aabef328",
+  "d": 51.3,
+  "v": "brian"
+ },
+ "cfoa-dadm-lob-pmba-zero": {
+  "h": "c09a9cc0",
+  "d": 56.6,
+  "v": "brian"
+ },
+ "cfoa-dcon-defesa-estado-melhor": {
+  "h": "9a976fb",
+  "d": 74.1,
+  "v": "brian"
+ },
+ "cfoa-dcon-defesa-estado-prova": {
+  "h": "682dc309",
+  "d": 45.6,
+  "v": "brian"
+ },
+ "cfoa-dcon-defesa-estado-zero": {
+  "h": "bd2a4d1d",
+  "d": 62.8,
+  "v": "brian"
+ },
+ "cfoa-dhum-estatuto-ba-melhor": {
+  "h": "92613762",
+  "d": 65.2,
+  "v": "brian"
+ },
+ "cfoa-dhum-estatuto-ba-prova": {
+  "h": "e3b07de3",
+  "d": 39.9,
+  "v": "brian"
+ },
+ "cfoa-dhum-estatuto-ba-zero": {
+  "h": "b17ab7",
+  "d": 50.4,
+  "v": "brian"
+ },
+ "cfoa-dhum-teoria-melhor": {
+  "h": "e18156f2",
+  "d": 61.5,
+  "v": "brian"
+ },
+ "cfoa-dhum-teoria-prova": {
+  "h": "6d255ee1",
+  "d": 49.9,
+  "v": "brian"
+ },
+ "cfoa-dhum-teoria-zero": {
+  "h": "fa912e27",
+  "d": 70.2,
+  "v": "brian"
+ },
+ "cfoa-dpen-abuso-melhor": {
+  "h": "2766fecf",
+  "d": 57.9,
+  "v": "brian"
+ },
+ "cfoa-dpen-abuso-prova": {
+  "h": "8324da8d",
+  "d": 59.6,
+  "v": "brian"
+ },
+ "cfoa-dpen-abuso-zero": {
+  "h": "87dde914",
+  "d": 60.7,
+  "v": "brian"
+ },
+ "cfoa-dpen-adm-publica-melhor": {
+  "h": "c7442af3",
+  "d": 64.1,
+  "v": "brian"
+ },
+ "cfoa-dpen-adm-publica-prova": {
+  "h": "6636caeb",
+  "d": 60.3,
+  "v": "brian"
+ },
+ "cfoa-dpen-adm-publica-zero": {
+  "h": "26ae31a",
+  "d": 57.1,
+  "v": "brian"
+ },
+ "cfoa-dpen-eca-melhor": {
+  "h": "64a14af6",
+  "d": 57.8,
+  "v": "brian"
+ },
+ "cfoa-dpen-eca-prova": {
+  "h": "88863fdb",
+  "d": 57.3,
+  "v": "brian"
+ },
+ "cfoa-dpen-eca-zero": {
+  "h": "f49809ab",
+  "d": 57.3,
+  "v": "brian"
+ },
+ "cfoa-dpm-parte-geral-melhor": {
+  "h": "70d61f24",
+  "d": 95.8,
+  "v": "brian"
+ },
+ "cfoa-dpm-parte-geral-prova": {
+  "h": "473ef8c8",
+  "d": 60.4,
+  "v": "brian"
+ },
+ "cfoa-dpm-parte-geral-zero": {
+  "h": "2f43e2a3",
+  "d": 65.2,
+  "v": "brian"
+ },
+ "cfoa-geog-completa-melhor": {
+  "h": "427f36c3",
+  "d": 62.4,
+  "v": "brian"
+ },
+ "cfoa-geog-completa-prova": {
+  "h": "b7b41195",
+  "d": 46.2,
+  "v": "brian"
+ },
+ "cfoa-geog-completa-zero": {
+  "h": "5fa9d568",
+  "d": 58.2,
+  "v": "brian"
+ },
+ "cfoa-hist-completa-melhor": {
+  "h": "4475daca",
+  "d": 81.9,
+  "v": "brian"
+ },
+ "cfoa-hist-completa-prova": {
+  "h": "a2288e55",
+  "d": 58.6,
+  "v": "brian"
+ },
+ "cfoa-hist-completa-zero": {
+  "h": "d20715f6",
+  "d": 75.2,
+  "v": "brian"
+ },
+ "cfoa-port-funcoes-figuras-melhor": {
+  "h": "2cb92de0",
+  "d": 54.0,
+  "v": "brian"
+ },
+ "cfoa-port-funcoes-figuras-prova": {
+  "h": "490bee7",
+  "d": 41.5,
+  "v": "brian"
+ },
+ "cfoa-port-funcoes-figuras-zero": {
+  "h": "462347d4",
+  "d": 64.3,
+  "v": "brian"
+ },
+ "cfoa-port-redacao-melhor": {
+  "h": "8338d97",
+  "d": 47.1,
+  "v": "brian"
+ },
+ "cfoa-port-redacao-prova": {
+  "h": "9ca1db73",
+  "d": 34.7,
+  "v": "brian"
+ },
+ "cfoa-port-redacao-zero": {
+  "h": "9785f959",
+  "d": 39.9,
+  "v": "brian"
+ },
  "cgmed-01-emergencias-melhor": {
   "h": "4039130",
   "d": 55.2,
@@ -1530,6 +1785,11 @@ export const NARRACAO = {
   "d": 167.6,
   "v": "brian"
  },
+ "v-ATUA-04": {
+  "h": "5461583f",
+  "d": 185.6,
+  "v": "brian"
+ },
  "v-CDEN-01": {
   "h": "234bc0f3",
   "d": 126.5,
@@ -1630,6 +1890,31 @@ export const NARRACAO = {
   "d": 160.4,
   "v": "brian"
  },
+ "v-DADM-04": {
+  "h": "f0986641",
+  "d": 168.2,
+  "v": "brian"
+ },
+ "v-DADM-05": {
+  "h": "2fe4897",
+  "d": 186.6,
+  "v": "brian"
+ },
+ "v-DADM-06": {
+  "h": "6e4f32d",
+  "d": 172.8,
+  "v": "brian"
+ },
+ "v-DADM-07": {
+  "h": "9829d3e1",
+  "d": 169.1,
+  "v": "brian"
+ },
+ "v-DADM-08": {
+  "h": "4fdf694a",
+  "d": 182.2,
+  "v": "brian"
+ },
  "v-DCON-01": {
   "h": "ebbc47d2",
   "d": 167.2,
@@ -1643,6 +1928,11 @@ export const NARRACAO = {
  "v-DCON-03": {
   "h": "ad271e7a",
   "d": 178.9,
+  "v": "brian"
+ },
+ "v-DCON-04": {
+  "h": "c63a8388",
+  "d": 168.1,
   "v": "brian"
  },
  "v-DERM-01": {
@@ -1675,6 +1965,16 @@ export const NARRACAO = {
   "d": 162.0,
   "v": "brian"
  },
+ "v-DHUM-04": {
+  "h": "1e00661",
+  "d": 189.3,
+  "v": "brian"
+ },
+ "v-DHUM-05": {
+  "h": "5fdc706f",
+  "d": 164.3,
+  "v": "brian"
+ },
  "v-DPEN-01": {
   "h": "759eb36b",
   "d": 145.6,
@@ -1695,6 +1995,21 @@ export const NARRACAO = {
   "d": 159.5,
   "v": "brian"
  },
+ "v-DPEN-05": {
+  "h": "48a1a71a",
+  "d": 175.1,
+  "v": "brian"
+ },
+ "v-DPEN-06": {
+  "h": "fe5a4bb5",
+  "d": 168.3,
+  "v": "brian"
+ },
+ "v-DPEN-07": {
+  "h": "aaf0071c",
+  "d": 172.1,
+  "v": "brian"
+ },
  "v-DPM-01": {
   "h": "1c4f90ae",
   "d": 181.7,
@@ -1708,6 +2023,11 @@ export const NARRACAO = {
  "v-DPM-03": {
   "h": "188b6cf9",
   "d": 176.4,
+  "v": "brian"
+ },
+ "v-DPM-04": {
+  "h": "3a7dd7c3",
+  "d": 173.9,
   "v": "brian"
  },
  "v-EMER-01": {
@@ -1800,6 +2120,11 @@ export const NARRACAO = {
   "d": 170.7,
   "v": "brian"
  },
+ "v-GEOG-04": {
+  "h": "439d3ef",
+  "d": 176.7,
+  "v": "brian"
+ },
  "v-GINE-01": {
   "h": "65aef485",
   "d": 132.4,
@@ -1833,6 +2158,11 @@ export const NARRACAO = {
  "v-HIST-04": {
   "h": "59a24cd7",
   "d": 176.6,
+  "v": "brian"
+ },
+ "v-HIST-05": {
+  "h": "8c0431e0",
+  "d": 202.2,
   "v": "brian"
  },
  "v-IGUA-01": {
@@ -1978,6 +2308,16 @@ export const NARRACAO = {
  "v-PORT-06": {
   "h": "e3b83ec1",
   "d": 145.9,
+  "v": "brian"
+ },
+ "v-PORT-07": {
+  "h": "e9040ef9",
+  "d": 164.0,
+  "v": "brian"
+ },
+ "v-PORT-08": {
+  "h": "f4b7072a",
+  "d": 139.7,
   "v": "brian"
  },
  "v-PSIQ-01": {

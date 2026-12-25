@@ -1,0 +1,87 @@
+// CFOA — redação (20 pontos) e atualidades de 2024 a 17/9/2026, como pede o edital. Autoral, em revisão.
+import { cfoa, ref } from './base.js';
+const EDITAL = (trechos) => ref('Edital nº IEP 014/CPCP/2026 (CFOAPM)', 'Polícia Militar da Bahia / Instituto de Ensino e Pesquisa', 'https://www.msconcursos.com.br/', 'setembro de 2026', trechos);
+
+export const A5 = [
+cfoa({ id: 'cfoa-port-redacao', topico: 'PORT-08', min: 18,
+  titulo: 'Redação do CFOA: regras, estrutura e argumentação', sub: 'Vale 20 dos 100 pontos e pode eliminar', desafio: 'O texto cumpre as regras do edital?',
+  objetivo: 'Conhecer as regras da prova discursiva do CFOA e montar um texto dissertativo de 15 a 25 linhas, com tese, argumentos e conclusão.',
+  pre: [['Tese', 'A opinião principal que o texto defende. Os argumentos existem para sustentar a tese.']],
+  situacao: 'Um candidato escreveu 13 linhas muito boas e assinou no fim da folha. Que nota ele recebe?',
+  zero: [
+    '**Quanto vale:** a redação vai de **0 a 20 pontos**. Quem tira menos de **10** está eliminado.',
+    '**Tamanho:** no mínimo **15 linhas** e no máximo **25**. O título é opcional e não conta como linha.',
+    '**Quem tem o texto corrigido:** só quem foi habilitado na prova objetiva, com 40 pontos ou mais.',
+    '**Estrutura simples:** introdução com a **tese**, desenvolvimento com os **argumentos** e **conclusão** que fecha a ideia.'],
+  melhor: [
+    '**Cinco critérios, de 4 pontos cada:** ortografia, acentuação e vocabulário; morfossintaxe; pontuação, parágrafos e coesão; tema, tipo de texto e coerência; e argumentação.',
+    '**Tema:** será um só, ligado ao conteúdo programático. Direitos humanos, atividade policial e atualidades são bons assuntos para treinar.',
+    '**Coesão:** use conectivos com o sentido certo. "Além disso" soma. "No entanto" opõe. "Portanto" conclui. "Porque" explica.',
+    '**Argumento forte:** afirme, explique e prove. A prova pode ser uma lei, um fato conhecido ou um exemplo concreto.'],
+  prova: [
+    '**Nota zero:** menos de 15 linhas, texto em branco, fuga do tema, letra ilegível, texto a lápis ou **qualquer sinal que identifique o candidato**.',
+    '**Passou de 25 linhas ou escreveu fora do espaço?** O edital desconta **1 ponto**.',
+    '**Caneta:** azul ou preta, de material transparente. Lápis, borracha e corretivo não são permitidos.',
+    '**Título não salva o tema:** só conta o que está no corpo do texto. O rascunho não é corrigido.'],
+  outro: ['Um roteiro de quatro parágrafos: tese; primeiro argumento; segundo argumento; conclusão. Com cinco ou seis linhas em cada um, você chega a mais de 20 linhas.', 'Antes de passar a limpo, confira nesta ordem: tema, linhas, concordância, acentos e vírgulas.'],
+  exemplos: ['Tese: "O uso proporcional da força protege o cidadão e também o policial."', 'Argumento com prova: "A Constituição garante ao preso o respeito à integridade física e moral. Por isso, a abordagem precisa seguir a técnica e a lei."', 'Conclusão: "Portanto, formação contínua e controle são caminhos para uma polícia mais eficiente e respeitada."'],
+  ana: ['Uma viatura em patrulha: ela sai com destino, segue o trajeto e registra o fim do serviço.', 'O texto dissertativo.', [['O destino definido na saída', 'A tese, na introdução'], ['Cada ponto do trajeto', 'Um argumento do desenvolvimento'], ['O registro no fim do serviço', 'A conclusão']], 'Na patrulha, o trajeto pode mudar no caminho. Na redação, mudar de tese no meio do texto causa incoerência.'],
+  def: ['Quadro da redação do CFOA', ['Pontos: 20. Mínimo: 10.', 'Linhas: de 15 a 25.', 'Título: opcional.', 'Caneta azul ou preta, transparente.', 'Sem assinatura e sem marca.']],
+  res: ['Monte um plano para o tema "Direitos humanos e atividade policial".', ['**Tese.** Respeitar direitos humanos torna a polícia mais eficiente.', '**Argumento 1.** A Constituição protege a dignidade, e a prova obtida por meio ilícito não é aceita no processo.', '**Argumento 2.** A confiança da comunidade aumenta a colaboração com a polícia.', '**Conclusão.** Retome a tese e proponha formação contínua.']],
+  erros: [['Copiar o tema e não defender nada.', 'Escreva uma tese clara no primeiro parágrafo.'], ['Assinar ou deixar uma marca na folha.', 'Isso leva à nota zero.'], ['Usar "onde" para qualquer ligação.', '"Onde" indica lugar. Para outros casos, use "em que" ou "no qual".']],
+  explique: 'Escreva, em duas linhas, uma tese sobre o tema "Tecnologia e segurança pública". Depois, diga qual seria seu primeiro argumento.',
+  revisao: [['Qual é a nota mínima da redação?', '10 pontos, de um total de 20.'], ['Quantas linhas o texto deve ter?', 'De 15 a 25.'], ['O que acontece com quem assina a folha?', 'Recebe nota zero.']],
+  refs: [EDITAL('Itens 4.5 a 4.9: regras, critérios de correção e casos de nota zero')],
+  q: [
+    ['De acordo com o edital do CFOA, a prova de redação deve ter', ['há um mínimo e um máximo.', 'o título não conta.', 'começa em quinze.'], 'O item 4.8.6 fixa o mínimo de 15 e o máximo de 25 linhas.', 'no mínimo 15 e no máximo 25 linhas.', ['no mínimo 20 e no máximo 30 linhas.', 'Os limites do edital são menores.'], ['no mínimo 10 e no máximo 20 linhas.', 'O mínimo é de 15 linhas.'], ['exatamente 25 linhas, com o título.', 'O título é opcional e não é contado.'], ['qualquer número de linhas, até 30.', 'Existe um mínimo, e o máximo é 25.']],
+    ['No trecho "O efetivo aumentou; **no entanto**, o tempo de resposta não melhorou", o conectivo destacado expressa', ['a segunda ideia quebra a expectativa.', 'troque por "mas".', 'é oposição.'], '"No entanto" equivale a "mas" e indica oposição.', 'oposição.', ['conclusão.', 'Conclusão pede "portanto" ou "logo".'], ['adição.', 'Adição pede "além disso".'], ['causa.', 'Causa pede "porque" ou "visto que".'], ['condição.', 'Condição pede "se" ou "caso".']],
+    ['Em um texto dissertativo-argumentativo, a tese é', ['é o que o autor defende.', 'aparece, em geral, na introdução.', 'os argumentos a sustentam.'], 'A tese é o ponto de vista que o texto defende.', 'o ponto de vista defendido pelo autor.', ['a lista de dados sem comentário.', 'Dados apoiam a tese, mas não são a tese.'], ['a narração de um fato pessoal.', 'A narração conta fatos e não define a tese.'], ['a repetição do título no final.', 'Repetir o título não apresenta ponto de vista.'], ['a descrição detalhada de um lugar.', 'Descrever é outro tipo de texto.']],
+  ] }),
+
+cfoa({ id: 'cfoa-atua-2024-2026', topico: 'ATUA-04', min: 18,
+  titulo: 'Atualidades de 2024 a setembro de 2026', sub: 'Fatos do Brasil e do mundo no período que o edital cobra', desafio: 'Quando e onde aconteceu?',
+  objetivo: 'Reconhecer fatos marcantes do Brasil e do mundo entre 1º de janeiro de 2024 e 17 de setembro de 2026, período pedido pelo edital.',
+  pre: [['Recorte do edital', 'O edital cobra fatos divulgados de 1º/1/2024 a 17/9/2026. O que veio depois não entra nesta aula. A prova de 2026 foi em 18/10; o próximo edital deve trazer um período novo.']],
+  situacao: 'A banca pergunta em que cidade brasileira ocorreu a conferência do clima da ONU de 2025. Você sabe o nome dela e o que foi aprovado?',
+  zero: [
+    '**2024, enchentes no Rio Grande do Sul:** entre o fim de abril e maio, chuvas extremas atingiram mais de **460 municípios**, com mais de 160 mortes confirmadas pela Defesa Civil estadual ainda em maio.',
+    '**2024, G20 no Rio de Janeiro:** em novembro, o Brasil lançou a **Aliança Global contra a Fome e a Pobreza**.',
+    '**2025, COP30 em Belém (PA):** em 22 de novembro, 195 países aprovaram o **Pacote de Belém**, com a meta de triplicar o financiamento da adaptação ao clima até 2035.',
+    '**2026, Copa do Mundo:** Estados Unidos, Canadá e México receberam a primeira Copa com **48 seleções**. A **Espanha** venceu a Argentina na final de 19 de julho.'],
+  melhor: [
+    '**Celular na escola:** a **Lei nº 15.100/2025** proíbe o uso de celular por estudantes na aula, no recreio e nos intervalos da educação básica, com exceções, como o fim pedagógico e a acessibilidade.',
+    '**ECA Digital:** a **Lei nº 15.211/2025** protege crianças e adolescentes em ambientes digitais.',
+    '**Imposto de renda:** a **Lei nº 15.270/2025** zerou o imposto mensal de quem recebe até **R$ 5 mil**, a partir de janeiro de 2026, e criou uma tributação mínima para altas rendas.',
+    '**STF, setembro de 2025:** a Primeira Turma condenou o ex-presidente Jair Bolsonaro a 27 anos e 3 meses de prisão, por **4 votos a 1**, na ação penal sobre tentativa de golpe de Estado.'],
+  prova: [
+    '**Segurança pública, outubro de 2025:** a **Operação Contenção**, nos complexos do Alemão e da Penha, foi a mais letal da história do Rio de Janeiro. O governo estadual registrou 119 mortes no dia seguinte, e outros órgãos deram números diferentes.',
+    '**PEC da Segurança Pública (PEC 18/2025):** em 2 de setembro de 2026, a CCJ do Senado aprovou o texto-base. Na data-limite do edital, ela **ainda não era** emenda à Constituição.',
+    '**Venezuela, 3 de janeiro de 2026:** uma operação militar dos Estados Unidos capturou Nicolás Maduro. A vice, Delcy Rodríguez, assumiu o governo.',
+    '**Oriente Médio, 2026:** no fim de fevereiro, uma ofensiva dos Estados Unidos e de Israel contra o Irã matou o líder supremo Ali Khamenei. O Irã bloqueou o **Estreito de Ormuz**, e o preço do petróleo subiu.'],
+  outro: ['Monte uma ficha para cada fato: o que foi, onde, quando e por que importa.', 'Ligue o fato a uma matéria da prova. Celular na escola lembra direitos da criança. Ormuz lembra Geografia. PEC da Segurança lembra Constitucional.'],
+  exemplos: ['Em abril de 2026, a missão **Artemis II** levou quatro astronautas ao redor da Lua, sem pouso. Foi a primeira viagem do tipo desde 1972.', 'Em maio de 2026, a República Democrática do Congo declarou uma epidemia de **ebola**, da cepa Bundibugyo.', 'O verão de 2026 foi o mais quente já registrado na Europa Ocidental, com grandes incêndios na França e na Espanha.', 'Também caem no período: os Jogos Olímpicos de **Paris** (julho e agosto de 2024), a eleição de **Donald Trump** nos Estados Unidos (novembro de 2024) e a escolha do papa **Leão XIV** (8 de maio de 2025).'],
+  ana: ['Um mural de fotos com data e lugar escritos no verso.', 'O estudo de atualidades.', [['A foto', 'O fato'], ['A data e o lugar no verso', 'Quando e onde ocorreu'], ['O barbante que liga duas fotos', 'A relação entre os fatos']], 'A foto não muda. Já um fato recente pode ter números corrigidos depois, por isso vale conferir a data da notícia.'],
+  def: ['Linha do tempo rápida', ['Maio de 2024: enchentes no RS.', 'Novembro de 2024: G20 no Rio.', 'Novembro de 2025: COP30 em Belém.', 'Janeiro de 2026: captura de Maduro.', 'Julho de 2026: Espanha campeã mundial.']],
+  res: ['Julgue: "Em setembro de 2026, a PEC da Segurança Pública já fazia parte da Constituição".', ['**Ache a data do fato.** Em 2 de setembro de 2026, a CCJ do Senado aprovou o texto-base.', '**Lembre o rito.** Uma PEC precisa de dois turnos em cada Casa e, depois, da promulgação.', '**Conclusão.** A frase está errada: naquele mês, a proposta ainda tramitava.']],
+  erros: [['Trocar a sede da COP30 e a do G20.', 'COP30: Belém. G20: Rio de Janeiro.'], ['Dizer que Artemis II pousou na Lua.', 'A missão deu a volta na Lua, sem pousar.'], ['Decorar só um número de mortos quando os órgãos divergem.', 'Guarde o fato, o lugar e a data. O número pode mudar conforme a fonte.']],
+  explique: 'Com suas palavras: por que o bloqueio do Estreito de Ormuz mexe com o preço do petróleo no mundo todo?',
+  revisao: [['Em que cidade foi a COP30?', 'Em Belém, no Pará.'], ['Quem venceu a Copa do Mundo de 2026?', 'A Espanha, contra a Argentina.'], ['O que a Lei nº 15.100/2025 regula?', 'O uso de celular por estudantes na educação básica.']],
+  refs: [
+    EDITAL('Anexo II, item 3.3: Atualidades, de 1º/1/2024 a 17/9/2026'),
+    ref('COP 30 aprova o Pacote Belém', 'Agência Gov', 'https://agenciagov.ebc.com.br/noticias/202511/cop30-aprova-o-pacote-belem-confira-as-decisoes-e-resultados-da-conferencia', '23/11/2025', 'Decisões aprovadas por 195 países'),
+    ref('Declaração final do G20 exalta combate à fome', 'Agência Gov', 'https://agenciagov.ebc.com.br/noticias/202411/declaracao-final-do-g20-exalta-combate-a-fome-taxacao-de-super-ricos-e-mudancas-na-governanca-global', 'novembro de 2024', 'Aliança Global contra a Fome e a Pobreza'),
+    ref('Defesa Civil atualiza balanço das enchentes no RS', 'Governo do Estado do Rio Grande do Sul', 'https://estado.rs.gov.br/defesa-civil-atualiza-balanco-das-enchentes-no-rs-24-5-9h', '24/5/2024', '469 municípios afetados e 163 óbitos confirmados naquela data'),
+    ref('Lei nº 15.100/2025', 'Presidência da República', 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15100.htm', '13/1/2025', 'Arts. 1º a 3º'),
+    ref('Lei nº 15.211/2025 (Estatuto Digital da Criança e do Adolescente)', 'Presidência da República', 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm', '17/9/2025', 'Art. 1º'),
+    ref('Lei nº 15.270/2025', 'Presidência da República', 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm', '26/11/2025', 'Arts. 1º e 2º'),
+    ref('Bolsonaro é condenado a 27 anos e 3 meses de prisão', 'CNN Brasil', 'https://www.cnnbrasil.com.br/politica/stf-pena-jair-bolsonaro/', 'setembro de 2025', 'Decisão da Primeira Turma do STF'),
+    ref('Balanço mais recente registra 119 mortes em operação no Rio', 'Radioagência Nacional', 'https://agenciabrasil.ebc.com.br/radioagencia-nacional/seguranca/audio/2025-10/balanco-mais-recente-registra-119-mortes-em-operacao-no-rio', 'outubro de 2025', 'Operação Contenção'),
+    ref('CCJ do Senado aprova texto-base da PEC da Segurança Pública', 'Agência Brasil', 'https://agenciabrasil.ebc.com.br/politica/noticia/2026-09/ccj-do-senado-aprova-texto-base-da-pec-da-seguranca-publica', '2/9/2026', 'PEC nº 18/2025'),
+    ref('Os principais acontecimentos que marcaram 2026', 'AFP, em O Povo', 'https://www.opovo.com.br/noticias/mundo/2026/11/26/os-principais-acontecimentos-que-marcaram-2026.html', '26/11/2026', 'Venezuela, Oriente Médio, Artemis II, ebola, Copa do Mundo e clima'),
+    ref('Wikipédia em português — “Papa Leão XIV”', 'Colaboradores da Wikipédia (CC BY-SA 4.0)', 'https://pt.wikipedia.org/wiki/Papa_Le%C3%A3o_XIV', 'verbete on-line, versão consultada', 'Início do pontificado em 8 de maio de 2025')],
+  q: [
+    ['A 30ª Conferência das Nações Unidas sobre as Mudanças Climáticas (COP30), realizada em novembro de 2025, teve como sede a cidade de', ['fica na Amazônia.', 'é a capital do Pará.', 'dá nome ao pacote aprovado.'], 'A COP30 ocorreu em Belém, e o acordo final ficou conhecido como Pacote de Belém.', 'Belém.', ['Manaus.', 'Também fica na Amazônia, mas não foi a sede.'], ['Rio de Janeiro.', 'Sediou a cúpula do G20, em 2024.'], ['Brasília.', 'Não foi a sede da conferência.'], ['Salvador.', 'Não foi a sede da conferência.']],
+    ['A Lei nº 15.100/2025 trata', ['envolve estudantes.', 'vale na educação básica.', 'fala de aparelhos eletrônicos.'], 'A lei restringe o uso de aparelhos eletrônicos pessoais por estudantes na educação básica.', 'do uso de aparelhos eletrônicos pessoais por estudantes nas escolas.', ['da isenção do imposto de renda para salários de até R$ 5 mil.', 'Esse tema está na Lei nº 15.270/2025.'], ['da criação da Força Nacional de Segurança Pública.', 'A lei trata de educação básica.'], ['da organização nacional das polícias militares.', 'Esse tema está na Lei nº 14.751/2023.'], ['da proteção de crianças e adolescentes em ambientes digitais.', 'Esse tema está na Lei nº 15.211/2025.']],
+    ['O bloqueio do Estreito de Ormuz, em 2026, no contexto da guerra no Oriente Médio, teve forte repercussão econômica porque essa passagem', ['pense no Golfo Pérsico.', 'muitos navios-tanque passam ali.', 'afeta o preço da energia.'], 'O estreito é rota estratégica para a exportação de petróleo e gás do Golfo.', 'é rota estratégica para a exportação de petróleo e gás.', ['liga o oceano Atlântico ao oceano Pacífico.', 'Essa é a função do Canal do Panamá.'], ['é a única entrada marítima do continente europeu.', 'O estreito fica no Oriente Médio.'], ['concentra a produção mundial de grãos.', 'É passagem marítima, e não área agrícola.'], ['separa a Venezuela da Guiana.', 'O estreito fica entre o Irã e a península Arábica.']],
+  ] }),
+];
