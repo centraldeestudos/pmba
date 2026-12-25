@@ -34,6 +34,34 @@ export async function enviarAvaliacao(dados, origem, f = globalThis.fetch) {
   return true;
 }
 
+// ---------- REPORTAR ERRO ----------
+// Usa o mesmo formulário do "Avaliar". Nota e nome são obrigatórios lá: vão "3" e "ERRO NA QUESTÃO", só para separar do resto.
+export const TIPOS_ERRO = {
+  gabarito: 'A resposta certa parece errada',
+  lei: 'Lei ou informação desatualizada',
+  texto: 'Pergunta ou alternativa confusa',
+  escrita: 'Erro de português ou de digitação',
+  audio: 'Problema no áudio',
+  outro: 'Outro problema',
+};
+export function validarReporte({ tipo, texto = '' } = {}) {
+  const dados = { tipo: Object.hasOwn(TIPOS_ERRO, tipo || '') ? tipo : null, texto: String(texto || '').trim().slice(0, 1200) };
+  const erros = {};
+  if (!dados.tipo) erros.tipo = 'Escolha o tipo de problema.';
+  if (dados.tipo === 'outro' && !dados.texto) erros.texto = 'Conte em poucas palavras o que aconteceu.';
+  return { ok: Object.keys(erros).length === 0, erros, dados };
+}
+export function dadosDoReporte(q, { tipo, texto }, curso) {
+  const linhas = [`[ERRO] ${curso} · ${q.id} · versão ${q.versao || 1} · ${q.topico || q.disciplina}`, `Problema: ${TIPOS_ERRO[tipo]}`];
+  if (texto) linhas.push(`Aluno: ${texto}`);
+  linhas.push(`Questão: ${String(q.enunciado || '').replace(/\s+/g, ' ').slice(0, 240)}`);
+  return { nota: 3, nome: 'ERRO NA QUESTÃO', email: '', comentario: linhas.join('\n').slice(0, 2000) };
+}
+export function jaReportou(s, q) { const r = s?.reportes?.[q.id]; return Boolean(r && r.versao === (q.versao || 1)); }
+
+// Falha numa tela: conta só o nome da tela, para o responsável saber onde corrigir.
+export function caminhoFalha(caminho) { return caminho.replace(/^(\/[^/]+\/)(?:#\/)?/, '$1falha/').replace(/\/$/, '/inicio'); }
+
 // ---------- CONTAGEM (GoatCounter) ----------
 // Só a primeira parte da rota vai para a contagem (#/aula, #/simulados...). Nunca ids, respostas ou o #migrar= (que leva o progresso).
 export function caminhoContagem(hash = '', base = `/${CURSO.id}/`) {

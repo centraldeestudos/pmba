@@ -19,7 +19,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Central PMBA">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=24">
 </head>
 <body>
   <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -30,9 +30,20 @@
     <footer class="rodape-site" id="rodape"></footer>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    // Se o app não abrir (internet lenta ou arquivo que falhou), mostra um aviso em vez de ficar em "Carregando…" para sempre.
+    (function () {
+      function aviso(texto) {
+        var m = document.getElementById('main'); if (!m || !m.querySelector('.loading')) return;
+        m.innerHTML = '<div class="card"><h1>' + texto + '</h1><p>Seu progresso está salvo neste aparelho. Confira a internet e tente de novo.</p><button class="btn primary" onclick="location.reload()">Tentar de novo</button></div><p class="loading" hidden></p>';
+      }
+      addEventListener('error', function (e) { if (e.message || (e.target && /src\/app\.js/.test(e.target.src || ''))) aviso('O app não abriu'); }, true);
+      setTimeout(function () { aviso('O app está demorando para abrir'); }, 20000);
+    })();
+  </script>
   <noscript><p class="wrap">Esta aplicação precisa de JavaScript para salvar seu progresso.</p></noscript>
   <!-- Contagem de visitas sem cookies (GoatCounter); painel privado do responsável. -->
   <script data-goatcounter="https://centraldeestudos.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js" onload="window.dispatchEvent(new Event('gc-pronto'))"></script>
-  <script type="module" src="src/app.js?v=23"></script>
+  <script type="module" src="src/app.js?v=24"></script>
 </body>
 </html>

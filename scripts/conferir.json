@@ -1,0 +1,3 @@
+{ "minimoPorMateria": 300,
+  "excecoes": { "ODG": 90, "CLIN": 90, "EMER": 90, "CDEN": 90, "ODPE": 90, "ENDT": 90, "UROL": 90, "GINE": 90, "GAST": 90, "DERM": 90, "PSIQ": 90, "ENDC": 90, "OFTA": 90 },
+  "motivo": "Especialidades do CFO-Saúde: 90 ou mais por especialidade, decisão de 22/12/2026." }

@@ -43,6 +43,7 @@ import { createStore, localStorageBackend } from './logic/store.js';
 import * as st from './logic/state.js';
 import { recomendar } from './logic/recommend.js';
 import * as p2 from './logic/parte2.js';
+import { conferenciaDe } from './data/conferencias.js';
 import * as ap from './logic/aprender.js';
 import { SECOES_VESPERA, vespera } from './data/vespera/index.js';
 
@@ -197,8 +198,8 @@ function render() {
     if (P && !S.onboarding?.concluidoEm && partes[0] !== 'boas-vindas' && !publica) { location.replace('#/boas-vindas'); return; }
     html = publica ? publica() : P ? rotear(partes, query) : viewPerfis(true);
   } catch (e) {
-    console.error(e);
-    html = `<h1 tabindex="-1">Algo deu errado</h1><p>Esta tela não pôde ser exibida. Seu progresso salvo não foi alterado.</p><p class="small muted">${esc(e.message)}</p><a class="btn" href="#/hoje">Voltar para Hoje</a>`;
+    console.error(e); contarFalha();
+    html = `<h1 tabindex="-1">Algo deu errado</h1><p>Esta tela não pôde ser exibida. Seu progresso salvo não foi alterado.</p><p class="small muted">${esc(e.message)}</p><p><button class="btn primary" onclick="location.reload()">Tentar de novo</button> <a class="btn" href="#/trilha">Ir para as matérias</a></p>`;
   }
   const foco = Boolean(tipo) || partes[0] === 'boas-vindas';
   document.querySelector('.app').classList.toggle('foco', foco);
@@ -324,6 +325,7 @@ function questaoHTML(q, { chave, tentativa, rotuloBotao = 'Confirmar resposta', 
       ${Object.entries(st.CONFIANCAS).map(([k, v]) => `<label class="opt"><input type="radio" name="conf" value="${k}" required><span>${v}</span></label>`).join('')}
       </div><p class="hint">Acerto por chute continua em revisão.</p></fieldset>
       <button class="btn primary block" type="submit">${rotuloBotao}</button>
+      ${reportarHTML(q)}
     </form>`;
   }
   if (semFeedback) return '';
@@ -348,7 +350,53 @@ function feedbackHTML(q, t) {
       <div class="split"><strong>${LETRAS[i]}) ${esc(a.texto)}</strong><span>${a.correta ? '<span class="tag ok">Gabarito</span>' : ''} ${i === t.escolha ? '<span class="tag info">Sua resposta</span>' : ''}</span></div>
       <p class="coment">${esc(a.comentario)}</p></li>`).join('')}</ol>
     ${tutorHTML(tt.perguntaQuestao({ q, escolha: t.escolha, disciplina: disciplina(q.disciplina)?.nome || '', topico: topico(q.topico)?.titulo || '' }), 'Ainda com dúvida nesta questão?', { tipo: 'questao', id: `${q.id}@${q.versao || 1}`, enunciado: q.enunciado, alternativas: q.alternativas.map((a) => ({ texto: a.texto, correta: Boolean(a.correta), comentario: a.comentario })), escolha: t.escolha, armadilha: q.armadilha || '', disciplina: disciplina(q.disciplina)?.nome || '', topico: topico(q.topico)?.titulo || '' })}
+    ${conferidaHTML(q)}${reportarHTML(q)}
   </section>`;
+}
+
+// ---------- REPORTAR ERRO ----------
+// Botão em toda questão. Abre por cima da tela (dialog), sem perder a resposta nem o relógio do simulado.
+function reportarHTML(q) {
+  const ja = p2.jaReportou(S, q);
+  return `<p class="reportar no-print"><button type="button" class="btn ghost small" data-reportar="${esc(q.id)}" ${ja ? 'disabled' : ''}>${ja ? '✓ Erro reportado. Obrigado!' : '<span aria-hidden="true">⚑</span> Reportar erro'}</button></p>`;
+}
+function abrirReportar(q) {
+  document.getElementById('reportar')?.remove();
+  const d = document.createElement('dialog'); d.id = 'reportar'; d.className = 'reportar-janela'; d.setAttribute('aria-labelledby', 'rep-t');
+  d.innerHTML = `<form class="av-form" novalidate>
+    <div class="split"><h2 id="rep-t" style="margin:0">Reportar erro</h2><button type="button" class="btn ghost small" data-sair aria-label="Fechar">✕</button></div>
+    <p class="small muted" style="margin:.3rem 0 .8rem">Questão ${esc(q.id)}. Achou algo errado? Conte para a gente conferir.</p>
+    <fieldset><legend>Qual é o problema?</legend>${Object.entries(p2.TIPOS_ERRO).map(([k, v]) => `<label class="opt"><input type="radio" name="tipo" value="${k}"><span>${v}</span></label>`).join('')}<p class="av-erro" data-erro="tipo" role="alert"></p></fieldset>
+    <label class="field" for="rep-texto">Quer explicar melhor? (opcional)</label><textarea id="rep-texto" name="texto" rows="3" maxlength="1200" placeholder="Se souber, diga a lei ou a página onde conferir."></textarea><p class="av-erro" data-erro="texto" role="alert"></p>
+    <p class="small muted">Vão o código e o começo da questão e o que você escrever. Seu nome e suas respostas não vão.</p>
+    <button class="btn primary block" type="submit">Enviar</button></form>`;
+  const sair = () => { if (d.open) d.close(); d.remove(); };
+  d.addEventListener('close', () => d.remove());
+  d.addEventListener('click', (ev) => { if (ev.target === d || ev.target.closest('[data-sair]')) sair(); });
+  const form = d.querySelector('form');
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const v = p2.validarReporte({ tipo: form.elements.tipo.value, texto: form.elements.texto.value });
+    form.querySelectorAll('[data-erro]').forEach((x) => { x.textContent = v.erros[x.dataset.erro] || ''; });
+    if (!v.ok) { form.querySelector(v.erros.tipo ? '[name=tipo]' : '#rep-texto').focus(); return; }
+    const btn = form.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Enviando…';
+    try {
+      await p2.enviarAvaliacao(p2.dadosDoReporte(q, v.dados, CURSO.sigla), `ERRO · ${CURSO.sigla} · ${q.id} · ${VERSAO_APP}`);
+      if (S) { S.reportes = { ...(S.reportes || {}), [q.id]: { versao: q.versao || 1, data: hoje() } }; salvar(); }
+      document.querySelectorAll('[data-reportar]').forEach((b) => { if (b.dataset.reportar === q.id) { b.disabled = true; b.textContent = '✓ Erro reportado. Obrigado!'; } });
+      d.innerHTML = '<div style="text-align:center;padding:.5rem 0" role="status"><h2 style="margin-top:0">Obrigado!</h2><p>Seu aviso foi enviado. Vamos conferir esta questão.</p><button type="button" class="btn primary block" data-sair>Voltar ao estudo</button></div>';
+      d.querySelector('[data-sair]').focus();
+    } catch { btn.disabled = false; btn.textContent = 'Tentar de novo'; form.querySelector('[data-erro=texto]').textContent = 'Sem conexão agora. O que você escreveu continua aqui.'; }
+  });
+  document.body.appendChild(d); d.showModal();
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-reportar]'); const q = b && !b.disabled && questao(b.dataset.reportar); if (q) { e.preventDefault(); abrirReportar(q); } });
+
+// Só aparece data de conferência quando ela aconteceu de verdade (ver data/conferencias.js).
+function conferidaHTML(q) {
+  const c = conferenciaDe(q);
+  return c ? `<p class="small muted conferida">✓ Conferida em ${fmtDate(c.data)} com a fonte oficial: ${c.fontes.map((f) => `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.nome)}</a>`).join(', ')}.</p>`
+    : '<p class="small muted conferida">Questão em revisão: a conferência em fonte oficial ainda será feita.</p>';
 }
 
 // Tutor (item 14): abre o ChatGPT ou o Claude com a pergunta pronta, em outra aba. Nunca o Gemini.
@@ -1362,6 +1410,7 @@ function quizFolha({ pid, cabeca, ids, contexto, aoTerminar, respostas = [] }) {
       caixa.querySelector('#quiz-fb').innerHTML = `<div class="fb ${t.correta ? 'ok' : 'bad'}"><span aria-hidden="true">${t.correta ? '✓' : '✗'}</span><span>${t.correta ? 'Isso!' : `A resposta é ${LETRAS[q.alternativas.indexOf(gab)]}.`} ${esc(q.alternativas[escolha].comentario || '')}</span></div>
         ${q.armadilha ? `<p class="info-box"><b>A pegadinha:</b> ${esc(q.armadilha)}</p>` : ''}
         ${porqueHTML(t, q)}
+        ${reportarHTML(q)}
         <button class="btn primary block" id="quiz-prox">${i + 1 < ids.length ? 'Próxima' : 'Ver resultado'}</button>`;
       caixa.querySelector('#quiz-prox').addEventListener('click', () => { i += 1; passo(); });
     }));
@@ -2471,6 +2520,7 @@ function viewFlashcards() {
       ${card.motivo && !naoSabia ? dicaMotivoHTML(card.motivo, q) : ''}
       ${links && !naoSabia ? `<p class="fc-links">${links}</p>` : ''}
       ${porqueHTML(null, q, { card })}
+      ${reportarHTML(q)}
     </div>` : ''}
   </article>
   ${f.virado ? `<div class="fc-botoes" role="group" aria-label="Como foi lembrar?">
@@ -3480,8 +3530,9 @@ function viewPrivacidade() {
   <section class="card"><h2 style="margin-top:0">O que sai do aparelho</h2><ul>
     <li><b>Contagem de visitas (GoatCounter):</b> conta quantas pessoas abrem o app e quais telas (só o nome da tela, como “aula” ou “simulados”; nunca respostas, notas ou progresso). Não usa cookies nem identifica você; o GoatCounter recebe dados técnicos da conexão (endereço IP, navegador, tamanho da tela, país) e não guarda o IP. O painel é privado, visto só pelo responsável pela Central.</li>
     <li><b>Botão Avaliar:</b> só quando você envia. Vão a nota (1 a 5), como podemos te chamar (pode ser apelido), o e-mail e o comentário, se você preencher, e a tela e a versão do app. As respostas ficam num Formulário Google do responsável pela Central (Google, conforme a política dele) e servem só para melhorar o app. Para pedir a exclusão de uma avaliação, use o mesmo botão e informe o nome usado.</li>
+    <li><b>Reportar erro:</b> só quando você envia. Vão o código e o começo da questão, o tipo de problema, o que você escrever e a versão do app. Seu nome, suas respostas e seu progresso não vão. O aviso fica no mesmo Formulário Google.</li>
+    <li><b>Falha numa tela:</b> se uma tela não abrir, a contagem de visitas registra só o nome dela e a versão do app, para a correção ser rápida.</li>
     <li><b>Opinião:</b> só quando você escolhe enviar pelo WhatsApp ou copiar o texto.</li>
-    <li><b>Contagem de visitas (GoatCounter):</b> conta quantas pessoas abrem o app e quais telas (só o nome da tela, como “aula” ou “simulados”; nunca respostas, notas ou progresso). Não usa cookies nem identifica você; o GoatCounter recebe dados técnicos da conexão (endereço IP, navegador, tamanho da tela, país) e não guarda o IP. O painel é privado, visto só pelo responsável pela Central.</li>
     <li><b>Hospedagem e fontes:</b> o app é servido pelo GitHub Pages e carrega as fontes do Google Fonts. Esses serviços recebem dados técnicos da conexão (como o endereço IP), conforme as políticas deles.</li></ul></section>
   <section class="card"><h2 style="margin-top:0">Seu controle</h2><p style="margin:0">Em Ajustes, você exporta um backup, importa e apaga os dados do perfil. Limpar os dados do navegador também apaga tudo.</p></section>`;
 }
@@ -3591,7 +3642,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v23';
+const VERSAO_APP = 'v24';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash, `/${CURSO.id}/`);
@@ -3599,6 +3650,16 @@ function contarVisita() {
   ultimaContada = caminho;
   try { window.goatcounter.count({ path: caminho, title: caminho.replace(`/${CURSO.id}/`, `${CURSO.sigla} `) }); } catch { /* bloqueado: tudo bem */ }
 }
+// Avisa que uma tela falhou: só o nome da tela, uma vez por visita.
+const falhasContadas = new Set();
+function contarFalha() {
+  const caminho = p2.caminhoFalha(p2.caminhoContagem(location.hash));
+  if (falhasContadas.has(caminho) || !window.goatcounter?.count) return;
+  falhasContadas.add(caminho);
+  try { window.goatcounter.count({ path: caminho, title: `Falha: ${VERSAO_APP}`, event: true }); } catch { /* bloqueado: tudo bem */ }
+}
+window.addEventListener('error', (e) => { if (String(e.filename || '').startsWith(location.origin)) contarFalha(); });
+window.addEventListener('unhandledrejection', (e) => { if (String(e.reason?.stack || '').includes(location.origin)) contarFalha(); });
 window.addEventListener('gc-pronto', () => { ultimaContada = null; contarVisita(); });
 
 // Lembretes: notificação do navegador no horário escolhido. Sem servidor, só dispara com o app aberto (mesmo em segundo plano).
