@@ -83,7 +83,7 @@ export function estrelasAula(s, aulaId) {
 // como tentativas reais (contexto 'personagem'); o XP vem só dos acertos (ver plano.xpTotal).
 export const QUESTOES_RODADA = 5;
 export const QUESTOES_BAU = 3;
-export const CONTEXTOS_SO_ACERTO = ['personagem', 'bau'];
+export const CONTEXTOS_SO_ACERTO = ['personagem', 'bau', 'desafio'];
 
 // Tópicos do trecho: o tópico do personagem/baú e os vizinhos indicados.
 export function topicosDoTrecho(topicos, inicio, fim) {

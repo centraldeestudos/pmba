@@ -26,24 +26,43 @@ export function diasAtivos(s) {
 }
 
 // Ofensiva: dias seguidos com estudo. Não “quebra” antes do fim do dia de hoje.
+// Dia de folga: uma falta isolada por semana (domingo a sábado) não quebra a ofensiva. É automático;
+// o dia de folga não soma. Duas faltas seguidas, ou a segunda falta na mesma semana, recomeçam a contagem.
+export function diasDeFolga(s, hoje = null) {
+  const ativos = diasAtivos(s); if (hoje) ativos.add(hoje);
+  const dias = [...ativos].sort(); const folgas = new Set(); const semanas = new Set();
+  for (let i = 1; i < dias.length; i += 1) {
+    if (diffDays(dias[i - 1], dias[i]) !== 2) continue;
+    const falta = addDays(dias[i], -1); const sem = addDays(falta, -dow(falta));
+    if (!semanas.has(sem)) { semanas.add(sem); folgas.add(falta); }
+  }
+  return folgas;
+}
+export function folgaDaSemana(s, hoje) {
+  const inicio = addDays(hoje, -dow(hoje));
+  const usada = [...diasDeFolga(s, hoje)].find((d) => d >= inicio && d <= hoje) || null;
+  return { disponivel: !usada, usadaEm: usada };
+}
+
+// Ofensiva: dias seguidos com estudo. Não “quebra” antes do fim do dia de hoje.
 export function ofensiva(s, hoje) {
-  const d = diasAtivos(s);
+  const d = diasAtivos(s); const folgas = diasDeFolga(s, hoje);
   let dia = d.has(hoje) ? hoje : addDays(hoje, -1);
   let n = 0;
-  while (d.has(dia)) { n += 1; dia = addDays(dia, -1); }
+  while (d.has(dia) || folgas.has(dia)) { if (d.has(dia)) n += 1; dia = addDays(dia, -1); }
   return { dias: n, estudouHoje: d.has(hoje) };
 }
 
 export function maiorOfensiva(s) {
-  const dias = [...diasAtivos(s)].sort();
+  const dias = [...diasAtivos(s)].sort(); const folgas = diasDeFolga(s);
   let melhor = 0; let atual = 0; let ant = null;
-  for (const d of dias) { atual = ant && diffDays(ant, d) === 1 ? atual + 1 : 1; melhor = Math.max(melhor, atual); ant = d; }
+  for (const d of dias) { atual = ant && (diffDays(ant, d) === 1 || (diffDays(ant, d) === 2 && folgas.has(addDays(d, -1)))) ? atual + 1 : 1; melhor = Math.max(melhor, atual); ant = d; }
   return melhor;
 }
 
 // XP premia prática e acerto demonstrado, não tempo de tela.
+const SO_ACERTO = ['personagem', 'bau', 'desafio'];
 export const XP = { acertoNova: 10, acertoRepetida: 5, tentativa: 1, licao: 20, revisao: 5 };
-const SO_ACERTO = ['personagem', 'bau'];
 export function xpTotal(s) {
   // XP em dobro nos dias em que o aluno abriu um baú (s.xpDobro); vale só para o que foi ganho naquele dia.
   const dobro = new Set(s.xpDobro || []);
@@ -51,7 +70,7 @@ export function xpTotal(s) {
   let xp = 0;
   for (const t of s.tentativas || []) {
     const so = SO_ACERTO.includes(t.contexto); // rodadas da turma e desafio do baú: XP só dos acertos
-    xp += (t.correta ? (t.nova ? XP.acertoNova : XP.acertoRepetida) : so ? 0 : XP.tentativa) * m(t.data);
+    xp += (t.correta ? (t.nova ? XP.acertoNova : XP.acertoRepetida) : so ? 0 : XP.tentativa) * (t.contexto === 'desafio' ? 2 : m(t.data)); // desafio do dia: sempre em dobro (não acumula)
   }
   for (const l of Object.values(s.licoes || {})) if (l.concluidaEm) xp += XP.licao * m(l.concluidaEm);
   for (const r of Object.values(s.revisoes || {})) for (const h of r.historico || []) if (h.tipo === 'revisao') xp += XP.revisao * m(h.data);
