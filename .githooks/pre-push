@@ -1,0 +1,4 @@
+#!/bin/sh
+# Trava de publicação: só envia se a conferência passar.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+cd "$(dirname "$0")/.." && exec node scripts/conferir.mjs
