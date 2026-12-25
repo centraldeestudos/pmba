@@ -30,7 +30,7 @@ export function corpoAvaliacao(dados, origem = '') {
 
 // O Google não devolve CORS: com no-cors a resposta é opaca, então "chegou à rede" é o máximo que dá para saber.
 export async function enviarAvaliacao(dados, origem, f = globalThis.fetch) {
-  await f(FORM_AVALIAR, { method: 'POST', mode: 'no-cors', body: corpoAvaliacao(dados, origem) });
+  await f(FORM_AVALIAR, { method: 'POST', mode: 'no-cors', body: corpoAvaliacao(dados, origem), signal: AbortSignal.timeout?.(20000) });
   return true;
 }
 

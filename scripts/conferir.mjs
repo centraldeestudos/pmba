@@ -56,11 +56,12 @@ async function telas(url, { online = false } = {}) {
     console.log(`  Abriu em ${((Date.now() - a0) / 1000).toFixed(1)} s`);
     await ev(`(()=>{const n=document.getElementById('nome');n.value='Teste';n.dispatchEvent(new Event('input',{bubbles:true}));[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Começar').click()})()`);
     await espera(400);
-    for (let k = 0; k < 14; k += 1) { const f = await ev(`(()=>{if(!location.hash.includes('boas'))return true;const b=[...document.querySelectorAll('main button,main a')].find(b=>/Pular|Continuar|Próximo|Começar|Vamos|Concluir|Entrar/i.test(b.textContent));b?.click();return false})()`); if (f) break; await espera(150); }
+    for (let k = 0; k < 20; k += 1) { const f = await ev(`(()=>{if(!location.hash.includes('boas'))return true;const ks=new Set([...document.querySelectorAll('[data-act=bvEscolha]')].map(b=>b.dataset.k));for(const k of ks){const g=()=>[...document.querySelectorAll('[data-act=bvEscolha]')].filter(b=>b.dataset.k===k);if(!g().some(b=>b.getAttribute('aria-pressed')==='true'||b.getAttribute('aria-checked')==='true'))g()[0].click()}document.querySelector('[data-act=bvFim],[data-act=bvSeguir]')?.click();return false})()`); if (f) break; await espera(150); }
     if (!await ate(`!location.hash.includes('boas')`, 2000)) falta('Não passei das boas-vindas.');
 
     // Segue os links do próprio app e abre cada tela uma vez.
-    const fila = ['#/hoje']; const vistas = new Set(fila); let abertas = 0; const inicio = Date.now(); let lenta = ['', 0];
+    const todas = online ? [] : await ev(`import('./src/data/aulas.js').then(m=>m.AULAS.flatMap(a=>['#/aula/'+a.id,...(a.topico?['#/vespera/'+a.topico]:[])]))`);
+    const fila = [...new Set(['#/hoje', ...todas])]; const vistas = new Set(fila); let abertas = 0; const inicio = Date.now(); let lenta = ['', 0];
     while (fila.length) {
       rota = fila.shift(); const a = Date.now();
       const r = await ev(`(async()=>{const alvo=${JSON.stringify(rota)};document.querySelectorAll('dialog').forEach(d=>d.remove());if(location.hash!==alvo){const p=new Promise(r=>addEventListener('hashchange',r,{once:true}));location.hash=alvo;await Promise.race([p,new Promise(r=>setTimeout(r,1500))])}await new Promise(r=>setTimeout(r,0));const m=document.getElementById('main');return{ruim:/Algo deu errado/.test(m.querySelector('h1')?.textContent||'')?m.innerText.slice(0,240):'',vazia:m.innerText.trim().length<20,larga:document.documentElement.scrollWidth>innerWidth+2,lixo:(m.innerText.match(/\\bundefined\\b|\\[object Object\\]|\\bNaN\\b/)||[])[0]||'',links:[...document.querySelectorAll('a[href^="#/"]')].map(x=>x.getAttribute('href'))}})()`);
@@ -84,7 +85,7 @@ async function telas(url, { online = false } = {}) {
       if (!await ate(`!!document.querySelector('.alts-review')`, 4000)) falta('Respondi uma questão e a correção não apareceu.');
       await ev(`document.querySelector('.alts-review').closest('section').querySelector('[data-reportar]').click()`);
       await ev(`(()=>{const d=document.getElementById('reportar');d.querySelector('[type=submit]').click();if(!d.querySelector('[data-erro=tipo]').textContent)throw new Error('aceitou aviso sem tipo');d.querySelector('[value=gabarito]').checked=true;d.querySelector('textarea').value='teste';d.querySelector('[type=submit]').click()})()`);
-      if (!await ate(`/Obrigado/.test(document.getElementById('reportar')?.innerText||'')`, 4000) || !envios.length) falta('O "Reportar erro" não enviou.');
+      if (!await ate(`/obrigado/i.test(document.getElementById('reportar')?.innerText||'')`, 4000) || !envios.length) falta('O "Reportar erro" não enviou.');
       break;
     }
     if (!fez && comQuestao.length) falta('Não achei questão para responder nas primeiras aulas.');

@@ -3187,13 +3187,13 @@ function viewDiscursiva(id) {
       <label class="field" for="resp">Sua resposta</label>
       <textarea id="resp" data-input="rascunho" rows="14" aria-describedby="cont">${esc(rasc)}</textarea>
       <p class="hint" id="cont">${rasc.length} caracteres · ${rasc ? rasc.split('\n').length : 0} linhas digitadas</p>
-      <p class="small muted">Limite do enunciado: ${dq.limiteLinhas} linhas manuscritas (aproximação). Salvo automaticamente.</p>
+      <p class="small muted">${dq.limiteLinhas ? `Limite do enunciado: ${dq.limiteLinhas} linhas manuscritas (aproximação). ` : ''}Salvo automaticamente.</p>
       <button class="btn primary block" data-act="enviar">Enviar para autoavaliação</button>
       <p class="small muted" style="margin-top:.6rem">A resposta-modelo só aparece depois do envio.</p>`;
   }
-  const marc = envio.marcados || {};
+  const marc = envio.marcados || {}; const total = dq.rubrica.reduce((s, c) => s + c.max, 0);
   const calc = () => dq.rubrica.reduce((s, c) => { const n = c.itens.filter((_, i) => marc[`${c.id}-${i}`]).length; return s + Math.round((c.max * n / c.itens.length) * 2) / 2; }, 0);
-  ctl.marcar = (el) => { marc[el.value] = el.checked; envio.marcados = marc; salvar(); const out = document.getElementById('pts'); if (out) out.textContent = `${calc()} de 25`; };
+  ctl.marcar = (el) => { marc[el.value] = el.checked; envio.marcados = marc; salvar(); const out = document.getElementById('pts'); if (out) out.textContent = `${calc()} de ${total}`; };
   ctl.finalizar = () => { envio.autoavaliacao = { ...marc }; envio.pontos = calc(); salvar('Autoavaliação registrada.'); render(); };
   ctl.novaTentativa = () => { envio.fechada = true; S.rascunhos[id] = ''; salvar(); render(); };
   return `${topo}${cab}
@@ -3202,7 +3202,7 @@ function viewDiscursiva(id) {
     <p class="aviso">Rubrica pedagógica deste aplicativo, não os critérios oficiais de correção. A pontuação é uma estimativa para orientar o treino, não uma nota oficial.</p>
     ${dq.rubrica.map((c) => `<fieldset class="card"><legend>${esc(c.nome)} (até ${c.max})</legend>
       ${c.itens.map((it, i) => `<label class="opt"><input type="checkbox" value="${c.id}-${i}" data-change="marcar" ${marc[`${c.id}-${i}`] ? 'checked' : ''} ${envio.autoavaliacao ? 'disabled' : ''}><span>${esc(it)}</span></label>`).join('')}</fieldset>`).join('')}
-    <p>Estimativa pedagógica: <strong id="pts">${calc()} de 25</strong></p>
+    <p>Estimativa pedagógica: <strong id="pts">${calc()} de ${total}</strong></p>
     ${envio.autoavaliacao ? `<h2>Resposta-modelo</h2><div class="card"><pre class="text">${esc(dq.modelo)}</pre></div>
       <p class="small muted">A resposta-modelo é uma referência possível, não a única correta.</p>
       <div class="stack"><button class="btn block" data-act="novaTentativa">Reescrever do zero</button><a class="btn primary block" href="#/encerrado">Encerrar por hoje</a></div>`

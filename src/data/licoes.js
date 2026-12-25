@@ -21,6 +21,7 @@ export const DISCURSIVAS = [
       versao: 1,
     },
     enunciado: 'A partir das transformações tecnológicas e dos desafios urbanos contemporâneos, redija um texto dissertativo-argumentativo (entre 20 e 30 linhas) sobre o tema: "O equilíbrio entre o uso de tecnologias de monitoramento e o respeito aos direitos fundamentais na segurança pública".',
+    limiteLinhas: 30,
     rubrica: [
       { id: 'conteudo', nome: 'Conteúdo', max: 40, itens: [
         'Tese clara articulando eficiência policial e limites constitucionais.',
@@ -55,6 +56,7 @@ export const DISCURSIVAS = [
       versao: 1,
     },
     enunciado: 'Considerando a formação plural da sociedade brasileira e o papel do Estado democrático de direito, redija um texto dissertativo-argumentativo (20 a 30 linhas) sobre o tema: "O enfrentamento ao racismo e a valorização da diversidade como dever das instituições públicas".',
+    limiteLinhas: 30,
     rubrica: [
       { id: 'conteudo', nome: 'Conteúdo', max: 40, itens: [
         'Posicionamento claro sobre igualdade racial e papel das instituições públicas.',
@@ -89,6 +91,7 @@ export const DISCURSIVAS = [
       versao: 1,
     },
     enunciado: 'Com a expansão das redes sociais e dos aplicativos de mensagens, notícias falsas circulam em velocidade inédita. Redija um texto dissertativo-argumentativo (20 a 30 linhas) sobre o tema: "Desafios para combater a desinformação na era digital sem restringir a liberdade de expressão".',
+    limiteLinhas: 30,
     rubrica: [
       { id: 'conteudo', nome: 'Conteúdo', max: 40, itens: [
         'Tese equilibrada entre combate à desinformação e preservação da liberdade de expressão.',
