@@ -1,0 +1,492 @@
+# dhum-01-dudh|Declaração é tratado?|b
+g: Professor, a Declaração Universal é um tratado que os países assinaram?
+n: Não é! Ela foi aprovada como resolução pela Assembleia Geral da ONU.
+1: Foi em dez de dezembro de mil novecentos e quarenta e oito. São trinta artigos.
+2: Tem direitos civis, como liberdade, e também direitos sociais, como trabalho e educação.
+x: E o direito de asilo?
+q: Quem fugiu por um crime comum pode pedir asilo com base nela?
+r: Não pode! O asilo é contra perseguição.
+q: Agora, a pegadinha. Ela trata só de direitos civis?
+r: Não! Trata também dos sociais, econômicos e culturais.
+A A Declaração Universal|é um tratado?|É uma resolução|azul
+S fd 10/12/1948: 30 artigos@1:dez; fo Civis: liberdade@2:liberdade; fc Sociais: trabalho, educação@2:trabalho
+X E o direito|de asilo?@asilo
+O Crime comum dá<br>direito a asilo?|Dá|*Não dá|DUDH, art. 14@perseguição
+O Só direitos civis?|Só civis|*Também sociais|E econômicos e culturais@sociais
+Z 1948: resolução da ONU|30 artigos|Civis e sociais
+
+# dhum-02-pacto-pidesc|Preso por dívida?|d
+g: Professor, pelo Pacto de São José, alguém pode ser preso por dívida?
+n: Não pode! Só há uma exceção: a pensão alimentícia.
+1: O Pacto cuida mais dos direitos civis e políticos: vida, integridade e liberdade.
+2: E a pessoa presa deve ser levada sem demora a um juiz.
+x: E os direitos sociais?
+q: Trabalho, saúde e educação estão mais no Pacto de São José ou no pacto dos direitos sociais da ONU?
+r: No da ONU! Ele fala em realização progressiva.
+q: Agora, a pegadinha. O Pacto de São José é da ONU ou da Organização dos Estados Americanos?
+r: Dos Estados Americanos! É o sistema interamericano.
+A Preso por dívida?|Pacto de São José|Só por alimentos|cre
+S fd Vida, integridade, liberdade@1:vida; fo Preso: logo ao juiz@2:juiz; to Audiência de custódia@2:juiz
+X E os direitos|sociais?@sociais
+O Trabalho, saúde<br>e educação:|São José|*PIDESC|Realização progressiva@progressiva
+O O Pacto de São José<br>é da…|ONU|*OEA|Sistema interamericano@interamericano
+Z Dívida: só alimentos|São José: OEA|PIDESC: ONU, sociais
+
+# dhum-03-pequim|O que é Pequim?|b
+g: Professor, por que a conferência de Pequim é tão importante?
+n: Porque ela deixou claro: os direitos das mulheres são direitos humanos.
+1: Foi a Quarta Conferência Mundial sobre as Mulheres, da ONU.
+2: Três ideias guiam o texto: igualdade, desenvolvimento e paz.
+x: E a participação na política?
+q: O texto defende a mulher também nas decisões e no poder?
+r: Defende! Em todas as áreas da sociedade.
+q: Agora, a pegadinha. A declaração fala só de mulheres adultas?
+r: Não! Fala também das meninas.
+A Pequim, 1995:|por que importa?|São direitos humanos|ok
+S fd Quarta Conferência da ONU@1:quarta; fo Igualdade@2:igualdade; fa Desenvolvimento@2:desenvolvimento; fc Paz@2:paz
+X E a participação|na política?@participação
+O Mulheres nas decisões<br>e no poder?|*Defende|Não trata|Em todas as áreas@áreas
+O Só mulheres adultas?|Só adultas|*Também meninas|Protege as meninas@meninas
+Z 1995: Quarta Conferência|Igualdade e paz|Mulheres e meninas
+
+# dadm-03-estatuto-pmba|Posto ou graduação?|d
+g: Professor, sargento tem posto ou graduação?
+n: Graduação! Posto é do oficial.
+1: O posto é dado por ato do Governador.
+2: A graduação da praça é dada pelo Comandante-Geral.
+x: E as punições?
+q: No Estatuto da Bahia, a sanção se chama detenção ou prisão disciplinar?
+r: Detenção! Há também advertência e demissão.
+q: Agora, a pegadinha. Para punir, precisa dar direito de defesa?
+r: Precisa! Sempre com contraditório e ampla defesa.
+A Sargento tem posto|ou graduação?|Graduação!|ok
+S fd Oficial: posto@1:posto; td Ato do Governador@1:governador; fo Praça: graduação@2:graduação; to Ato do Comandante-Geral@2:comandante-geral
+X E as|punições?@punições
+O A sanção se chama…|*Detenção|Prisão disciplinar|Lei nº 7.990/2001@advertência
+O Punir sem defesa?|*Não pode|Pode|Contraditório e defesa@contraditório
+Z Oficial: posto|Praça: graduação|Sanção: com defesa
+
+# dpen-01-teoria-crime|O ladrão desistiu|b
+g: Professor, o ladrão entrou na casa, se arrependeu e saiu sem levar nada. É tentativa de furto?
+n: Não é! Ele desistiu porque quis. É desistência voluntária.
+1: Tentativa é quando algo de fora impede, como a chegada da polícia.
+2: Quem desiste só responde pelo que já fez, como a invasão da casa.
+x: E se ele devolver depois?
+q: O furto já aconteceu, e ele devolveu antes da denúncia. O crime some ou a pena diminui?
+r: A pena diminui! É o arrependimento posterior.
+q: Agora, a pegadinha. Na legítima defesa, a pessoa responde pelo excesso?
+r: Responde! O que passar do necessário é punido.
+A Entrou, desistiu|e foi embora|Não é tentativa!|ok
+S fc Tentativa: algo impede@1:impede; fo Desistência: ele quis parar@2:desiste; to Responde só pelo que fez@2:fez
+X E se ele|devolver depois?@devolver
+O Devolveu antes<br>da denúncia:|O crime some|*A pena diminui|Sem violência ou ameaça@posterior
+O Legítima defesa:<br>responde pelo excesso?|*Responde|Não responde|Só o necessário@necessário
+Z Impediram: tentativa|Quis parar: desistência|Excesso: responde
+
+# dpen-02-vida-liberdade|Seguiu a moça todo dia|d
+g: Professor, ele segue a moça todo dia, sem ameaçar. Isso é crime?
+n: É! Perseguir várias vezes, tirando a paz e a liberdade, é crime de perseguição.
+1: Ameaça é prometer um mal injusto e grave.
+2: Constrangimento ilegal é forçar alguém a fazer o que a lei não manda.
+x: E a briga de todo mundo contra todo mundo?
+q: Três ou mais pessoas trocam agressões. É rixa ou lesão em grupo?
+r: Rixa! Cada um agride e é agredido.
+q: Agora, a pegadinha. Matar por violenta emoção, logo depois da provocação, tira o crime?
+r: Não tira! Só diminui a pena.
+A Segue a moça|todo dia|É perseguição!|cre
+S fc Perseguição: repetida@1:ameaça; fd Ameaça: mal injusto e grave@1:mal; fa Constranger: forçar@2:forçar
+X E a briga|de todos?@briga
+O 3 ou mais trocam<br>agressões:|*Rixa|Lesão em grupo|CP, art. 137@agride
+O Violenta emoção<br>tira o crime?|*Não tira|Tira|Só diminui a pena@diminui
+Z Repetiu: perseguição|Mal grave: ameaça|3 ou mais: rixa
+
+# dpen-03-patrimonio-sexual|Furto ou roubo?|b
+g: Professor, levaram meu celular com uma faca na minha cara. É furto?
+n: É roubo! Teve ameaça grave.
+1: Furto é tirar sem violência e sem ameaça.
+2: Na extorsão, a vítima precisa colaborar, como quando é forçada a dizer a senha.
+x: E quem fica com o que emprestei?
+q: Emprestei a bicicleta, e ele resolveu não devolver. É furto ou apropriação indébita?
+r: Apropriação indébita! Ele já estava com ela de forma lícita.
+q: Agora, a pegadinha. Passar a mão em alguém no ônibus, sem violência, é importunação sexual?
+r: É! O estupro exige violência ou ameaça grave.
+A Celular levado|com uma faca|É roubo!|cre
+S fd Furto: sem violência@1:furto; fc Roubo: violência ou ameaça@1:ameaça; fa Extorsão: a vítima colabora@2:colaborar
+X E quem fica com|o que emprestei?@emprestei
+O Emprestei e ele<br>não devolveu:|Furto|*Apropriação indébita|Já tinha a posse@lícita
+O Toque sem consentir,<br>sem violência:|*Importunação sexual|Estupro|Estupro: violência@violência
+Z Ameaça: roubo|Precisa da vítima: extorsão|Já tinha: apropriação
+
+# dpen-04-corrupcao-tortura|Ofereceu dinheiro na blitz|d
+g: Professor, o motorista ofereceu dinheiro, e o policial recusou. Teve crime?
+n: Teve! Corrupção ativa. Basta oferecer.
+1: Na ativa, o particular oferece ou promete.
+2: Na passiva, o funcionário pede, recebe ou aceita promessa.
+x: E o policial que recusou?
+q: O policial que recusou cometeu corrupção passiva?
+r: Não cometeu! Ele não pediu nem aceitou.
+q: Agora, a pegadinha. Tortura só existe com sofrimento físico?
+r: Não! O sofrimento mental também conta.
+A Ofereceu dinheiro,|o policial recusou|É crime!|cre
+S fc Ativa: o particular oferece@1:oferece; fd Passiva: o funcionário pede@2:pede; td Ou recebe, ou aceita promessa@2:aceita
+X E o policial|que recusou?@recusou
+O Quem recusou<br>cometeu crime?|Cometeu|*Não cometeu|Não pediu nem aceitou@aceitou
+O Tortura: só física?|Só física|*Também mental|Lei nº 9.455/1997@mental
+Z Oferecer já é crime|Pedir também|Tortura: corpo ou mente
+
+# dpm-01-autoridade-disciplina|Motim ou revolta?|b
+g: Professor, os militares se juntaram e recusaram a ordem. É motim ou revolta?
+n: Depende de um detalhe: eles estavam armados?
+1: Sem armas, é motim. Com armas, é revolta, que é mais grave.
+2: Combinar o motim antes já é crime: a conspiração.
+x: E quem se arrepende e conta?
+q: Na conspiração, quem denuncia antes da execução é punido?
+r: Não é! Ele fica isento de pena.
+q: Agora, a pegadinha. A recusa de um militar sozinho é motim?
+r: Não é! Motim exige a reunião de militares.
+A Recusaram a ordem|juntos|Estavam armados?|azul
+S fd Sem armas: motim@1:motim; fc Com armas: revolta@1:revolta; fa Só combinar: conspiração@2:conspiração
+X E quem|conta tudo?@conta
+O Denunciou antes:<br>é punido?|É punido|*Isento de pena|CPM, art. 152@isento
+O Um militar sozinho<br>faz motim?|*Não faz|Faz|Precisa de reunião@reunião
+Z Armados: revolta|Desarmados: motim|Combinar: conspiração
+
+# dpm-02-servico-dever|Oito dias sumido|d
+g: Professor, o policial sumiu do quartel sem licença por oito dias. É deserção?
+n: Ainda não! Precisa passar de oito dias.
+1: A contagem começa à zero hora do dia seguinte à ausência.
+2: Já o abandono de posto é na hora: saiu sem ordem, cometeu.
+x: E quem dorme em serviço sem querer?
+q: O crime de dormir em serviço exige intenção?
+r: Exige! Não há forma culposa para ele.
+q: Agora, a pegadinha. E o descumprimento de missão tem forma culposa?
+r: Tem! É a exceção deste grupo.
+A Oito dias fora|sem licença|Ainda não é deserção|azul
+S fc Deserção: mais de 8 dias@1:contagem; td Conta do dia seguinte@1:seguinte; fd Abandono de posto: na hora@2:hora
+X E dormir|sem querer?@querer
+O Dormir em serviço<br>exige intenção?|*Exige|Não exige|Sem forma culposa@culposa
+O Descumprir missão tem<br>forma culposa?|*Tem|Não tem|CPM, art. 196, § 3º@exceção
+Z Mais de 8 dias: deserção|Abandono: na hora|Missão: aceita culpa
+
+# dpm-03-adm-militar|Levou o que não era dele|b
+g: Professor, o militar não cuidava do material, mas usou o cargo para entrar e levar. Que crime é?
+n: Peculato-furto! Ele não tinha a posse, mas aproveitou a facilidade do cargo.
+1: No peculato comum, ele já tinha o bem nas mãos, por causa do cargo.
+2: Concussão é exigir vantagem. Prevaricação é deixar o dever de lado por interesse pessoal.
+x: E ofender um superior?
+q: Ofender a dignidade do superior é desacato ou desobediência?
+r: Desacato! Desobedecer é não cumprir a ordem legal.
+q: Agora, a pegadinha. Um civil pode desacatar militar em serviço?
+r: Pode! Pelo Código, esse crime não é só de militar.
+A Não tinha a posse,|mas usou o cargo|Peculato-furto|cre
+S fd Tinha a posse: peculato@1:peculato; fc Exigir: concussão@2:exigir; fa Interesse próprio:@2:prevaricação; ta prevaricação@2:prevaricação
+X E ofender|um superior?@superior
+O Ofender o superior:|*Desacato|Desobediência|Desobedecer: descumprir@ordem
+O Civil pode desacatar<br>militar em serviço?|*Pode|Não pode|CPM, art. 299@código
+Z Posse: peculato|Facilidade: furto|Exigir: concussão
+
+# lsau-01-legislacao-saude|Militar tem previdência?|d
+g: Professor, o militar estadual entra na mesma previdência do servidor civil?
+n: Não entra! Ele tem um Sistema de Proteção Social próprio.
+1: Na Bahia, a lei é de dois mil e vinte. Ela cobre a inatividade e a pensão militar.
+2: Quem contribui: ativos, inativos e pensionistas. O Estado também responde.
+x: E o atendimento de urgência?
+q: Na central de regulação das urgências, quem decide o recurso: o médico regulador ou o motorista?
+r: O médico regulador! Ele liga o caso ao serviço certo.
+q: Agora, a pegadinha. O inativo está livre da contribuição?
+r: Não está! Ele e o pensionista também contribuem.
+A Militar estadual:|previdência comum?|Sistema próprio|ok
+S fd Lei nº 14.265/2020@1:lei; fo Inatividade e pensão@1:pensão; fc Ativos, inativos, pensionistas@2:contribui
+X E a|urgência?@urgência
+O Quem decide o recurso?|*Médico regulador|Motorista|Liga o caso ao serviço@serviço
+O O inativo contribui?|*Contribui|Não contribui|O pensionista também@pensionista
+Z Militar: sistema próprio|Inatividade e pensão|Médico regula
+
+# lsau-02-lob-bombeiros|Quem delibera?|b
+g: Professor, no Corpo de Bombeiros, eu confundo Alto Comando com Conselho. Qual decide?
+n: O Alto Comando delibera! O Conselho consulta e propõe.
+1: O Corpo de Bombeiros é vinculado à Secretaria da Segurança Pública.
+2: E é subordinado ao Governador. São duas coisas diferentes.
+x: O que ele faz?
+q: Defesa civil é tarefa do Corpo de Bombeiros?
+r: É! Junto com incêndio, busca e salvamento.
+q: Agora, a pegadinha. O Comandante-Geral pode sair do quadro de saúde?
+r: Não pode! Ele sai do quadro de oficiais combatentes.
+A Alto Comando|ou Conselho?|Um decide!|azul
+S fo Alto Comando: delibera@1:corpo; fd Vinculado à Secretaria@1:secretaria; fc Subordinado ao Governador@2:governador
+X O que|ele faz?@faz
+O Defesa civil é<br>dos Bombeiros?|*É|Não é|Incêndio, busca, salvamento@incêndio
+O Comandante-Geral vem<br>do quadro de saúde?|Pode vir|*Não pode|Quadro QOBM@combatentes
+Z Alto Comando: delibera|Conselho: propõe|Subordinado ao Governador
+
+# cfoa-dpm-parte-geral|Briga de folga no mercado|d
+g: Professor, um policial militar de folga bateu em outro, também da ativa, no mercado. É crime militar?
+n: Pode ser, pela letra do Código! Os dois são militares da ativa.
+1: Não basta o autor ser militar. O fato precisa caber numa situação do artigo nono.
+2: Militar da ativa contra militar da ativa é uma dessas situações.
+x: E se a vítima for civil e morrer?
+q: O militar estadual matou um civil de propósito. Vai para a Justiça Militar ou para o Júri?
+r: Para o Júri! É crime doloso contra a vida de civil.
+q: Agora, a pegadinha. O crime acontece na hora da ação ou na hora do resultado?
+r: Da ação! O resultado pode vir depois.
+A Dois militares,|folga e supermercado|Olhe o artigo 9º|azul
+S fd Não basta ser militar@1:basta; td O fato cabe no art. 9º?@1:nono; fo Ativa contra ativa: cabe@2:ativa
+X E se a vítima|for civil?@civil
+O Matou civil de propósito:|Justiça Militar|*Tribunal do Júri|CPM, art. 9º, § 1º@doloso
+O Tempo do crime:|*Hora da ação|Hora do resultado|CPM, art. 5º@depois
+Z Artigo 9º: situações|Civil morto: Júri|Tempo: ação
+
+# cfoa-dcon-defesa-estado|Decreta ou pede?|b
+g: Professor, uma enchente destruiu várias cidades. O Presidente decreta defesa ou sítio?
+n: Estado de defesa! É para lugares determinados e calamidade grande.
+1: Na defesa, ele decreta e depois manda ao Congresso.
+2: No sítio, ele pede autorização antes. É para comoção nacional ou guerra.
+x: Ele ouve alguém antes?
+q: Antes de decretar, ele ouve os Conselhos da República e de Defesa Nacional?
+r: Ouve! Nos dois casos.
+q: Agora, a pegadinha. O Congresso rejeitou o estado de defesa. Ele acaba na hora?
+r: Acaba! Cessa imediatamente.
+A Enchente em várias|cidades|Estado de defesa|ok
+S fo Defesa: decreta e envia@1:decreta; fc Sítio: pede antes@2:pede; tc Comoção nacional ou guerra@2:guerra
+X Ele ouve|alguém antes?@ouve
+O Ouve os dois Conselhos?|*Ouve|Não ouve|Nos dois casos@dois
+O O Congresso rejeitou<br>a defesa:|Continua 30 dias|*Acaba na hora|Cessa imediatamente@imediatamente
+Z Defesa: decreta|Sítio: pede antes|Conselhos: nos dois
+
+# cfoa-dadm-lob-pmba|Vinculada ou subordinada?|d
+g: Professor, a Polícia Militar segue o planejamento da Secretaria. Então é subordinada a ela?
+n: É vinculada! O comando supremo é do Governador.
+1: O Comandante-Geral é oficial da ativa, do último posto do quadro combatente.
+2: Quem nomeia é o Governador. O Subcomandante é o substituto imediato.
+x: E como o subtenente vira oficial?
+q: O quadro de oficiais auxiliares recebe só subtenentes ou qualquer praça?
+r: Só subtenentes! Metade das vagas por antiguidade e metade por provas.
+q: Agora, a pegadinha. O oficial auxiliar pode chegar a coronel?
+r: Não pode! O teto é tenente-coronel.
+A Segue a Secretaria.|É subordinada?|É vinculada|azul
+S fd Comando supremo: Governador@1:comandante-geral; fo Comandante: último posto@1:último; fc Subcomandante: substituto@2:substituto
+X Como o subtenente|vira oficial?@oficial
+O O QOAPM recebe…|*Só subtenentes|Qualquer praça|Antiguidade e provas@antiguidade
+O Teto do QOAPM:|Coronel|*Tenente-coronel|Major e TC: nível superior@teto
+Z Vinculada à Secretaria|Governador: comando|QOAPM: subtenentes
+
+# cfoa-dadm-lgpd|Ficha médica no grupo|b
+g: Professor, podem mandar as fichas médicas dos policiais no grupo de mensagens?
+n: Não podem! Saúde é dado sensível, com proteção maior.
+1: Controlador decide o que fazer com os dados. Operador trata em nome dele.
+2: O encarregado é a ponte entre eles, o titular e a autoridade nacional.
+x: Quem são os agentes de tratamento?
+q: O encarregado é agente de tratamento?
+r: Não é! São só dois: controlador e operador.
+q: Agora, a pegadinha. O dado anonimizado é dado pessoal?
+r: Em regra, não é! Só volta a ser se der para reverter.
+A Ficha médica|no grupo?|Dado sensível!|cre
+S fd Controlador: decide@1:decide; fo Operador: executa@1:operador; fa Encarregado: ponte@2:ponte
+X Quem são|os agentes?@agentes
+O O encarregado é agente<br>de tratamento?|*Não é|É|Controlador e operador@dois
+O Dado anonimizado<br>é pessoal?|*Em regra, não|É|Salvo se der para reverter@reverter
+Z Saúde: dado sensível|Controlador decide|Anonimizado: em regra, não
+
+# cfoa-dadm-lei-14751|O policial pode ter loja?|d
+g: Professor, um policial da ativa quer ser dono de uma loja e tomar conta dela. Pode?
+n: Tomar conta, não! Ele pode ser só cotista, acionista ou comanditário.
+1: Administrar empresa é vedado ao militar da ativa.
+2: A exceção é durante a licença para tratar de interesse particular.
+x: E mostrar foto de preso?
+q: O policial pode divulgar a imagem da pessoa presa sem ordem do juiz?
+r: Não pode! A lei veda.
+q: Agora, a pegadinha. As polícias militares se subordinam ao Presidente ou ao Governador?
+r: Ao Governador! São também reserva do Exército.
+A Policial da ativa|dono de loja?|Só como cotista|cre
+S fc Administrar: vedado@1:vedado; fo Cotista ou acionista: pode@1:ativa; fd Exceção: licença particular@2:licença
+X E mostrar|foto de preso?@preso
+O Divulgar foto de preso<br>sem ordem judicial?|Pode|*Não pode|Lei nº 14.751/2023@veda
+O A PM se subordina ao…|Presidente|*Governador|E é reserva do Exército@reserva
+Z Cotista: pode|Administrar: não|Subordina-se ao Governador
+
+# cfoa-dadm-estatuto-2|Um só pode julgar?|b
+g: Professor, a falta pode dar demissão, e puseram só um policial para apurar. Está certo?
+n: Está errado! Caso de demissão pede uma comissão de três.
+1: Falta leve, de advertência ou detenção: processo sumário, em trinta dias.
+2: Falta de demissão: processo disciplinar, em sessenta dias, com três policiais.
+x: E quem compõe a comissão?
+q: Os três podem ter hierarquia menor que a do acusado?
+r: Não podem! Tem que ser igual ou superior.
+q: Agora, a pegadinha. A reforma pode ser a pedido?
+r: Não pode! É sempre de ofício. A reserva é que pode ser a pedido.
+A Falta de demissão,|um só apurador|Está errado!|cre
+S fd Leve: processo sumário@1:sumário; td 30 dias@1:trinta; fc Demissão: PAD@2:demissão; tc 60 dias e três policiais@2:três
+X E quem|faz parte?@compõe
+O A comissão pode ter<br>hierarquia menor?|*Não pode|Pode|Igual ou superior@superior
+O Reforma a pedido?|Existe|*Não existe|Sempre de ofício@ofício
+Z Leve: sumário|Demissão: três policiais|Reforma: de ofício
+
+# cfoa-dhum-teoria|O caso que não anda|d
+g: Professor, um crime grave contra direitos humanos não anda na Justiça do Estado. Tem saída?
+n: Tem! O caso pode ir para a Justiça Federal.
+1: Quem pede é o Procurador-Geral da República. Quem decide é o Superior Tribunal de Justiça.
+2: Isso se chama incidente de deslocamento de competência.
+x: E as dimensões dos direitos?
+q: Saúde e trabalho são da primeira ou da segunda dimensão?
+r: Da segunda! A primeira é a da liberdade.
+q: Agora, a pegadinha. A pessoa pode renunciar aos seus direitos humanos?
+r: Não pode! Eles são irrenunciáveis.
+A O caso não anda|na Justiça estadual|Vai para a Federal|ok
+S fd Pede: PGR@1:procurador-geral; fo Decide: STJ@1:superior; fa Deslocamento de competência@2:deslocamento
+X E as|dimensões?@dimensões
+O Saúde e trabalho:|1ª dimensão|*2ª dimensão|1ª: liberdade@liberdade
+O Pode renunciar?|*Não pode|Pode|São irrenunciáveis@irrenunciáveis
+Z PGR pede, STJ decide|1ª liberdade, 2ª igualdade|Irrenunciáveis
+
+# cfoa-dhum-estatuto-ba|Quando a instituição falha|b
+g: Professor, ninguém xingou, mas o serviço sempre atende pior as pessoas negras. Isso é racismo?
+n: É! Chama-se racismo institucional.
+1: Ele aparece no funcionamento, quando a instituição falha em tratar todos por igual.
+2: O Estatuto da Bahia criou um sistema estadual para promover a igualdade racial.
+x: E a reserva de vagas?
+q: Os trinta por cento são o mínimo ou o máximo?
+r: O mínimo! Reserva não é teto.
+q: Agora, a pegadinha. Quem se declara pardo entra na população negra?
+r: Entra! São pretos e pardos, pela autodeclaração.
+A Ninguém xingou,|mas atende pior|Racismo institucional|cre
+S fc Aparece no funcionamento@1:funcionamento; fo Bahia: sistema estadual@2:sistema; to SISEPIR@2:igualdade
+X E a reserva|de vagas?@vagas
+O Reserva de 30% é o…|*Mínimo|Máximo|Não é teto@teto
+O Pardo entra na<br>população negra?|*Entra|Não entra|Pela autodeclaração@autodeclaração
+Z Falha do serviço conta|30% é o mínimo|Pretos e pardos
+
+# cfoa-dpen-adm-publica|Exigir ou pedir?|d
+g: Professor, o agente disse: ou você me paga, ou eu apreendo o carro sem motivo. Que crime é?
+n: Concussão! Ele exigiu, usando o cargo.
+1: Pedir, receber ou aceitar promessa é corrupção passiva.
+2: Ficar com o bem que tem por causa do cargo é peculato.
+x: E o chefe que passa a mão na cabeça?
+q: O chefe não puniu o subordinado por pena. É prevaricação ou condescendência criminosa?
+r: Condescendência! O motivo foi a indulgência.
+q: Agora, a pegadinha. A associação criminosa precisa de três ou de quatro pessoas?
+r: Três ou mais! E o fim é cometer crimes.
+A “Ou me paga,|ou eu apreendo!”|É concussão|cre
+S fc Exigir: concussão@1:pedir; fd Pedir: corrupção passiva@1:passiva; fa Ficar com o bem: peculato@2:peculato
+X E o chefe|que não pune?@chefe
+O Não puniu por pena:|Prevaricação|*Condescendência|Motivo: indulgência@indulgência
+O Associação criminosa:|*3 ou mais|4 ou mais|CP, art. 288@fim
+Z Exigir: concussão|Pedir: corrupção|Por pena: condescendência
+
+# cfoa-dpen-abuso|Mandado às onze da noite|b
+g: Professor, a equipe cumpriu um mandado de busca às onze da noite. Pode?
+n: Não pode! A lei de abuso proíbe das nove da noite às cinco da manhã.
+1: Mas só é crime se o agente quis prejudicar, ganhar algo, ou agiu por capricho.
+2: Interpretar a lei de outro jeito não é abuso.
+x: Quem pode responder?
+q: Um juiz ou um promotor pode cometer abuso de autoridade?
+r: Pode! Vale para qualquer agente público.
+q: Agora, a pegadinha. O condenado perde o cargo automaticamente?
+r: Não perde! Precisa ser reincidente, e o juiz tem que explicar o motivo.
+A Busca na casa|às 23 horas|Não pode!|cre
+S fc Proibido: 21h às 5h@1:mas; fd Exige intenção especial@1:quis; fo Interpretar diferente:@2:interpretar; to não é abuso@2:abuso
+X Quem pode|responder?@responder
+O Juiz pode cometer<br>abuso?|*Pode|Não pode|Qualquer agente público@agente
+O Perde o cargo<br>automaticamente?|*Não perde|Perde|Só reincidente, com motivo@reincidente
+Z 21h às 5h: não|Exige intenção|Cargo: não é automático
+
+# cfoa-dpen-eca|Onze e quinze anos|d
+g: Professor, um menino de onze e um jovem de quinze furtaram juntos. A lei trata os dois igual?
+n: Não trata! Um é criança, e o outro é adolescente.
+1: Até doze anos incompletos, é criança: recebe medida de proteção.
+2: De doze a dezoito, é adolescente: pode receber medida socioeducativa.
+x: E ficar internado antes da sentença?
+q: A internação antes da sentença dura no máximo quarenta e cinco ou noventa dias?
+r: Quarenta e cinco! Nem um dia a mais.
+q: Agora, a pegadinha. O pai pode dar uma palmada para educar?
+r: Não pode! A lei proíbe o castigo físico.
+A 11 anos e 15 anos|furtaram juntos|Tratamento diferente|azul
+S fo Criança: menos de 12@1:criança; to Medida de proteção@1:proteção; fd Adolescente: 12 a 18@2:adolescente; td Medida socioeducativa@2:socioeducativa
+X E internar antes|da sentença?@internado
+O Internação provisória:|*45 dias|90 dias|ECA, art. 108@quarenta
+O Palmada para educar?|Pode|*Não pode|ECA, art. 18-A@castigo
+Z Criança: proteção|Adolescente: socioeducativa|45 dias no máximo
+
+# cfoa-port-funcoes-figuras|Doe sangue, salve vidas|b
+g: Professor, o cartaz diz: doe sangue. Que função da linguagem é essa?
+n: Apelativa! Ele quer convencer quem lê.
+1: Informar é função referencial. Mostrar emoção de quem fala é emotiva.
+2: Testar o contato, como em alô, é fática. A língua falando da língua é metalinguística.
+x: E as figuras?
+q: Ele é uma rocha. É metáfora ou comparação?
+r: Metáfora! Comparação teria a palavra como.
+q: Agora, a pegadinha. O certo é vende-se casas ou vendem-se casas?
+r: Vendem-se casas! As casas são vendidas.
+A “Doe sangue.|Salve vidas.”|Apelativa!|ok
+S fd Referencial: informar@1:informar; fc Emotiva: quem fala@1:emotiva; fo Fática: “Alô?”@2:alô; fa Metalinguística: a língua@2:metalinguística
+X E as|figuras?@figuras
+O “Ele é uma rocha.”|*Metáfora|Comparação|Comparação tem “como”@comparação
+O O certo é…|Vende-se casas|*Vendem-se casas|Casas são vendidas@vendidas
+Z Convencer: apelativa|Sem “como”: metáfora|Vendem-se casas
+
+# cfoa-hist-completa|O que Mascates queria?|d
+g: Professor, a Guerra dos Mascates queria separar o Brasil de Portugal?
+n: Não queria! Era uma briga local, entre Olinda e Recife.
+1: Revolta nativista reage a um problema local. Emboabas e Vila Rica também são assim.
+2: Revolta separatista quer romper com Portugal: Inconfidência Mineira e Conjuração Baiana.
+x: E por que a Corte veio para cá?
+q: A família real veio fugindo de Napoleão ou dos espanhóis?
+r: De Napoleão! Chegou em mil oitocentos e oito.
+q: Agora, a pegadinha. A Revolução Pernambucana é nativista ou separatista?
+r: Separatista! Foi em mil oitocentos e dezessete.
+A Guerra dos Mascates:|queria separar?|Era briga local|azul
+S fd Nativista: problema local@1:nativista; td Mascates, Emboabas, Vila Rica@1:emboabas; fc Separatista: romper@2:separatista; tc Mineira e Baiana@2:mineira
+X Por que a Corte|veio para cá?@corte
+O A Corte fugia…|*de Napoleão|dos espanhóis|Chegou em 1808@oito
+O Revolução Pernambucana:|Nativista|*Separatista|Foi em 1817@dezessete
+Z Local: nativista|Romper: separatista|1808: chega a Corte
+
+# cfoa-geog-completa|Meio-dia em Salvador|b
+g: Professor, é meio-dia em Salvador. Que horas são em Manaus?
+n: Onze da manhã! Manaus tem uma hora a menos.
+1: Fernando de Noronha tem uma hora a mais: uma da tarde.
+2: O Brasil tem quatro fusos. Brasília está três horas atrás de Greenwich.
+x: E os vizinhos do Brasil?
+q: O Brasil faz fronteira com o Chile?
+r: Não faz! Nem com o Chile, nem com o Equador.
+q: Agora, a pegadinha. O Matopiba inclui uma parte da Bahia?
+r: Inclui! São Maranhão, Tocantins, Piauí e Bahia.
+A Meio-dia em Salvador.|E em Manaus?|11 horas|ok
+S fo Noronha: 13 horas@1:noronha; fd O Brasil tem 4 fusos@2:quatro; td Brasília: 3 horas a menos@2:três
+X E os|vizinhos?@vizinhos
+O Brasil e Chile<br>fazem fronteira?|*Não fazem|Fazem|Nem com o Equador@equador
+O O Matopiba inclui<br>a Bahia?|*Inclui|Não inclui|MA, TO, PI e BA@maranhão
+Z Manaus: 1 hora a menos|Noronha: 1 hora a mais|Matopiba: MA, TO, PI, BA
+
+# cfoa-port-redacao|Treze linhas ótimas|d
+g: Professor, escrevi treze linhas muito boas na redação. Que nota eu tiro?
+n: Zero! O mínimo é de quinze linhas.
+1: Escreva de quinze a vinte e cinco linhas, a caneta azul ou preta.
+2: A tese vem na introdução. Depois, os argumentos. No fim, a conclusão.
+x: Preciso pôr título?
+q: O título conta como linha?
+r: Não conta! E ele é opcional.
+q: Agora, a pegadinha. Posso assinar no fim da folha?
+r: Não pode! Qualquer sinal que identifique você dá nota zero.
+A 13 linhas|muito boas|Nota zero!|cre
+S fo De 15 a 25 linhas@1:quinze; to Caneta azul ou preta@1:caneta; fd Introdução: tese@2:tese; fa Argumentos e conclusão@2:argumentos
+X Preciso pôr|título?@título
+O O título conta<br>como linha?|Conta|*Não conta|É opcional@opcional
+O Assinar no fim?|*Não pode|Pode|Identificou: nota zero@zero
+Z 15 a 25 linhas|Tese, argumento, conclusão|Nunca assine
+
+# cfoa-atua-2024-2026|Que cidade recebeu a COP?|b
+g: Professor, em que cidade foi a conferência do clima da ONU, em dois mil e vinte e cinco?
+n: Em Belém, no Pará! Foi a COP trinta.
+1: Ela aprovou o Pacote de Belém, com mais dinheiro para a adaptação ao clima.
+2: Um ano antes, o Rio de Janeiro recebeu o G vinte, e nasceu a Aliança Global contra a Fome.
+x: E a Copa de dois mil e vinte e seis?
+q: A Copa teve um país-sede ou três?
+r: Três! Estados Unidos, Canadá e México.
+q: Agora, a pegadinha. Essa Copa teve trinta e duas ou quarenta e oito seleções?
+r: Quarenta e oito! Foi a primeira com esse número.
+A COP do clima, 2025:|em que cidade?|Belém!|ok
+S fo COP30: Pacote de Belém@1:pacote; to Dinheiro para adaptação@1:adaptação; fd 2024: G20 no Rio@2:rio; td Aliança contra a Fome@2:aliança
+X E a Copa|de 2026?@copa
+O Países-sede da Copa:|1|*3|EUA, Canadá e México@canadá
+O Seleções em 2026:|32|*48|Primeira com 48@primeira
+Z COP30: Belém, 2025|G20: Rio, 2024|Copa 2026: 48 seleções

@@ -1,0 +1,340 @@
+# hist-01-colonia|Por que um Governo-Geral?|b
+g: Professor, já existiam as capitanias. Por que Portugal criou o Governo-Geral?
+n: Porque quase todas deram errado! Faltava defesa e comando.
+1: Em mil quinhentos e quarenta e oito, veio o Governo-Geral, com sede em Salvador.
+2: Ele centralizou a administração e a defesa. As capitanias continuaram existindo.
+x: E de que o Brasil vivia?
+q: Latifúndio, um só produto e trabalho escravizado. Isso é plantation ou escambo?
+r: Plantation! Escambo foi a troca do pau-brasil.
+q: Agora, a pegadinha. O Governo-Geral acabou logo com as capitanias?
+r: Não acabou! Os dois conviveram.
+A Já havia capitanias.|Por que mudar?|Faltava comando|azul
+S fd 1548: Governo-Geral@1:governo-geral; td Sede em Salvador@1:salvador; fo Centralizou o comando@2:centralizou; to As capitanias continuaram@2:continuaram
+X De que o Brasil|vivia?@vivia
+O Latifúndio, um produto<br>e escravidão:|*Plantation|Escambo|Escambo: pau-brasil@escambo
+O O Governo-Geral acabou<br>com as capitanias?|*Não acabou|Acabou|Os dois conviveram@conviveram
+Z 1548: Governo-Geral|Sede: Salvador|Açúcar: plantation
+
+# hist-02-imperio|Diga ao povo que fico|d
+g: Professor, Portugal mandou Dom Pedro voltar. Ele voltou?
+n: Não voltou! Em nove de janeiro de mil oitocentos e vinte e dois, ele disse que ficava.
+1: Meses depois, em sete de setembro, veio a Independência.
+2: A Constituição de mil oitocentos e vinte e quatro foi imposta por ele, com quatro poderes.
+x: Qual era o quarto poder?
+q: O poder que ficava acima dos outros era o Moderador ou o Regencial?
+r: O Moderador! Era exercido pelo imperador.
+q: Agora, a pegadinha. O que veio primeiro: a Lei do Ventre Livre ou a dos Sexagenários?
+r: A do Ventre Livre! Depois vieram a dos Sexagenários e a Lei Áurea.
+A Portugal mandou|Dom Pedro voltar|Ele ficou!|ok
+S fd 9/1/1822: Dia do Fico@1:meses; fo 7/9/1822: Independência@1:independência; fc 1824: Constituição imposta@2:imposta; tc Quatro poderes@2:quatro:2
+X Qual era o|quarto poder?@quarto
+O O quarto poder:|*Moderador|Regencial|Era do imperador@imperador
+O Veio primeiro a lei…|*do Ventre Livre|dos Sexagenários|1871, 1885 e 1888@depois
+Z Fico, depois 7 de setembro|1824: Poder Moderador|1888: Lei Áurea
+
+# hist-03-republica|O voto que todos viam|b
+g: Professor, na Primeira República o voto era aberto. Qual era o problema?
+n: O coronel via em quem cada um votava! E cobrava depois.
+1: Isso é o coronelismo. Ele sustentava a política dos governadores.
+2: Em mil novecentos e trinta, a Revolução acabou com esse período, e Vargas chegou ao poder.
+x: E o Estado Novo?
+q: O Estado Novo foi ditadura ou democracia?
+r: Ditadura! De mil novecentos e trinta e sete a mil novecentos e quarenta e cinco.
+q: Agora, a pegadinha. A primeira Constituição da República é a de noventa e um ou a de trinta e quatro?
+r: A de mil oitocentos e noventa e um! Ela separou a Igreja do Estado.
+A O voto era aberto|na Primeira República|O coronel mandava|cre
+S fc Coronelismo: voto vigiado@1:coronelismo; fd Política dos governadores@1:governadores; fo 1930: fim do período@2:trinta; to Vargas chega ao poder@2:vargas
+X E o|Estado Novo?@novo
+O O Estado Novo foi…|*Ditadura|Democracia|De 1937 a 1945@sete
+O 1ª Constituição<br>da República:|*1891|1934|Igreja separada do Estado@igreja
+Z Coronel: voto aberto|1930: chega Vargas|1937 a 1945: ditadura
+
+# hist-04-bahia|Qual revolta é qual?|d
+g: Professor, eu misturo a Conjuração Baiana, os Malês e a Sabinada. Como separo?
+n: Pergunte duas coisas: quando foi e o que eles queriam.
+1: Conjuração Baiana, no fim da Colônia: república e fim da escravidão.
+2: Malês, em mil oitocentos e trinta e cinco: levante de africanos, muitos deles muçulmanos.
+3: Sabinada, pouco depois: república provisória, até Dom Pedro Segundo crescer.
+x: E o Dois de Julho?
+q: O Dois de Julho é da Independência da Bahia ou da Sabinada?
+r: Da Independência da Bahia! As tropas portuguesas saíram em mil oitocentos e vinte e três.
+q: Agora, a pegadinha. Qual conjuração defendeu o fim da escravidão: a mineira ou a baiana?
+r: A baiana! Ela foi popular, com alfaiates e soldados.
+A Alfaiates, Malês|e Sabinada|Quando? Por quê?|azul
+S fd 1798: Conjuração Baiana@1:conjuração; fc 1835: Malês@2:malês; tc Africanos contra a escravidão@2:africanos; fo 1837: Sabinada@3:sabinada
+X E o|Dois de Julho?@julho
+O 2 de Julho lembra…|*Independência da Bahia|Sabinada|Foi em 1823@três
+O Fim da escravidão:<br>qual conjuração?|Mineira|*Baiana|Foi popular@popular
+Z 1798: Conjuração Baiana|1823: 2 de Julho|1835: Malês
+
+# geog-01-fisica|Perto do mar e seco|b
+g: Professor, o Sertão não fica tão longe do mar. Por que é tão seco?
+n: O relevo e as massas de ar explicam! A umidade não chega toda lá.
+1: O Planalto da Borborema barra parte do vento úmido. Chove antes, do lado do mar.
+2: O relevo do Brasil é antigo e gasto. Não temos grandes cordilheiras novas.
+x: E planalto e planície?
+q: Na planície, a terra se acumula ou se desgasta mais?
+r: Se acumula! No planalto, o desgaste é maior.
+q: Agora, a pegadinha. A ilha de calor aparece no centro da cidade ou na zona rural?
+r: No centro! Há muito asfalto e pouca árvore.
+A O Sertão é seco|mesmo perto do mar|O relevo ajuda|azul
+S fd Borborema barra o vento@1:borborema; td Chove antes, no lado do mar@1:chove; fo Relevo antigo e gasto@2:antigo; to Sem cordilheiras novas@2:cordilheiras
+X E planalto|e planície?@planície
+O Na planície, a terra…|*Acumula|Desgasta|Planalto: mais desgaste@desgaste
+O Ilha de calor:|*Centro da cidade|Zona rural|Asfalto e poucas árvores@asfalto
+Z Borborema barra a chuva|Planície: acumula|Planalto: desgasta
+
+# geog-02-urb-energia|Energia limpa de onde?|d
+g: Professor, dizem que a energia elétrica do Brasil é limpa. É por causa de quê?
+n: Principalmente da água! Depois vêm vento, sol e biomassa.
+1: O Nordeste cresce muito em energia do vento, e a Bahia se destaca.
+2: Mas cuidado: matriz elétrica é só eletricidade. A energética inclui os combustíveis.
+x: E por que as cidades cresceram tão rápido?
+q: O êxodo rural é a saída do campo para a cidade ou o contrário?
+r: Do campo para a cidade! Vieram indústria nas cidades e máquinas no campo.
+q: Agora, a pegadinha. A carga no Brasil viaja mais por trem ou por caminhão?
+r: Por caminhão! Isso aumenta o gasto de petróleo.
+A Energia limpa|no Brasil?|Água, vento e sol|ok
+S fo Nordeste: força do vento@1:vento; to A Bahia se destaca@1:bahia; fd Elétrica: só eletricidade@2:eletricidade; fc Energética: mais combustíveis@2:combustíveis
+X As cidades cresceram|rápido. Por quê?@rápido
+O Êxodo rural é ir…|*Para a cidade|Para o campo|Indústria e máquinas@indústria
+O A carga vai mais por…|Trem|*Caminhão|Gasta mais petróleo@petróleo
+Z Elétrica: eletricidade|Energética: tudo|Êxodo: campo para cidade
+
+# geog-03-bahia|Três biomas num Estado|b
+g: Professor, a Bahia tem mata, sertão e cerrado. É isso mesmo?
+n: É! São três biomas no mesmo Estado.
+1: Mata Atlântica no litoral e no sul. Caatinga no interior seco. Cerrado no oeste.
+2: No oeste, ficam a soja e o algodão. No sul, o cacau.
+x: E o ponto mais alto do Nordeste?
+q: O Pico do Barbado fica na Chapada Diamantina ou no Recôncavo?
+r: Na Chapada Diamantina! É o mais alto do Nordeste.
+q: Agora, a pegadinha. A Bahia faz divisa com o Ceará?
+r: Não faz! São oito Estados, e o Ceará não é um deles.
+A Mata, sertão|e cerrado?|Três biomas!|ok
+S fo Litoral: Mata Atlântica@1:mata; fc Interior seco: Caatinga@1:caatinga; fd Oeste: Cerrado@1:cerrado; td Soja e algodão@2:soja
+X O ponto mais alto|do Nordeste?@alto
+O O Pico do Barbado<br>fica…|*Na Chapada|No Recôncavo|Chapada Diamantina@diamantina
+O A Bahia faz divisa<br>com o Ceará?|Faz|*Não faz|São 8 Estados@oito
+Z Litoral: Mata Atlântica|Interior: Caatinga|Oeste: Cerrado
+
+# mat-02-algebra-funcoes|O maior lucro possível|d
+g: Professor, a receita é vinte xis menos xis ao quadrado. Quando ela é a maior possível?
+n: Quando xis é dez! É o topo da curva.
+1: O xis do topo é menos bê, dividido por dois a. Aqui, vinte dividido por dois: dez.
+2: E a receita nesse ponto? Vinte vezes dez, menos cem: cem.
+x: Como sei se a curva tem topo ou fundo?
+q: O número do xis ao quadrado é negativo. A curva tem máximo ou mínimo?
+r: Máximo! Se fosse positivo, teria mínimo.
+q: Agora, a pegadinha. A prova pediu o valor máximo. A resposta é dez ou cem?
+r: Cem! Dez é a quantidade.
+A R = 20x − x²|quando é a maior?|x = 10|ok
+S fd x do topo: −b ÷ 2a@1:menos; to 20 ÷ 2 = 10@1:dez; fc Valor no topo:@2:receita; tc 200 − 100 = 100@2:cem:2
+X Topo|ou fundo?@fundo
+O x² com sinal negativo:<br>a curva tem…|*Máximo|Mínimo|Positivo: tem mínimo@positivo
+O Valor máximo<br>da receita:|10|*100|10 é a quantidade@quantidade
+Z Topo: −b ÷ 2a|Negativo: máximo|Leia o que ele pede
+
+# mat-03-matrizes-sistemas|Deu zero, e agora?|b
+g: Professor, o determinante do sistema deu zero. Tem uma solução só?
+n: Não tem! Ou são infinitas, ou nenhuma.
+1: Se o determinante não é zero, a solução é única.
+2: Para calcular o de dois por dois: diagonal principal menos a secundária.
+x: Por exemplo?
+q: Na principal, três e quatro. Na secundária, dois e cinco. O determinante é dois ou vinte e dois?
+r: Dois! Três vezes quatro, doze. Menos dois vezes cinco, dez.
+q: Agora, a pegadinha. Na multiplicação de matrizes, trocar a ordem muda o resultado?
+r: Em geral, muda! A ordem importa.
+A O determinante|deu zero|Não há solução única|cre
+S fo Não é zero: solução única@1:zero; fc Zero: infinitas ou nenhuma@1:única; fd Conta do 2 × 2:@2:calcular; td Principal − secundária@2:secundária
+X Por|exemplo?@exemplo
+O 3 × 4 − 2 × 5 =|*2|22|12 − 10 = 2@dez
+O Trocar a ordem<br>das matrizes…|*Muda o resultado|Nunca muda|Em geral, A·B ≠ B·A@ordem
+Z Não é zero: única|Zero: infinitas ou nenhuma|Matriz: a ordem importa
+
+# atua-01-globalizacao|Um celular, vários países|d
+g: Professor, meu celular foi projetado num país e montado em outro. Isso é globalização?
+n: É! Cada etapa é feita onde a empresa acha melhor.
+1: O transporte ficou barato, e a comunicação, instantânea. Isso ligou os países.
+2: Tem lado bom: mais produtos e informação. E tem lado ruim: renda concentrada e emprego precário.
+x: Então os países acabaram?
+q: Com a globalização, os países deixaram de existir?
+r: Não deixaram! Eles ainda fazem leis e acordos.
+q: Agora, a pegadinha. A globalização acabou com a desigualdade?
+r: Não acabou! Em muitos casos, ela aumentou.
+A Projetado aqui,|montado ali|Globalização!|azul
+S fd Transporte barato@1:transporte; fa Comunicação instantânea@1:comunicação; fo Bom: produtos, informação@2:bom; fc Ruim: renda concentrada@2:ruim
+X Então os países|acabaram?@acabaram
+O Os países deixaram<br>de existir?|*Não deixaram|Deixaram|Ainda fazem leis@leis
+O Acabou com<br>a desigualdade?|Acabou|*Não acabou|Em muitos casos, aumentou@aumentou
+Z Liga países e empresas|Tem ganhos e perdas|Países continuam
+
+# atua-02-diversidade|Pela minha régua|b
+g: Professor, achar estranho o costume do outro é preconceito?
+n: Vira preconceito quando eu acho que a minha cultura é superior.
+1: Isso tem nome: etnocentrismo. É julgar o outro pela própria régua.
+2: O multiculturalismo faz o contrário: reconhece as várias culturas e pede respeito.
+x: Então vale tudo em nome da cultura?
+q: Um costume pode violar direitos humanos em nome da diversidade?
+r: Não pode! A declaração da Unesco diz isso.
+q: Agora, a pegadinha. Aversão ao estrangeiro é xenofobia ou etnografia?
+r: Xenofobia! Etnografia é o estudo de um povo.
+A Minha cultura|é superior?|Isso é preconceito|cre
+S fc Etnocentrismo:@1:etnocentrismo; tc julgar pela própria régua@1:julgar; fo Multiculturalismo:@2:multiculturalismo; to reconhecer e respeitar@2:respeito
+X Vale tudo em nome|da cultura?@tudo
+O Cultura pode violar<br>direitos humanos?|*Não pode|Pode|Unesco, 2001, art. 4º@unesco
+O Aversão ao estrangeiro:|*Xenofobia|Etnografia|Etnografia: estudo@estudo
+Z Etnocentrismo: julgar|Diversidade: respeitar|Limite: direitos humanos
+
+# atua-03-tics|Celular e excluído|d
+g: Professor, minha avó tem celular, mas não consegue usar os serviços do governo. Ela está incluída?
+n: Ainda não! Inclusão digital não é só ter o aparelho.
+1: Precisa de internet boa e de saber usar, com senso crítico.
+2: As redes ajudam na educação e na transparência, mas também espalham mentira e golpe.
+x: E que lei protege meus dados?
+q: Quem protege dados pessoais: a lei geral de proteção de dados ou o Marco Civil?
+r: A lei geral de proteção! O Marco Civil traz os princípios do uso da internet.
+q: Agora, a pegadinha. A bolha das redes mostra opiniões variadas ou parecidas com a sua?
+r: Parecidas! Por isso, procure outras fontes.
+A Tem celular,|mas não sabe usar|Falta inclusão|cre
+S fd Internet boa@1:internet; fo Saber usar, com crítica@1:crítico; fa Ajuda: educação@2:educação; fc Risco: mentira e golpe@2:golpe
+X E que lei protege|meus dados?@dados
+O Dados pessoais:|*LGPD|Marco Civil|Marco Civil: uso da internet@marco
+O A bolha mostra<br>opiniões…|Variadas|*Parecidas|Procure outras fontes@fontes
+Z Incluir é saber usar|LGPD: dados pessoais|Desconfie da bolha
+
+# info-01-escritorio|Qual sinal eu uso?|b
+g: Professor, escrevi soma de A um, ponto e vírgula, A três. Por que a conta deu menor?
+n: Porque somou só duas células! A do meio ficou de fora.
+1: Dois-pontos quer dizer de um até o outro. Entram as três.
+2: Ponto e vírgula quer dizer só esta e aquela.
+x: E o cifrão é dinheiro?
+q: Na fórmula, o cifrão indica dinheiro ou trava a célula?
+r: Trava a célula! Assim, ela não muda quando você copia.
+q: Agora, a pegadinha. No Word em português, Control B salva ou põe negrito?
+r: Salva! O negrito é Control N.
+A =SOMA(A1;A3)|deu menor?|Somou só duas!|cre
+S fo A1:A3 = de A1 até A3@1:até; to Três células@1:três; fc A1;A3 = só A1 e A3@2:só; tc Duas células@2:aquela
+X O cifrão|é dinheiro?@dinheiro
+O Na fórmula, o $…|Indica dinheiro|*Trava a célula|Não muda ao copiar@copia
+O Word em português:<br>Ctrl + B|*Salva|Põe negrito|Negrito: Ctrl + N@negrito
+Z Dois-pontos: até|Ponto e vírgula: e|$ trava a célula
+
+# info-02-so-arquivos|Maiúscula faz diferença?|d
+g: Professor, no Linux salvei prova com letra maiúscula e com minúscula. Viraram dois arquivos?
+n: Viraram! O Linux diferencia maiúscula de minúscula. O Windows, em regra, não.
+1: O Linux tem código aberto, e tudo começa numa pasta só, a raiz.
+2: O Windows separa por unidades, como a unidade C.
+x: E os atalhos?
+q: Tecla Windows com E abre o Explorador ou bloqueia a tela?
+r: Abre o Explorador! Para bloquear, use a letra L.
+q: Agora, a pegadinha. Shift com Delete manda para a Lixeira?
+r: Não manda! Apaga direto.
+A Prova.txt|e prova.txt|No Linux, são dois|azul
+S fo Linux: código aberto@1:aberto; to Uma raiz: /@1:raiz; fd Windows: unidades@2:unidades; td C:, D:@2:c
+X E os|atalhos?@atalhos
+O Windows + E…|*Abre o Explorador|Bloqueia a tela|Bloquear: Windows + L@bloquear
+O Shift + Delete manda<br>para a Lixeira?|*Não manda|Manda|Apaga direto@direto
+Z Linux: A ≠ a|Windows + E: Explorador|Shift + Delete: direto
+
+# info-03-internet-nuvem|Cinquenta e-mails à mostra|b
+g: Professor, preciso escrever para cinquenta pessoas sem mostrar o endereço delas. Como faço?
+n: Use a cópia oculta! Ninguém vê quem está ali.
+1: Para enviar, o correio usa o protocolo SMTP. Para receber, POP ou IMAP.
+2: Com IMAP, a mensagem fica no servidor e aparece em todos os aparelhos.
+x: E a nuvem é o quê?
+q: Usar um programa pela internet, sem instalar, é computação em nuvem ou intranet?
+r: Computação em nuvem! Intranet é a rede interna da organização.
+q: Agora, a pegadinha. Quem está na cópia oculta vê os outros da cópia oculta?
+r: Não vê! Só vê o destinatário e a cópia comum.
+A 50 pessoas,|sem mostrar e-mails|Use Cco!|ok
+S fd Enviar: SMTP@1:enviar; fc Receber: POP3 ou IMAP@1:receber; fo IMAP: fica no servidor@2:servidor
+X E a nuvem|é o quê?@nuvem
+O Usar pela internet,<br>sem instalar:|*Nuvem|Intranet|Intranet: rede interna@interna
+O Em Cco, vejo os outros<br>em Cco?|Vejo|*Não vejo|Só Para e Cc@comum
+Z Cco: cópia oculta|SMTP envia|IMAP sincroniza
+
+# ing-01-leitura-nomes|Pretend não é pretender|d
+g: Professor, li a palavra pretend no texto. É pretender, né?
+n: Não é! Pretend é fingir. É um falso amigo.
+1: Actually é na verdade, e não atualmente. Push é empurrar, e não puxar.
+2: Attend é comparecer, e não atender.
+x: E o plural de information?
+q: Information ganha esse no plural?
+r: Não ganha! Em inglês, ela não se conta.
+q: Agora, a pegadinha. Antes de hour, uso a ou an?
+r: An! O agá é mudo, e o som é de vogal.
+A Pretend|é pretender?|É fingir!|cre
+S fd Actually: na verdade@1:verdade; fc Push: empurrar@1:empurrar; fo Attend: comparecer@2:comparecer
+X E o plural de|information?@information
+O Informations existe?|*Não existe|Existe|É incontável@conta
+O ___ hour|a|*an|O som é de vogal@vogal
+Z Desconfie do parecido|Information: sem -s|Olhe o som: an hour
+
+# ing-02-verbos-condicionais|Must ou should?|b
+g: Professor, qual é a diferença entre must e should?
+n: A força! Must é obrigação. Should é conselho.
+1: Depois deles, o verbo vem puro. He must go. Sem to e sem esse.
+2: Can é capacidade ou permissão. May é possibilidade.
+x: E a voz passiva?
+q: The team solved the case. A passiva usa was solved ou is solved?
+r: Was solved! O verbo estava no passado.
+q: Agora, a pegadinha. Unless quer dizer se ou a menos que?
+r: A menos que! Já tem um não escondido.
+A Must|ou should?|Obrigação ou conselho|azul
+S fc Must: obrigação@1:must; to He must go (sem “to”)@1:go; fd Can: capacidade@2:capacidade; fa May: possibilidade@2:possibilidade
+X E a voz|passiva?@passiva
+O The case ___<br>by the team.|*was solved|is solved|A ativa está no passado@passado
+O Unless significa…|se|*a menos que|Já traz um “não”@escondido
+Z Must: obrigação|Should: conselho|Unless: a menos que
+
+# cnat-01-fisica|O fogo sobe por onde?|d
+g: Professor, o incêndio passou para o andar de cima. O calor subiu como?
+n: Principalmente por convecção! O ar quente sobe, e o frio desce.
+1: Condução passa de partícula em partícula, como na colher quente.
+2: Irradiação vai por ondas. É assim que o calor do Sol chega aqui.
+x: E no espaço, onde não há ar?
+q: No vácuo, o calor passa por convecção ou por irradiação?
+r: Por irradiação! A convecção precisa de líquido ou gás.
+q: Agora, a pegadinha. Ação e reação se anulam?
+r: Não se anulam! Elas agem em corpos diferentes.
+A O fogo passou|para o andar de cima|Convecção!|cre
+S fc Convecção: ar quente sobe@1:condução; fd Condução: pelo contato@1:partícula; fo Irradiação: por ondas@2:ondas
+X E no espaço,|sem ar?@ar
+O No vácuo, o calor vai<br>por…|Convecção|*Irradiação|Convecção: líquido ou gás@líquido
+O Ação e reação<br>se anulam?|Anulam|*Não se anulam|São corpos diferentes@diferentes
+Z Ar quente sobe: convecção|Contato: condução|Vácuo: irradiação
+
+# cnat-02-quimica|O gás que não tem cheiro|b
+g: Professor, por que é perigoso queimar carvão no quarto fechado?
+n: Porque falta oxigênio! A queima fica incompleta e solta monóxido de carbono.
+1: Queima completa solta gás carbônico e água.
+2: O monóxido é tóxico, e você não vê nem sente o cheiro.
+x: O que o fogo precisa para existir?
+q: Combustível, calor e o que mais: oxigênio ou nitrogênio?
+r: Oxigênio! É o triângulo do fogo.
+q: Agora, a pegadinha. O pH dois é mais ácido ou menos ácido que o pH cinco?
+r: Mais ácido! Quanto menor o pH, mais ácido.
+A Carvão aceso|no quarto fechado|Perigo: CO!|cre
+S fo Completa: CO₂ e água@1:completa; fc Incompleta: CO@2:monóxido; tc Tóxico e sem cheiro@2:cheiro
+X O que o fogo|precisa?@precisa
+O Combustível, calor e…|*Oxigênio|Nitrogênio|Triângulo do fogo@triângulo
+O pH 2, perto do pH 5, é…|*Mais ácido|Menos ácido|Menor pH, mais ácido@menor
+Z Falta ar: solta CO|Fogo: 3 lados|pH menor: mais ácido
+
+# cnat-03-biologia|Epidemia ou pandemia?|d
+g: Professor, qual é a diferença entre endemia, epidemia e pandemia?
+n: O tamanho e o costume! Veja em ordem.
+1: Endemia é a doença de sempre, naquela região. Surto é um aumento repentino num lugar só.
+2: Epidemia passa do esperado em várias regiões. Pandemia vai a vários continentes.
+x: E vacina e soro?
+q: Qual já traz os anticorpos prontos: a vacina ou o soro?
+r: O soro! A vacina ensina o corpo a produzir.
+q: Agora, a pegadinha. Na cadeia alimentar, a energia aumenta ou diminui a cada nível?
+r: Diminui! Uma parte se perde como calor.
+A Endemia, epidemia|ou pandemia?|Olhe o tamanho|azul
+S fo Endemia: a de sempre@1:endemia; fd Surto: um lugar só@1:surto; fa Epidemia: várias regiões@2:epidemia; fc Pandemia: continentes@2:pandemia
+X E vacina|e soro?@soro
+O Traz anticorpos prontos:|Vacina|*Soro|A vacina ensina o corpo@ensina
+O A cada nível, a energia…|Aumenta|*Diminui|Perde-se como calor@calor
+Z Pandemia: continentes|Soro: pronto|Energia: diminui

@@ -1,0 +1,867 @@
+# cgmed-01-emergencias|Urgência ou emergência?|b
+g: Professor, pressão altíssima e dor no peito que vai para o braço. É urgência ou emergência?
+n: Emergência! Há sinal de lesão aguda no coração.
+1: Emergência hipertensiva tem lesão aguda de órgão. O remédio vai na veia, com controle.
+2: Urgência tem pressão muito alta sem essa lesão. O remédio é pela boca, e a queda é gradual.
+x: E o choque?
+q: Pneumotórax hipertensivo causa choque obstrutivo ou distributivo?
+r: Obstrutivo! Algo bloqueia a circulação.
+q: Agora, a pegadinha. Na dor no peito, o eletrocardiograma sai em até dez ou sessenta minutos?
+r: Em até dez! É a regra de ouro.
+A Pressão altíssima|e dor no peito|É emergência!|cre
+S fc Emergência: lesão de órgão@1:lesão; tc Remédio na veia@1:veia; fd Urgência: sem lesão aguda@2:urgência; td Remédio pela boca@2:boca
+X E o|choque?@choque
+O Pneumotórax hipertensivo:|*Obstrutivo|Distributivo|Bloqueia a circulação@bloqueia
+O Dor no peito: ECG em até…|*10 minutos|60 minutos|Regra de ouro@ouro
+Z Lesão aguda: emergência|Sem lesão: urgência|ECG em 10 minutos
+
+# cgmed-02-cirurgia-saude|O antibiótico na hora certa|d
+g: Professor, para prevenir infecção na cirurgia, quando eu dou o antibiótico?
+n: Antes do corte! Em geral, de trinta a sessenta minutos antes.
+1: Assim, o remédio já está no tecido na hora da incisão.
+2: E não prolongue sem motivo depois de fechar.
+x: E qual cuidado simples evita mais infecção?
+q: O mais eficaz é lavar as mãos ou usar dois pares de luvas?
+r: Higienizar as mãos! Simples, barato e eficaz.
+q: Agora, a pegadinha. Depois de um trauma, a glicose tende a subir ou a cair?
+r: A subir! É a resposta do corpo ao estresse.
+A Antibiótico|na cirurgia:|Antes do corte!|ok
+S fo 30 a 60 minutos antes@1:tecido; to Já está no tecido@1:incisão; fc Não prolongue sem motivo@2:prolongue
+X O cuidado simples|que evita infecção?@infecção
+O O mais eficaz é…|*Higienizar as mãos|Usar duas luvas|Simples e barato@barato
+O Após o trauma, a glicose…|*Sobe|Cai|Resposta ao estresse@estresse
+Z Antibiótico antes do corte|Mãos limpas sempre|Trauma: glicose sobe
+
+# cgmed-03-neuro-endocrino-agudo|Um exame de um minuto|b
+g: Professor, o paciente chegou confuso, falando enrolado. Qual exame eu faço logo?
+n: A glicemia na ponta do dedo! Açúcar baixo imita derrame.
+1: Depois, a tomografia sem contraste separa o sangramento da falta de sangue.
+2: Tomografia normal nas primeiras horas não exclui a falta de sangue.
+x: E o cálcio, para que serve no potássio alto?
+q: O gluconato de cálcio reduz o potássio?
+r: Não reduz! Ele protege o coração.
+q: Agora, a pegadinha. Na cetoacidose, com potássio muito baixo, já começo a insulina?
+r: Não! Primeiro, reponha o potássio.
+A Confuso e falando|enrolado|Meça a glicemia!|cre
+S fd Tomografia sem contraste@1:tomografia; td Sangrou ou entupiu?@1:sangramento; fc Normal no começo@2:normal; tc não exclui AVC isquêmico@2:exclui
+X E o cálcio, no|potássio alto?@potássio
+O O cálcio reduz<br>o potássio?|*Não reduz|Reduz|Protege o coração@coração
+O K abaixo de 3,3:<br>já dou insulina?|*Ainda não|Já dou|Reponha o potássio antes@reponha
+Z Confuso: glicemia já|Depois, tomografia|Potássio antes da insulina
+
+# cgmed-04-infectologia-comum|A febre baixou, e piorou|d
+g: Professor, a febre da dengue baixou, mas veio dor forte na barriga e vômito. Dou alta?
+n: Não dá! Isso é sinal de alarme.
+1: Na dengue, a piora costuma vir justamente quando a febre cede.
+2: Na tuberculose, tosse por três semanas ou mais pede investigação.
+x: E o exame de hepatite B?
+q: Só o anticorpo de superfície deu positivo. É vacina ou doença?
+r: Vacina! Doença teria o antígeno do vírus.
+q: Agora, a pegadinha. Bactéria na urina, sem sintoma, na gestante. Trata?
+r: Trata! Na gestante, é diferente.
+A A febre baixou,|a barriga dói|Sinal de alarme!|cre
+S fc Piora quando a febre cede@1:cede; fd Tosse: 3 semanas ou mais@2:tosse; td Investigue tuberculose@2:investigação
+X E o exame|de hepatite B?@hepatite
+O Só anti-HBs positivo:|*Vacina|Doença|Doença: antígeno HBsAg@antígeno
+O Gestante com bactéria<br>na urina, sem sintoma:|*Trata|Não trata|Na gestante, é diferente@gestante
+Z Febre cedeu: atenção|Anti-HBs sozinho: vacina|Gestante: trate
+
+# cgmed-05-cirurgia-gineco-pediatria|A dor que mudou de lugar|b
+g: Professor, a dor começou no umbigo e foi para o lado direito, embaixo. Por que ela andou?
+n: Porque a apendicite irritou o peritônio. Aí a dor fica bem localizada.
+1: No começo, a dor vem da víscera, e o corpo não sabe apontar o lugar.
+2: Quando chega ao peritônio, a pessoa aponta com o dedo.
+x: E sangramento no fim da gravidez?
+q: Sangrou sem dor. Lembra placenta prévia ou descolamento?
+r: Placenta prévia! O descolamento dói, e o útero fica duro.
+q: Agora, a pegadinha. Nesse sangramento, já faço o toque vaginal?
+r: Não faça! Antes, afaste a placenta prévia.
+A Do umbigo para|o lado direito|Apendicite!|cre
+S fd Víscera: dor vaga@1:víscera; fc Peritônio: dor no ponto@2:peritônio
+X E sangrar no fim|da gravidez?@gravidez
+O Sangrou sem dor:|*Placenta prévia|Descolamento|Descolamento: dói@dói
+O Já faço o toque vaginal?|Faço|*Não faço|Afaste placenta prévia@afaste
+Z A dor andou: peritônio|Sem dor: prévia|Toque: só depois
+
+# cgmed-06-etica-pericia-trabalho|O chefe quer o diagnóstico|d
+g: Professor, o chefe pediu o diagnóstico de um subordinado que eu trato. Entrego?
+n: Não entrega! O sigilo é a regra.
+1: Só há três saídas: motivo justo, dever legal ou autorização escrita do paciente.
+2: Quem trata é o assistente. Quem responde à pergunta técnica é o perito.
+x: E se o trabalho só ajudou na doença?
+q: O trabalho ajudou, mas não foi a única causa. Isso conta?
+r: Conta! Chama-se concausa.
+q: Agora, a pegadinha. Toda doença gera incapacidade para o trabalho?
+r: Não gera! Tem que atrapalhar a função.
+A O chefe pediu|o diagnóstico|Sigilo!|cre
+S fo Motivo justo@1:justo; fo Dever legal@1:legal; fo Autorização por escrito@1:escrita; td Assistente trata, perito responde@2:assistente
+X E se o trabalho|só ajudou?@ajudou
+O Ajudou, mas não foi<br>a única causa:|*Conta|Não conta|Chama-se concausa@concausa
+O Toda doença<br>incapacita?|*Nem toda|Toda|Tem que atrapalhar a função@função
+Z Sigilo é a regra|Concausa conta|Doença não é incapacidade
+
+# odg-01-carie-prevencao|Mancha branca, sem buraco|b
+g: Professor, a criança tem mancha branca e áspera perto da gengiva, sem buraco. Restauro?
+n: Não restaura! Controle a doença, porque a lesão ainda pode parar.
+1: A bactéria usa o açúcar e faz ácido. O dente perde mineral.
+2: A saliva e o flúor ajudam a devolver esse mineral.
+x: E se eu só restaurar?
+q: Restaurar o dente cura a doença cárie?
+r: Não cura! Sem tirar a causa, nascem novas lesões.
+q: Agora, a pegadinha. O efeito mais importante do flúor é na boca ou no sangue?
+r: Na boca! É o efeito tópico, até o da água.
+A Mancha branca|e áspera, sem buraco|Não restaure!|ok
+S fc Açúcar vira ácido@1:ácido; tc O dente perde mineral@1:mineral; fo Saliva e flúor devolvem@2:flúor
+X E se eu|só restaurar?@restaurar
+O Restaurar cura<br>a doença cárie?|Cura|*Não cura|Tire a causa@causa
+O O flúor age mais…|*Na boca|No sangue|Efeito tópico@tópico
+Z Mancha ativa: controle|Tire a causa|Flúor: efeito tópico
+
+# odg-02-dentistica-materiais|A resina que doeu|d
+g: Professor, a resina ficou linda, mas dói e infiltrou em poucos meses. Por quê?
+n: A falha pode estar na adesão, ou na contração da resina.
+1: A resina se prende por adesão. O amálgama se prende pela forma do preparo.
+2: O ionômero se liga quimicamente ao dente e libera flúor.
+x: Posso clarear e restaurar no mesmo dia?
+q: Logo depois do clareamento, a adesão fica melhor ou pior?
+r: Pior! O oxigênio que sobra atrapalha. É preciso esperar.
+q: Agora, a pegadinha. O pino fortalece a raiz?
+r: Não fortalece! Ele só segura o núcleo.
+A Resina nova|que dói e infiltra|Olhe a adesão|cre
+S fd Resina: adesão@1:adesão; fa Amálgama: forma do preparo@1:amálgama; fo Ionômero: liga química@2:ionômero
+X Clarear e restaurar|no mesmo dia?@dia
+O Após clarear,<br>a adesão fica…|Melhor|*Pior|Sobra oxigênio: espere@oxigênio
+O O pino fortalece a raiz?|*Não fortalece|Fortalece|Só segura o núcleo@núcleo
+Z Resina: adesão|Clareou: espere|Pino: segura o núcleo
+
+# odg-03-anestesia-farmaco-emergencias|Quantos tubetes?|b
+g: Professor, uma criança de vinte quilos vai tomar anestésico a dois por cento. Como eu calculo?
+n: Pelo peso! Primeiro ache os miligramas de cada tubete.
+1: Dois por cento são vinte miligramas em cada mililitro.
+2: O tubete tem um vírgula oito mililitro. Então, trinta e seis miligramas.
+3: Dose máxima por quilo, vezes o peso, dividida por trinta e seis.
+x: E o vasoconstritor?
+q: Ele aumenta ou diminui a duração da anestesia?
+r: Aumenta! Ele segura o anestésico no local.
+q: Agora, a pegadinha. Abscesso localizado: basta o antibiótico?
+r: Não basta! É preciso drenar.
+A 20 kg, anestésico|a 2%|Calcule pelo peso|azul
+S fd 2% = 20 mg por mL@1:vinte; fa Tubete de 1,8 mL: 36 mg@2:trinta; to Dose por quilo × peso ÷ 36@3:dose
+X E o|vasoconstritor?@vasoconstritor
+O A duração da anestesia…|*Aumenta|Diminui|Segura no local@segura
+O Abscesso localizado:<br>basta antibiótico?|*Não basta|Basta|É preciso drenar@drenar
+Z 2%: 20 mg por mL|Tubete: 36 mg|Abscesso: drenar
+
+# odg-04-perio-endo-patologia|Ferida há cinco semanas|d
+g: Professor, um fumante tem uma ferida dura na língua há cinco semanas. Não dói. Espero mais?
+n: Não espera! Passou de duas semanas sem causa clara, investigue.
+1: Sem dor não quer dizer sem perigo. O câncer de boca pode não doer no começo.
+2: E a mancha vermelha preocupa mais do que a branca.
+x: E a dor de dente com frio?
+q: Dói com o frio e passa logo. A inflamação é reversível ou irreversível?
+r: Reversível! Se demora, ou dói sozinha, é irreversível.
+q: Agora, a pegadinha. O que separa a periodontite da gengivite?
+r: A perda de inserção! Gengivite não perde osso.
+A Ferida dura,|5 semanas, sem dor|Investigue!|cre
+S fc Mais de 2 semanas: biópsia@1:perigo; tc Sem dor não é sem perigo@1:câncer; fd Vermelha preocupa mais@2:vermelha
+X E a dor|com frio?@frio
+O Dói com o frio<br>e passa logo:|*Reversível|Irreversível|Demorou: irreversível@demora
+O Só na periodontite:|Sangramento|*Perda de inserção|Gengivite não perde osso@osso
+Z 2 semanas: investigue|Passa logo: reversível|Perdeu inserção: perio
+
+# clin-01-coracao-pulmao|Falta de ar de repente|b
+g: Professor, falta de ar súbita, pulmão limpo e uma perna inchada. O que eu penso?
+n: Embolia pulmonar! Um coágulo da perna pode ter ido ao pulmão.
+1: Primeiro, calcule a chance clínica. Depois, escolha o exame.
+2: Com chance baixa, o dímero D normal ajuda a excluir.
+x: E se ele vier alto?
+q: Dímero D alto confirma a embolia?
+r: Não confirma! Ele sobe em muitas doenças.
+q: Agora, a pegadinha. Quem tem válvula mecânica usa varfarina ou anticoagulante direto?
+r: Varfarina! O direto não é indicado nesse caso.
+A Falta de ar súbita|e perna inchada|Pense em embolia|cre
+S fd 1º: chance clínica@1:chance; fo Chance baixa: dímero D@2:baixa; to Normal ajuda a excluir@2:excluir
+X E se ele|vier alto?@alto
+O Dímero D alto<br>confirma embolia?|Confirma|*Não confirma|Sobe em muitas doenças@doenças
+O Válvula mecânica:|*Varfarina|Anticoagulante direto|O direto não é indicado@indicado
+Z Calcule a chance antes|Dímero D: exclui|Válvula: varfarina
+
+# clin-02-digestivo-rim|Uma agulha decide|d
+g: Professor, ele tem cirrose, barriga d'água, febre baixa e confusão. O que eu faço primeiro?
+n: Colha o líquido da barriga! Pode ser infecção.
+1: Muitas células de defesa no líquido indicam peritonite. Comece o antibiótico.
+2: A cirrose é cicatriz no fígado. Ela aumenta a pressão na veia porta.
+x: E a pedra no rim com febre?
+q: Pedra que entope e dá febre pode esperar?
+r: Não pode! É urgência: precisa drenar.
+q: Agora, a pegadinha. A lipase muito alta mostra que a pancreatite é grave?
+r: Não mostra! Ela ajuda no diagnóstico, e não na gravidade.
+A Cirrose, ascite|e confusão|Colha o líquido!|cre
+S fc Células altas: peritonite@1:peritonite; to Comece o antibiótico@1:antibiótico; fd Cirrose: cicatriz no fígado@2:cicatriz
+X E pedra no rim|com febre?@febre
+O Pedra que entope<br>e dá febre:|Pode esperar|*Drenar já|É urgência@urgência
+O Lipase muito alta:<br>é grave?|*Não mede isso|Sempre grave|Ajuda no diagnóstico@diagnóstico
+Z Ascite e febre: punção|Pedra e febre: drenar|Lipase: diagnóstico
+
+# clin-03-endocrino-reumato|Dedão vermelho|b
+g: Professor, o dedão ficou vermelho e doeu muito de madrugada, mas o ácido úrico está normal. Pode ser gota?
+n: Pode! Na crise, ele pode vir normal.
+1: A prova é o cristal no líquido da junta.
+2: Na crise, trate a inflamação. O alopurinol previne as próximas.
+x: E a tireoide?
+q: O hormônio que estimula a tireoide está alto, e o T quatro, baixo. É hipo ou hipertireoidismo?
+r: Hipotireoidismo! A glândula não responde.
+q: Agora, a pegadinha. O exame de anticorpo do lúpus deu positivo sozinho. É lúpus?
+r: Não fecha! Precisa do quadro clínico.
+A Dedão vermelho,|ácido úrico normal|Pode ser gota!|ok
+S fo Prova: cristal na junta@1:cristal; fc Crise: tratar a inflamação@2:crise; fd Alopurinol: prevenir@2:alopurinol
+X E a|tireoide?@tireoide
+O TSH alto, T4 baixo:|*Hipotireoidismo|Hipertireoidismo|A glândula não responde@glândula
+O FAN positivo sozinho<br>é lúpus?|É|*Não fecha|Precisa do quadro clínico@clínico
+Z Gota: ache o cristal|TSH alto: hipo|FAN sozinho não basta
+
+# clin-04-neuro-infecto-evidencia|A fraqueza que sobe|d
+g: Professor, a fraqueza começou nas pernas, subiu para os braços, e o reflexo sumiu. Qual é o perigo?
+n: A respiração! Pense em Guillain-Barré e vigie o pulmão.
+1: Meça a capacidade de respirar várias vezes ao dia.
+2: Não espere faltar o ar para levar à terapia intensiva.
+x: E se for encefalite?
+q: Suspeitei de encefalite por herpes. Espero o exame ou já dou aciclovir?
+r: Já dê! O exame não pode atrasar o remédio.
+q: Agora, a pegadinha. Para excluir uma doença, quero teste sensível ou específico?
+r: Sensível! O específico ajuda a confirmar.
+A Fraqueza que sobe,|sem reflexo|Vigie a respiração|cre
+S fc Meça a respiração@1:respirar; tc Várias vezes ao dia@1:vezes; fd Terapia intensiva cedo@2:intensiva
+X E se for|encefalite?@encefalite
+O Suspeita de encefalite:|Espero o exame|*Já dou aciclovir|O exame não atrasa nada@atrasar
+O Para excluir a doença:|*Teste sensível|Teste específico|Específico: confirma@confirmar
+Z Sobe e some reflexo: GBS|Encefalite: trate já|Sensível: exclui
+
+# emer-01-via-aerea-choque|Pressão 70 por 40|b
+g: Professor, a pressão está setenta por quarenta, e ele respira mal. Eu intubo já?
+n: Cuidado! Intubar com a pressão assim pode fazer o coração parar.
+1: Dê oxigênio e trate a circulação ao mesmo tempo: volume ou vasopressor.
+2: Tenha plano A, B e C antes de começar.
+x: Como confirmo o tubo?
+q: Melhor confirmar pela onda do gás carbônico ou só ouvindo o pulmão?
+r: Pela onda! É a capnografia.
+q: Agora, a pegadinha. No pneumotórax hipertensivo, espero o raio X?
+r: Não espere! O diagnóstico é clínico.
+A 70 por 40|e respirando mal|Cuide da pressão!|cre
+S fd Oxigênio@1:oxigênio; fc Volume ou vasopressor@1:volume; fo Plano A, B e C@2:plano
+X Como confirmo|o tubo?@tubo
+O Confirmar o tubo:|*Capnografia em onda|Só ouvir o pulmão|Onda do gás carbônico@onda
+O Pneumotórax hipertensivo:<br>espero o raio X?|*Não espero|Espero|Diagnóstico clínico@clínico
+Z Pressão antes do tubo|Tubo: capnografia|Hipertensivo: clínico
+
+# emer-02-coracao-parada|Monitor sem pulso|d
+g: Professor, o monitor mostra um ritmo bonito, mas não há pulso. O que eu faço?
+n: Compressão! É atividade elétrica sem pulso.
+1: Esse ritmo e a linha reta não levam choque.
+2: Fibrilação ventricular e taquicardia ventricular sem pulso levam choque.
+x: E a dor no peito?
+q: A troponina veio normal na chegada. Exclui infarto?
+r: Não exclui! Repita o exame.
+q: Agora, a pegadinha. Na linha reta, dou choque para tentar?
+r: Não dê! Comprima, dê adrenalina e procure a causa.
+A Ritmo bonito,|mas sem pulso|Comprima!|cre
+S fc AESP e assistolia: sem choque@1:reta; fo FV e TV sem pulso: choque@2:fibrilação
+X E a dor|no peito?@peito
+O Troponina normal<br>exclui infarto?|*Não exclui|Exclui|Repita o exame@repita
+O Linha reta: dou choque?|Dou|*Não dou|Compressão e adrenalina@adrenalina
+Z Sem pulso: comprima|Choque: FV e TV|Troponina: repita
+
+# emer-03-trauma|A perna sangra em jato|b
+g: Professor, a perna sangra em jato, e a vítima está falando. Começo pela boca ou pela perna?
+n: Pela perna! Sangramento que mata em minutos vem primeiro.
+1: É o X da sequência. Comprima forte e, se não parar, use o torniquete.
+2: Depois: via aérea, respiração, circulação, neurológico e exposição, sem deixar esfriar.
+x: E a queimadura?
+q: O relógio da reposição começa no acidente ou na chegada ao hospital?
+r: No acidente! Conte desde a hora do fogo.
+q: Agora, a pegadinha. Tem pulso no pé. Posso excluir síndrome compartimental?
+r: Não pode! O pulso some tarde.
+A Sangra em jato,|mas está falando|Primeiro a perna!|cre
+S fc X: comprima forte@1:comprima; tc Torniquete, se preciso@1:torniquete; fd A, B, C, D, E@2:aérea; td Sem deixar esfriar@2:esfriar
+X E a|queimadura?@queimadura
+O O relógio começa…|*No acidente|Na chegada|Hora do fogo@fogo
+O Com pulso, excluo<br>compartimental?|*Não excluo|Excluo|O pulso some tarde@tarde
+Z X vem antes do A|Queimou: conte do acidente|Pulso não exclui
+
+# emer-04-ambiente-animais-toxicos|Saiu da água sem respirar|d
+g: Professor, tiramos da água, e ele não respira. Começo por onde?
+n: Pelo ar! O coração parou porque faltou oxigênio.
+1: No afogamento, comece com ventilação e, depois, as compressões.
+2: Na picada de cobra: não corte, não chupe e não faça torniquete.
+x: Jararaca ou cascavel?
+q: A perna inchou muito. Foi jararaca ou cascavel?
+r: Jararaca! A cascavel quase não incha.
+q: Agora, a pegadinha. Inalou fumaça, e o oxímetro está normal. Está tudo bem?
+r: Não está! O aparelho se engana com o monóxido de carbono.
+A Saiu da água|sem respirar|Primeiro, o ar!|cre
+S fo Afogado: ventile primeiro@1:ventilação; fc Cobra: não corte@2:corte; tc Nem chupe, nem amarre@2:chupe
+X Jararaca|ou cascavel?@cascavel
+O A perna inchou muito:|*Jararaca|Cascavel|Cascavel: quase não incha@incha
+O Fumaça, e o oxímetro<br>está normal:|Está tudo bem|*Pode enganar|Monóxido de carbono@monóxido
+Z Afogado: ar primeiro|Cobra: sem torniquete|Fumaça: desconfie
+
+# emer-05-gestante-crianca-violencia|Sem boletim de ocorrência|b
+g: Professor, ela sofreu violência sexual e veio sem boletim. Posso atender?
+n: Pode e deve! O cuidado é imediato, sem exigir boletim.
+1: Acolha, trate os ferimentos e faça a prevenção de infecções e de gravidez.
+2: Na criança, a parada costuma vir da falta de ar ou do choque.
+x: E o parto com o ombro preso?
+q: No ombro preso, posso empurrar o fundo do útero?
+r: Não pode! É contraindicado.
+q: Agora, a pegadinha. Perguntar sobre suicídio põe a ideia na cabeça?
+r: Não põe! Perguntar ajuda a proteger.
+A Violência sexual,|sem boletim|Atenda já!|ok
+S fo Acolha e trate@1:acolha; to Previna infecção e gravidez@1:prevenção; fd Criança: falta de ar@2:ar
+X E o ombro|preso no parto?@preso
+O Empurrar o fundo<br>do útero?|Pode|*Não pode|É contraindicado@contraindicado
+O Perguntar de suicídio<br>põe a ideia?|*Não põe|Põe|Ajuda a proteger@proteger
+Z Boletim não é condição|Criança: olhe o ar|Pergunte e proteja
+
+# emer-06-aph-desastres-portarias|Quarenta feridos|d
+g: Professor, são quarenta feridos e duas ambulâncias. Atendo primeiro quem grita mais?
+n: Não! Quem grita está respirando. Faça a triagem.
+1: Antes de tudo, veja se a cena é segura para você.
+2: A triagem olha respiração, circulação e consciência.
+x: Qual número muda a cor?
+q: Respira mais de trinta vezes por minuto. É vermelho ou amarelo?
+r: Vermelho! Vai primeiro.
+q: Agora, a pegadinha. Quem anda sozinho é verde ou amarelo?
+r: Verde! Pode esperar um pouco mais.
+A 40 feridos,|2 ambulâncias|Faça a triagem|azul
+S fc 1º: cena segura@1:segura; fd Respiração@2:respiração; fd Circulação@2:circulação; fd Consciência@2:consciência
+X Qual número|muda a cor?@cor
+O Mais de 30 respirações<br>por minuto:|*Vermelho|Amarelo|Vai primeiro@primeiro
+O Anda sozinho:|*Verde|Amarelo|Pode esperar@esperar
+Z Cena segura primeiro|Mais de 30: vermelho|Anda: verde
+
+# cden-01-carie-polpa-urgencia|Dor com gelado|b
+g: Professor, dois pacientes sentem dor com gelado. Num, passa logo. No outro, demora. O tratamento é igual?
+n: Não é! O tempo da dor muda tudo.
+1: Passou em segundos: a polpa pode se recuperar.
+2: Ficou minutos: a inflamação é irreversível. Precisa tratar a polpa.
+x: E um antibiótico resolve?
+q: Antibiótico trata a polpa inflamada?
+r: Não trata! O tratamento é no dente.
+q: Agora, a pegadinha. Cárie profunda: removo tudo até a dentina dura, em cima da polpa?
+r: Não precisa! Preserve, para não abrir a polpa.
+A Dor com gelado:|passa ou demora?|O tempo decide|azul
+S fo Segundos: reversível@1:segundos; to A polpa se recupera@1:recuperar; fc Minutos: irreversível@2:minutos; tc Trate a polpa@2:tratar
+X Um antibiótico|resolve?@resolve
+O Antibiótico trata<br>polpa inflamada?|*Não trata|Trata|Trate o dente@dente
+O Cárie profunda: tirar<br>tudo sobre a polpa?|Sempre|*Não precisa|Preserve a polpa@preserve
+Z Passou logo: reversível|Demorou: irreversível|Preserve a polpa
+
+# cden-02-oclusao-protese|A coroa caiu em um mês|d
+g: Professor, a coroa ficou linda e caiu em um mês. Foi o cimento?
+n: Provavelmente foi o preparo! Curto e cônico demais.
+1: Retenção impede a coroa de sair para cima. Paredes quase paralelas ajudam.
+2: Estabilidade segura contra a força de lado.
+x: E a cerâmica de zircônia?
+q: O ácido fluorídrico serve para condicionar a zircônia?
+r: Não serve! Ela não tem vidro suficiente.
+q: Agora, a pegadinha. A classe quatro de Kennedy aceita modificação?
+r: Não aceita! É a única sem modificação.
+A A coroa caiu|em um mês|Olhe o preparo|cre
+S fd Retenção: não sai para cima@1:retenção; td Paredes quase paralelas@1:paralelas; fo Estabilidade: força de lado@2:estabilidade
+X E a|zircônia?@zircônia
+O Ácido fluorídrico<br>na zircônia?|*Não serve|Serve|Ela tem pouco vidro@vidro
+O Classe IV de Kennedy<br>tem modificação?|Tem|*Não tem|É a única sem@única
+Z Paralelo prende melhor|Zircônia: sem ácido|Classe IV: sem modificação
+
+# cden-03-crianca-adolescente|O dente de leite caiu inteiro|b
+g: Professor, o dente de leite saiu inteiro na queda, e a mãe guardou no leite. Eu recoloco?
+n: Não recoloca! Dente de leite não se reimplanta.
+1: O motivo: pode machucar o dente permanente, que está logo atrás.
+2: O permanente é o contrário: recoloque o mais rápido possível.
+x: Quando nasce o primeiro permanente?
+q: O primeiro molar permanente nasce por volta dos seis ou dos nove anos?
+r: Dos seis! Atrás dos dentes de leite.
+q: Agora, a pegadinha. Creme com flúor só depois dos três anos?
+r: Não! Desde o primeiro dente, em pouca quantidade.
+A Dente de leite|saiu inteiro|Não recoloque!|cre
+S fc De leite: não reimplanta@1:motivo; tc Protege o permanente@1:permanente; fo Permanente: recoloque já@2:recoloque
+X Quando nasce|o permanente?@permanente
+O O primeiro molar<br>permanente nasce aos…|*6 anos|9 anos|Atrás dos de leite@atrás
+O Creme com flúor…|Só após os 3 anos|*Desde o 1º dente|Em pouca quantidade@quantidade
+Z Leite: não recoloque|Permanente: recoloque|Flúor desde o começo
+
+# cden-04-patologia-crescimento|Veio só limpar os dentes|d
+g: Professor, ele veio limpar os dentes, mas tem ferida na língua há quatro semanas. O que vem antes?
+n: A ferida! A limpeza pode esperar.
+1: Mais de quinze dias, sem causa clara: investigue com biópsia.
+2: O plano tem ordem: urgência, controle da doença, reabilitação e manutenção.
+x: E placa branca na boca?
+q: A placa branca não sai quando eu raspo. É a candidíase comum, a do sapinho?
+r: Não é! A do sapinho sai ao raspar.
+q: Agora, a pegadinha. Posso fazer a prótese antes de controlar a doença?
+r: Não pode! Primeiro, controle.
+A Ferida há 4 semanas,|veio para limpeza|Primeiro a ferida!|cre
+S fc Mais de 15 dias: biópsia@1:quinze; fd 1º urgência, 2º controle@2:urgência; fo 3º reabilitação@2:reabilitação; to 4º manutenção@2:manutenção
+X E placa branca|na boca?@branca
+O Não sai ao raspar.<br>É o sapinho?|*Não é|É|O sapinho sai ao raspar@raspar
+O Prótese antes de<br>controlar a doença?|*Não pode|Pode|Primeiro, controle@controle
+Z 15 dias: investigue|Controle antes da prótese|Sapinho sai ao raspar
+
+# odpe-01-desenvolvimento-oclusao|Perdeu o molar aos cinco|b
+g: Professor, ela perdeu o segundo molar de leite aos cinco anos. O problema é só estético?
+n: Não é! O molar permanente pode nascer inclinado e tomar o espaço.
+1: O aparelho mantenedor guarda o lugar até o dente certo nascer.
+2: Dentição mista: dos seis aos doze anos, com dentes de leite e permanentes juntos.
+x: E o bebê que já nasce com dente?
+q: Dente presente no nascimento é natal ou neonatal?
+r: Natal! O neonatal surge nos primeiros trinta dias.
+q: Agora, a pegadinha. Falha no início da formação muda o número ou a estrutura dos dentes?
+r: O número! A estrutura vem depois.
+A Perdeu o molar|aos 5 anos|Guarde o espaço!|ok
+S fo Mantenedor guarda o lugar@1:mantenedor; fd Mista: dos 6 aos 12 anos@2:mista
+X Bebê que nasce|com dente?@dente
+O Já nasceu com o dente:|*Natal|Neonatal|Neonatal: até 30 dias@trinta
+O Falha na iniciação muda…|*O número|A estrutura|A estrutura vem depois@depois
+Z Perdeu cedo: mantenedor|Natal: ao nascer|Iniciação: número
+
+# odpe-02-polpa-trauma-restauracao|A polpa apareceu|d
+g: Professor, a polpa do molar de leite apareceu, e o sangue parou logo. O que eu faço?
+n: Pulpotomia! O sangue que para mostra que a raiz está viva.
+1: Pulpotomia: tira a polpa da coroa e mantém a da raiz.
+2: Se não para de sangrar, ou se há necrose, trate também os canais. É a pulpectomia.
+x: E o permanente jovem?
+q: A raiz está aberta, e a polpa está viva. Apicogênese ou apicificação?
+r: Apicogênese! A polpa viva termina a raiz.
+q: Agora, a pegadinha. Com dor espontânea e pulpite, posso só cobrir com a coroa de aço?
+r: Não pode! Primeiro, cuide da polpa.
+A A polpa apareceu,|o sangue parou|Pulpotomia!|ok
+S fo Pulpotomia: mantém a raiz@1:pulpotomia; fc Pulpectomia: trata os canais@2:necrose; tc Sangra sem parar, ou necrose@2:canais
+X E o permanente|jovem?@jovem
+O Raiz aberta,<br>polpa viva:|*Apicogênese|Apicificação|A polpa termina a raiz@termina
+O Pulpite: só cobrir<br>com coroa de aço?|Pode|*Não pode|Cuide da polpa antes@cuide
+Z Parou de sangrar: viva|Viva: apicogênese|Necrose: canais
+
+# odpe-03-comportamento-anestesia-boca|A criança chora na cadeira|b
+g: Professor, a criança chora e não deixa atender. Eu seguro à força?
+n: Não comece por aí! Primeiro: dizer, mostrar e fazer.
+1: Explique com palavras dela, mostre o instrumento e só depois faça.
+2: Segurar é exceção: exige motivo, técnica e consentimento do responsável.
+x: E a dose do anestésico?
+q: Na criança, calculo pela idade ou pelo peso?
+r: Pelo peso! Sempre.
+q: Agora, a pegadinha. O ponto da anestesia na mandíbula da criança fica mais alto ou mais baixo que no adulto?
+r: Mais baixo! O osso ainda está crescendo.
+A A criança chora|na cadeira|Diga, mostre, faça|ok
+S fo Dizer, mostrar, fazer@1:explique; fc Segurar: exceção@2:exceção; tc Exige consentimento@2:consentimento
+X E a dose do|anestésico?@anestésico
+O A dose é pela…|Idade|*Massa (peso)|Sempre pelo peso@peso
+O O forame mandibular<br>da criança fica…|Mais alto|*Mais baixo|O osso ainda cresce@crescendo
+Z Diga, mostre, faça|Dose por peso|Forame mais baixo
+
+# endt-01-diagnostico-anatomia-anestesia|O dente que ele aponta|d
+g: Professor, ele aponta para um molar perfeito e diz que dói. Trato esse dente?
+n: Calma! A dor pode vir de outro dente, ou nem ser de dente.
+1: Teste o frio e a percussão, e compare com dentes vizinhos.
+2: O frio testa a polpa. A percussão testa o tecido em volta da raiz.
+x: E a anestesia pegou?
+q: O lábio dormiu. A polpa está dormente, com certeza?
+r: Não é certeza! Teste o dente de novo.
+q: Agora, a pegadinha. Tem lesão na ponta da raiz, mas o dente está vivo. Faço o canal?
+r: Não automaticamente! A causa pode ser outra.
+A Aponta um molar|perfeito|Teste antes!|azul
+S fd Frio: testa a polpa@2:frio; fo Percussão: em volta da raiz@2:percussão; td Compare com os vizinhos@2:tecido
+X A anestesia|pegou?@pegou
+O Lábio dormente garante<br>polpa dormente?|*Não garante|Garante|Teste o dente de novo@teste
+O Dente vivo com lesão<br>no ápice: canal?|Sempre|*Não automático|A causa pode ser outra@causa
+Z Teste e compare|Lábio não é polpa|Vivo: pense antes
+
+# endt-02-preparo-irrigacao-obturacao|A seringa prendeu no canal|b
+g: Professor, a agulha prendeu no canal, e o líquido passou da raiz. Dói e inchou na hora. O que houve?
+n: Acidente com hipoclorito! Ele saiu pela ponta da raiz.
+1: Para evitar, deixe a agulha solta, não chegue até o fim e aperte devagar.
+2: A lima dá a forma. O líquido limpa onde ela não chega.
+x: E a clorexidina?
+q: A clorexidina dissolve o tecido da polpa?
+r: Não dissolve! Quem dissolve é o hipoclorito.
+q: Agora, a pegadinha. Posso misturar os dois no canal?
+r: Não pode! Forma um depósito escuro.
+A A agulha prendeu,|doeu e inchou|Hipoclorito passou|cre
+S fc Agulha solta@1:solta; fc Aperte devagar@1:devagar; fd Lima: dá a forma@2:lima; fo Líquido: limpa o resto@2:limpa
+X E a|clorexidina?@clorexidina
+O Clorexidina dissolve<br>a polpa?|*Não dissolve|Dissolve|É o hipoclorito@hipoclorito
+O Misturar os dois?|*Não pode|Pode|Forma depósito escuro@depósito
+Z Agulha solta e devagar|Hipoclorito dissolve|Nunca misture
+
+# endt-03-retratamento-trauma-reabsorcao|O canal de cinco anos|d
+g: Professor, o canal tem cinco anos, a coroa vazou e apareceu lesão nova. Opero a ponta da raiz?
+n: Primeiro, refaça o canal! As bactérias entraram pela coroa.
+1: O retratamento tira o material velho, limpa e fecha de novo.
+2: A cirurgia fica para quando o canal não pode ser refeito, ou não resolveu.
+x: E a raiz que quebrou?
+q: A raiz fraturou, e a parte de cima morreu. Trato os dois pedaços?
+r: Só o de cima! O da ponta costuma continuar vivo.
+q: Agora, a pegadinha. A reabsorção interna precisa de polpa viva ou morta para crescer?
+r: Viva! Por isso, tratar o canal faz ela parar.
+A Canal antigo,|a coroa vazou|Refaça o canal!|ok
+S fo Retratar: limpar de novo@1:retratamento; fd Cirurgia: se não resolver@2:cirurgia
+X E a raiz|que quebrou?@quebrou
+O Fraturou e necrosou.<br>Trato…|Os dois pedaços|*Só o de cima|A ponta segue viva@ponta
+O Reabsorção interna<br>cresce com polpa…|*Viva|Morta|O canal faz parar@parar
+Z Vazou: refaça|Fratura: parte de cima|Interna: polpa viva
+
+# urol-01-litiase-urgencias|Duas horas de dor|b
+g: Professor, dor súbita no testículo há duas horas, e o ultrassom vai demorar. Espero?
+n: Não espera! Se o quadro é claro, vai para a cirurgia.
+1: É torção. O ideal é operar em até seis horas.
+2: Cada hora perdida diminui a chance de salvar o testículo.
+x: E a pedra com febre?
+q: Pedra entupindo e febre: primeiro quebro a pedra ou dreno?
+r: Drene! A pedra fica para depois.
+q: Agora, a pegadinha. Sangrou na urina e parou sozinho. Preciso investigar o adulto?
+r: Precisa! Pode ser câncer.
+A Dor súbita|há duas horas|Não espere!|cre
+S fc Torção: até 6 horas@1:seis; tc Cada hora conta@2:hora
+X E a pedra|com febre?@febre
+O Pedra e febre:|Quebrar a pedra|*Drenar primeiro|A pedra fica para depois@depois
+O Sangue na urina parou.<br>Investigo?|*Sim|Não|Pode ser câncer@câncer
+Z Torção: 6 horas|Febre e pedra: drene|Sangue: investigue
+
+# urol-02-oncologia-prostata|Sangrou uma vez só|d
+g: Professor, ele fuma e viu sangue na urina uma vez, sem dor. Já passou. Posso liberar?
+n: Não pode! Pode ser câncer de bexiga.
+1: O cigarro é o maior fator de risco. O sangue vem sem dor, e some.
+2: Investigue com exame de imagem e com a câmera dentro da bexiga.
+x: E a próstata grande?
+q: Próstata muito grande quer dizer câncer?
+r: Não quer! O aumento benigno é comum com a idade.
+q: Agora, a pegadinha. Nódulo no toque e PSA normal. Posso ficar tranquilo?
+r: Não pode! O nódulo precisa ser investigado.
+A Fuma, sangrou uma vez,|sem dor|Investigue!|cre
+S fc Cigarro: maior risco@1:cigarro; fd Exame de imagem@2:imagem; fd Cistoscopia@2:câmera
+X E a próstata|grande?@grande
+O Próstata grande<br>é câncer?|É|*Não é|O aumento é comum@benigno
+O Nódulo com PSA normal:|Libero|*Investigo|O nódulo manda@investigado
+Z Sangue sem dor: bexiga|Grande não é câncer|Nódulo: investigue
+
+# urol-03-andro-feminina-pediatrica|O remédio que atrapalha|b
+g: Professor, ele usa testosterona para ter filho, e não consegue. O que está errado?
+n: O próprio remédio! A testosterona de fora corta a produção de espermatozoides.
+1: Suspenda com acompanhamento e investigue o casal, sempre os dois.
+2: Procure a causa depois de doze meses de tentativas, ou antes, se há risco.
+x: E perder urina ao tossir?
+q: Perdeu urina quando tossiu. É de esforço ou de urgência?
+r: De esforço! A de urgência vem com vontade súbita.
+q: Agora, a pegadinha. O menino tem a abertura da urina no lugar errado. Posso fazer a circuncisão?
+r: Espere! Essa pele pode ser usada na correção.
+A Usa testosterona|e não tem filho|É o remédio!|cre
+S fc Corta os espermatozoides@1:suspenda; fd Investigue os dois@1:casal; fo Após 12 meses tentando@2:doze
+X Perder urina|ao tossir?@tossir
+O Perdeu ao tossir:|*De esforço|De urgência|Urgência: vontade súbita@súbita
+O Hipospádia:<br>circuncidar?|Pode|*Espere|A pele serve na correção@pele
+Z Testosterona: infertilidade|Tossiu: esforço|Hipospádia: guarde a pele
+
+# gine-01-ciclo-contracepcao-sangramento|A dor de cabeça com luzes|d
+g: Professor, ela tem enxaqueca com luzes e quer a pílula comum. Pode?
+n: Não pode! A enxaqueca com aura proíbe a pílula com estrogênio.
+1: O estrogênio aumenta o risco de derrame nesse caso.
+2: Há opções sem ele: só com progestagênio, ou o dispositivo de cobre.
+x: E o atraso da menstruação?
+q: Mulher em idade fértil com atraso. Qual é o primeiro exame: gravidez ou hormônio?
+r: Gravidez! Sempre antes.
+q: Agora, a pegadinha. As células-guia no exame indicam vaginose ou candidíase?
+r: Vaginose! Na candidíase, a coceira é a pista.
+A Enxaqueca com luzes|e pílula comum|Não combina!|cre
+S fc Estrogênio: risco de AVC@1:derrame; fo Só progestagênio@2:progestagênio; fo DIU de cobre@2:cobre
+X E o atraso da|menstruação?@menstruação
+O Atraso: primeiro exame|*Gravidez|Hormônio|Sempre antes@antes
+O Células-guia:|*Vaginose|Candidíase|Candidíase: coceira@coceira
+Z Aura: sem estrogênio|Atraso: teste de gravidez|Células-guia: vaginose
+
+# gine-02-oncologia-ginecologica|Repetir todo ano?|b
+g: Professor, o exame de HPV deu negativo, e ela quer repetir todo ano. Precisa?
+n: Não precisa! O resultado negativo protege por mais tempo.
+1: No rastreamento novo do Brasil, o intervalo é de cinco anos quando dá negativo.
+2: Rastreamento é para quem não tem sintoma. Quem sangra precisa de diagnóstico.
+x: E se der positivo?
+q: Deu tipo dezesseis. Espero a citologia ou vai direto para a colposcopia?
+r: Direto! Dezesseis e dezoito são os mais perigosos.
+q: Agora, a pegadinha. Sangramento depois da menopausa é normal?
+r: Não é! Investigue: pode ser câncer.
+A HPV negativo:|repetir todo ano?|Não precisa!|ok
+S fo Negativo: 5 anos@1:cinco; fd Rastreio: sem sintoma@2:sintoma; fc Sangrou: diagnóstico@2:diagnóstico
+X E se der|positivo?@positivo
+O HPV 16 ou 18:|Espera a citologia|*Colposcopia direto|São os mais perigosos@perigosos
+O Sangrar após<br>a menopausa:|É normal|*Investigue|Pode ser câncer@câncer
+Z Negativo: 5 anos|16 ou 18: colposcopia|Menopausa e sangue: veja
+
+# gine-03-climaterio-sop-cirurgia|O calorão e o útero|d
+g: Professor, ela tem calorões, cinquenta e três anos e o útero. Dou só estrogênio?
+n: Não! Sozinho, ele faz o útero crescer por dentro, com risco de câncer.
+1: Quem tem útero precisa também do progestagênio.
+2: Quem não tem útero, em regra, pode usar só o estrogênio.
+x: Como sei que é menopausa?
+q: É um ano sem menstruar ou seis meses?
+r: Um ano! Depois dos quarenta e cinco, o diagnóstico é clínico.
+q: Agora, a pegadinha. Muitos folículos no ultrassom já fecham ovário policístico?
+r: Não fecham! São dois critérios, no mínimo, de três.
+A Calorão aos 53,|com útero|Não só estrogênio!|cre
+S fo Com útero: os dois@1:progestagênio; fd Sem útero: só estrogênio@2:estrogênio
+X Como sei que é|menopausa?@menopausa
+O Menopausa:|6 meses sem menstruar|*1 ano sem menstruar|Após os 45: clínico@clínico
+O Muitos folículos<br>fecham SOP?|*Não fecham|Fecham|São 2 de 3 critérios@critérios
+Z Tem útero: proteja|Menopausa: 1 ano|SOP: 2 de 3
+
+# gast-01-esofago-estomago|Azia que engasga|b
+g: Professor, a azia melhorou com o remédio, mas ele engasga e emagreceu. Continuo igual?
+n: Não! Engasgo e perda de peso são sinais de alarme.
+1: Com alarme, peça endoscopia logo.
+2: Azia comum, sem alarme, permite testar o remédio primeiro.
+x: E a bactéria do estômago?
+q: O exame de sangue positivo prova que a bactéria está ativa?
+r: Não prova! Pode ser infecção antiga.
+q: Agora, a pegadinha. Achei úlcera no estômago. Preciso de biópsia?
+r: Precisa! Pode ser câncer disfarçado.
+A Azia, engasgo|e perda de peso|Sinal de alarme!|cre
+S fc Alarme: endoscopia@1:endoscopia; fo Sem alarme: teste o remédio@2:testar
+X E a bactéria|do estômago?@bactéria
+O Sorologia positiva prova<br>H. pylori ativo?|Prova|*Não prova|Pode ser antiga@antiga
+O Úlcera gástrica:<br>biópsia?|*Precisa|Não precisa|Pode ser câncer@câncer
+Z Alarme: endoscopia|Sangue não prova|Úlcera gástrica: biópsia
+
+# gast-02-intestino-pancreas-vias|Parou de comer pão|d
+g: Professor, ela suspeitou do glúten e parou de comer pão antes do exame. Tem problema?
+n: Tem! O exame pode dar negativo por engano.
+1: Doença celíaca: o glúten machuca o intestino delgado.
+2: Faça o exame de sangue e a biópsia ainda comendo glúten.
+x: E a doença de Crohn?
+q: Qual pode atingir da boca ao ânus: Crohn ou retocolite?
+r: Crohn! A retocolite começa no reto e sobe.
+q: Agora, a pegadinha. A endoscopia das vias biliares serve mais para diagnosticar ou para tratar?
+r: Para tratar! Para ver, há exames mais seguros.
+A Parou o pão|antes do exame|Pode dar negativo|cre
+S fd Celíaca: glúten machuca@1:glúten; fo Exame comendo glúten@2:comendo
+X E a doença|de Crohn?@crohn
+O Da boca ao ânus:|*Crohn|Retocolite|Retocolite: começa no reto@reto
+O A CPRE serve mais para…|Diagnosticar|*Tratar|Para ver, há mais seguros@seguros
+Z Exame antes da dieta|Crohn: todo o tubo|CPRE: tratar
+
+# gast-03-figado-endoscopia|Gordura no fígado|b
+g: Professor, deu gordura no fígado. É grave?
+n: Depende da cicatriz! O perigo é a fibrose, e não o brilho no ultrassom.
+1: Primeiro, estime a cicatriz com exames simples e idade.
+2: Cuide do peso, da glicose e do coração.
+x: E o aparelho de endoscopia?
+q: Ele pede desinfecção de alto nível ou só limpeza?
+r: Alto nível! E a limpeza vem sempre antes.
+q: Agora, a pegadinha. Todo câncer de fígado precisa de biópsia?
+r: Não precisa! Na cirrose, a imagem típica pode bastar.
+A Gordura no fígado:|é grave?|Veja a cicatriz|azul
+S fc O perigo é a fibrose@1:cicatriz; fo Cuide do peso@2:peso; fo Glicose e coração@2:glicose
+X E o aparelho|de endoscopia?@aparelho
+O O endoscópio pede…|Só limpeza|*Alto nível|A limpeza vem antes@limpeza
+O Todo câncer de fígado<br>exige biópsia?|*Nem todo|Todo|Cirrose: imagem típica@imagem
+Z Olhe a fibrose|Limpe, depois desinfete|Imagem pode bastar
+
+# derm-01-exames-inflamatorias|Qual bolha rompe fácil?|d
+g: Professor, duas doenças fazem bolhas. Como eu separo?
+n: Veja a bolha! A mole rompe fácil. A firme fica cheia.
+1: Pênfigo vulgar: bolha mole, e a boca costuma doer.
+2: Penfigoide: bolha firme, com coceira, em geral no idoso.
+x: E o nome das lesões?
+q: Mudou só a cor, sem relevo. É mácula ou pápula?
+r: Mácula! A pápula é elevada e pequena.
+q: Agora, a pegadinha. A alergia de contato aparece na hora ou dias depois?
+r: Depois! É uma reação tardia.
+A Duas doenças|com bolhas|Mole ou firme?|azul
+S fc Pênfigo: bolha mole@1:pênfigo; tc Dói na boca@1:boca; fd Penfigoide: bolha firme@2:penfigoide; td Idoso, com coceira@2:idoso
+X E o nome|das lesões?@nome
+O Só mudou a cor:|*Mácula|Pápula|Pápula: elevada@elevada
+O Alergia de contato:|Na hora|*Tardia|Aparece depois@depois
+Z Mole: pênfigo|Firme: penfigoide|Só cor: mácula
+
+# derm-02-infeccoes-genetica-cabelo|A mancha que não sente|b
+g: Professor, ele tem uma mancha clara e não sente o calor ali. É só mancha?
+n: Não é! Perda de sensibilidade faz pensar em hanseníase.
+1: Ela atinge a pele e os nervos. Teste o calor, a dor e o toque.
+2: Examine também quem mora com ele.
+x: E a coceira de noite?
+q: Sarna: trato só quem coça ou todos da casa?
+r: Todos, ao mesmo tempo! Senão, ela volta.
+q: Agora, a pegadinha. O exame do raspado deu negativo. Exclui hanseníase?
+r: Não exclui! Nas formas com poucas bactérias, ele pode dar negativo.
+A Mancha clara,|não sente calor|Hanseníase?|cre
+S fd Teste calor, dor e toque@1:nervos; fo Pele e nervos@1:teste; fc Examine quem mora junto@2:mora
+X E a coceira|de noite?@noite
+O Sarna: trato…|Só quem coça|*Todos da casa|Ao mesmo tempo@tempo
+O Baciloscopia negativa<br>exclui hanseníase?|*Não exclui|Exclui|Pode haver poucas bactérias@bactérias
+Z Não sente: hanseníase|Sarna: trate todos|Negativo não exclui
+
+# derm-03-cancer-cirurgia|A pinta que mudou|d
+g: Professor, a pinta mudou de tamanho e de cor. Tiro só um pedaço?
+n: Prefira tirar toda! Um pedaço pode esconder a parte mais funda.
+1: O que define a gravidade do melanoma é a espessura, em milímetros.
+2: A margem da cirurgia depende dessa medida, e não da cor.
+x: E o câncer de pele mais comum?
+q: O mais comum é o carcinoma basocelular ou o melanoma?
+r: O basocelular! E ele raramente se espalha.
+q: Agora, a pegadinha. O carcinoma que vem da ceratose solar é o espinocelular ou o basocelular?
+r: O espinocelular! Ele tem mais risco de se espalhar.
+A A pinta mudou:|tiro um pedaço?|Tire toda!|ok
+S fc Gravidade: espessura@1:espessura; tc Índice de Breslow, em mm@1:milímetros; fd Margem depende dela@2:margem
+X E o câncer|mais comum?@comum
+O O mais comum:|*Basocelular|Melanoma|Raramente se espalha@raramente
+O Vem da ceratose solar:|*Espinocelular|Basocelular|Pode se espalhar@espalhar
+Z Suspeita: tire toda|Espessura decide|Comum: basocelular
+
+# psiq-01-exame-psicose-humor|Vozes desde ontem|b
+g: Professor, ele ouve vozes desde ontem e está com febre. É caso de psiquiatria?
+n: Calma! Mudança rápida com febre lembra delirium. Procure doença do corpo.
+1: No delirium, a atenção oscila durante o dia.
+2: Alucinação é perceber o que não existe. Delírio é uma crença firme e falsa.
+x: E o transtorno bipolar?
+q: Um único episódio de mania já basta para o tipo um?
+r: Basta! Não precisa ter tido depressão.
+q: Agora, a pegadinha. Quem toma clozapina precisa de qual exame de rotina: hemograma ou raio X?
+r: Hemograma! Ela pode baixar as defesas.
+A Vozes desde ontem|e febre|Pense em delirium|cre
+S fc Delirium: atenção oscila@1:oscila; fd Alucinação: percepção@2:alucinação; fo Delírio: crença firme@2:delírio
+X E o transtorno|bipolar?@bipolar
+O Uma mania basta<br>para o tipo I?|*Basta|Não basta|Sem exigir depressão@depressão
+O Clozapina exige…|*Hemograma|Raio X|Pode baixar as defesas@defesas
+Z Febre e vozes: corpo|Mania: tipo I|Clozapina: hemograma
+
+# psiq-02-ansiedade-substancias-emergencia|Três dias sem beber|d
+g: Professor, ele parou de beber há três dias e agora treme e sua muito. É nervosismo?
+n: Não é! É abstinência, e pode ter convulsão.
+1: Vigie de perto. O tratamento usa benzodiazepínico.
+2: Dê tiamina antes da glicose, ou junto, para proteger o cérebro.
+x: Pânico e ansiedade são iguais?
+q: Crises que vêm do nada, sem alvo. É pânico ou fobia?
+r: Pânico! A fobia tem um alvo certo.
+q: Agora, a pegadinha. Preocupação com tudo, por meses, é pânico ou ansiedade generalizada?
+r: Generalizada! Ela se espalha por muitos assuntos.
+A Parou de beber,|treme e sua|Abstinência!|cre
+S fc Risco de convulsão@1:vigie; fd Benzodiazepínico@1:benzodiazepínico; fo Tiamina antes da glicose@2:tiamina
+X Pânico e ansiedade|são iguais?@iguais
+O Crise do nada, sem alvo:|*Pânico|Fobia|Fobia: tem alvo@alvo
+O Preocupação com tudo:|Pânico|*Generalizada|Muitos assuntos@assuntos
+Z Tremor: abstinência|Tiamina primeiro|Sem alvo: pânico
+
+# psiq-03-infancia-forense-farmaco|A família assinou|b
+g: Professor, a família quer internar o paciente contra a vontade dele. A assinatura basta?
+n: Não basta! Precisa de laudo do médico, com os motivos.
+1: Voluntária: ele aceita. Involuntária: outra pessoa pede. Compulsória: a Justiça manda.
+2: E o hospital avisa o Ministério Público da involuntária em setenta e duas horas.
+x: E a falta de atenção na criança?
+q: Os sinais aparecem só na escola. Já é déficit de atenção?
+r: Ainda não! Devem aparecer em mais de um lugar.
+q: Agora, a pegadinha. Pode internar antes de tentar o cuidado fora do hospital?
+r: Em regra, não! Só quando esse cuidado não basta.
+A Internar contra|a vontade|Só com laudo!|cre
+S fo Voluntária: ele aceita@1:voluntária; fd Involuntária: outro pede@1:involuntária; fc Compulsória: a Justiça@1:compulsória; tc Aviso ao MP em 72 horas@2:setenta
+X E a falta|de atenção?@atenção
+O Sinais só na escola:<br>já é TDAH?|Já é|*Ainda não|Mais de um lugar@lugar
+O Internar antes de tentar<br>cuidado fora?|*Em regra, não|Pode|Só se não bastar@basta
+Z Laudo sempre|Justiça: compulsória|TDAH: 2 ambientes
+
+# endc-01-diabetes-metabolismo|Açúcar sem cetona|d
+g: Professor, a glicose está altíssima, mas quase não há cetona. É cetoacidose?
+n: Não é! É o estado hiperosmolar. O sangue ficou grosso.
+1: Acontece mais no diabetes tipo dois, em idosos desidratados.
+2: Primeiro, soro na veia. Depois, insulina, sempre olhando o potássio.
+x: E a glicose baixa?
+q: Menor que setenta é hipoglicemia. E menor que cinquenta e quatro, é mais séria?
+r: É! Esse é o nível dois.
+q: Agora, a pegadinha. O tipo um tem falta de insulina ou resistência a ela?
+r: Falta! A resistência é a marca do tipo dois.
+A Glicose altíssima,|sem cetona|Hiperosmolar!|cre
+S fd Tipo 2, idoso, desidratado@1:desidratados; fo 1º: soro na veia@2:soro; fc Depois: insulina@2:insulina; tc Olhe o potássio@2:potássio
+X E a glicose|baixa?@baixa
+O Abaixo de 54:|Nível 1|*Nível 2|É mais séria@dois
+O Diabetes tipo 1:|*Falta insulina|Resiste à insulina|Resistência: tipo 2@resistência
+Z Sem cetona: hiperosmolar|Soro primeiro|54: nível 2
+
+# endc-02-tireoide-hipofise-osso|A menstruação sumiu|b
+g: Professor, a prolactina está alta, e a menstruação sumiu. É tumor?
+n: Calma! Primeiro, teste de gravidez.
+1: Depois, veja os remédios que ela usa e a tireoide.
+2: Só então pense na hipófise e peça a ressonância.
+x: E o exame da tireoide?
+q: Na doença da hipófise, confio só no TSH?
+r: Não confie! Peça também o T quatro livre.
+q: Agora, a pegadinha. Faltam cortisol e hormônio da tireoide. Qual reponho primeiro?
+r: O cortisol! O contrário pode causar crise.
+A Prolactina alta,|sem menstruar|Gravidez primeiro!|ok
+S fo 1º: teste de gravidez@1:depois; fd 2º: remédios e tireoide@1:remédios; fc 3º: hipófise@2:hipófise
+X E o exame|da tireoide?@tireoide
+O Doença da hipófise:<br>só o TSH basta?|Basta|*Não basta|Peça T4 livre@livre
+O Faltam os dois.<br>Reponho antes…|*O corticoide|A levotiroxina|O contrário: crise@contrário
+Z Gravidez antes de tumor|Hipófise: T4 livre|Corticoide primeiro
+
+# endc-03-adrenal-puberdade-reprodutiva|Potássio baixo|d
+g: Professor, ele tem pressão alta e potássio baixo. No que eu penso?
+n: Em aldosterona demais! Ela segura o sódio e joga o potássio fora.
+1: Peça a relação entre aldosterona e renina, com o preparo certo.
+2: Alguns remédios da pressão mudam o resultado.
+x: Já posso pedir a tomografia?
+q: Primeiro faço a imagem ou provo o excesso do hormônio?
+r: Prove primeiro! Muita gente tem nódulo sem importância.
+q: Agora, a pegadinha. No feocromocitoma, começo com alfa ou com beta-bloqueador?
+r: Com alfa! O beta sozinho pode subir a pressão.
+A Pressão alta,|potássio baixo|Aldosterona!|cre
+S fd Aldosterona e renina@1:renina; fc Remédio muda o exame@2:remédios
+X Já peço a|tomografia?@tomografia
+O O que vem primeiro?|A imagem|*Provar o hormônio|Há nódulo sem importância@nódulo
+O Feocromocitoma:|*Alfa primeiro|Beta primeiro|Beta sozinho: perigo@beta
+Z Prove, depois a imagem|Potássio baixo: aldosterona|Alfa antes de beta
+
+# ofta-01-exame-refracao-glaucoma|A pupila parada|b
+g: Professor, dor forte no olho, visão embaçada e a pupila parada. Pode esperar até amanhã?
+n: Não pode! É glaucoma agudo. A visão pode se perder em horas.
+1: Baixe a pressão do olho já e chame o especialista.
+2: Glaucoma é lesão do nervo óptico. A pressão alta é o maior risco.
+x: E os graus dos óculos?
+q: Na miopia, a imagem se forma antes ou depois da retina?
+r: Antes! A lente que ajuda é a divergente.
+q: Agora, a pegadinha. Existe glaucoma com a pressão normal?
+r: Existe! Por isso, olhe o nervo.
+A Dor no olho,|pupila parada|É urgência!|cre
+S fc Baixe a pressão já@1:baixe; fd Glaucoma: lesa o nervo@2:nervo; td Pressão alta: maior risco@2:risco
+X E os graus|dos óculos?@óculos
+O Miopia: a imagem<br>se forma…|*Antes da retina|Depois da retina|Lente divergente@divergente
+O Glaucoma com pressão<br>normal?|*Existe|Não existe|Olhe o nervo@nervo
+Z Pupila parada: corra|Miopia: antes da retina|Glaucoma é no nervo
+
+# ofta-02-cornea-retina-neuro|Olho vermelho e dor|d
+g: Professor, o olho está vermelho, dói e a visão embaçou. É conjuntivite?
+n: Desconfie! A conjuntivite costuma poupar a visão.
+1: Dor forte e visão ruim: pense em úlcera, uveíte ou glaucoma.
+2: Moscas novas, raios de luz e uma sombra: pense na retina. É urgência.
+x: Posso pingar corticoide?
+q: Sem saber a causa, pingo corticoide?
+r: Não pingue! Se for úlcera, piora.
+q: Agora, a pegadinha. Perdeu a visão de repente e sem dor. Pode esperar?
+r: Não pode! A artéria da retina pode ter fechado.
+A Olho vermelho, dor|e visão ruim|Não é só conjuntivite|cre
+S fc Úlcera, uveíte, glaucoma@1:úlcera; fd Luzes e sombra: retina@2:sombra
+X Posso pingar|corticoide?@corticoide
+O Corticoide sem<br>diagnóstico?|*Não pingo|Pingo|Úlcera pode piorar@piora
+O Perda súbita, sem dor:|Pode esperar|*É urgência|Artéria da retina@artéria
+Z Dor e embaço: alerta|Sombra: retina|Sem dor também é urgente
+
+# ofta-03-trauma-sistemico-oculoplastia|Caiu produto no olho|b
+g: Professor, caiu um produto químico no olho. Examino primeiro?
+n: Não! Lave já, com muita água. O exame vem depois.
+1: Não tente neutralizar com outro produto. Só lave, por bastante tempo.
+2: Se o olho foi perfurado, é diferente: cubra sem apertar.
+x: E se tiver algo espetado?
+q: Um objeto está encravado no olho. Eu tiro?
+r: Não tire! Proteja e leve ao especialista.
+q: Agora, a pegadinha. O diabético enxerga bem. Precisa examinar o fundo do olho?
+r: Precisa! A lesão pode vir antes do sintoma.
+A Produto químico|no olho|Lave já!|cre
+S fo Químico: lave muito@1:neutralizar; tc Não neutralize@1:lave; fd Perfurado: cubra@2:cubra; td Sem apertar@2:apertar
+X Tem algo|espetado?@espetado
+O Objeto encravado:|*Não tiro|Tiro|Proteja e encaminhe@proteja
+O Diabético enxerga bem.<br>Examino?|*Sim|Não|A lesão vem antes@lesão
+Z Químico: água já|Encravado: não tire|Diabetes: fundo de olho

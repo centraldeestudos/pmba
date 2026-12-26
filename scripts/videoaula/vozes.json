@@ -1,0 +1,16 @@
+{
+ "motor": "elevenlabs",
+ "edge": {
+  "beto": { "voice": "pt-BR-AntonioNeural", "rate": "+4%" },
+  "lara": { "voice": "pt-BR-ThalitaMultilingualNeural", "rate": "+4%" },
+  "davi": { "voice": "pt-BR-AntonioNeural", "rate": "+4%", "pitch": "-8Hz" },
+  "maya": { "voice": "pt-BR-FranciscaNeural", "rate": "+4%" }
+ },
+ "elevenlabs": {
+  "modelo": "eleven_v3",
+  "beto": "Qrdut83w0Cr152Yb4Xn3",
+  "lara": "GDzHdQOi6jjf8zaXhCYD",
+  "davi": "IKpiSijWzlhOL6uX83EH",
+  "maya": "m151rjrbWXbBqyq56tly"
+ }
+}
