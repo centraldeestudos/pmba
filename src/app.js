@@ -560,7 +560,7 @@ function ligarTTS(textoFn, audioFn = null) {
 const LEITURAS = new Map(); const lidasSozinhas = new Set(); let botaoLendo = null;
 function ouvirHTML(id, blocos, rotulo) {
   const au = audioDoTexto(id, blocos);
-  if (!au && !leitor) return '';
+  if (!au) return ''; // só com voz gravada: a voz do aparelho soava mal nas questões (pedido do dono, 26/12/2026)
   LEITURAS.set(id, { blocos, au });
   return `<div class="tts no-print"><button type="button" class="btn small" data-ler="${esc(id)}" data-rotulo="${esc(rotulo)}" aria-pressed="false">▶ ${esc(rotulo)}</button></div>`;
 }
@@ -3346,7 +3346,7 @@ function viewAjustes() {
     <select id="voz-sel" data-change="voz">${listaVozes.length ? listaVozes.map((v) => `<option value="${esc(v.name)}" ${vozAtual()?.name === v.name ? 'selected' : ''}>${esc(v.name)}</option>`).join('') : '<option value="">Voz padrão do aparelho</option>'}</select>
     <p class="hint">A melhor voz masculina em português do seu aparelho já vem escolhida. Para uma voz bem natural, use o navegador Microsoft Edge (vozes “Natural”, como Antonio).</p>
     <p><button class="btn small" data-act="testarVoz">▶ Ouvir exemplo</button></p>` : ''}
-    <fieldset><legend>Ler questões, explicações e resumos em voz alta</legend><div class="chips">${opt('vozAuto', '', 'Só quando eu tocar em Ouvir', a.vozAuto || '')}${opt('vozAuto', 'sim', 'Ler sozinho ao abrir', a.vozAuto || '')}</div></fieldset>
+    <fieldset><legend>Ler os resumos em voz alta</legend><div class="chips">${opt('vozAuto', '', 'Só quando eu tocar em Ouvir', a.vozAuto || '')}${opt('vozAuto', 'sim', 'Ler sozinho ao abrir', a.vozAuto || '')}</div></fieldset>
     <fieldset><legend>Velocidade da leitura em voz alta</legend><div class="chips">${opt('vozVelocidade', 0.8, 'Lenta', a.vozVelocidade)}${opt('vozVelocidade', 1, 'Normal', a.vozVelocidade)}${opt('vozVelocidade', 1.2, 'Rápida', a.vozVelocidade)}</div></fieldset>
   </section>
 
@@ -3647,7 +3647,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v25';
+const VERSAO_APP = 'v26';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash, `/${CURSO.id}/`);

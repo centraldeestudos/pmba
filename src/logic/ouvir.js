@@ -1,5 +1,5 @@
 // Textos lidos em voz alta fora das aulas: questão, explicação da questão e resumo de véspera.
-// Mesma regra da narração das aulas: se houver gravação com o mesmo hash do texto, toca o arquivo; senão, lê com a voz do aparelho.
+// Mesma regra da narração das aulas: se houver gravação com o mesmo hash do texto, toca o arquivo; senão, o botão Ouvir não aparece.
 import { prepararTexto } from './voz.js';
 import { hashTexto } from './narracao.js';
 import { NARRACAO } from '../data/narracao.js';
