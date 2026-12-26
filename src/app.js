@@ -746,7 +746,7 @@ function renderChrome(atual) {
   const nav = document.getElementById('nav');
   const rod = document.getElementById('rodape');
   const tr = trilhaAtual();
-  const cargoAtual = tr ? tr.nome : CURSO.cargo;
+  const cargoAtual = tr ? tr.nome : 'Soldado e CFO';
   const marca = `<span class="mark"><img src="icones/icone-192.png" alt="" width="48" height="48"></span><span class="brand-txt"><span class="brand-k">Curso: ${esc(CURSO.sigla)} · ${esc(cargoAtual)}</span><span class="brand-t">Central de Estudos</span></span>`;
   if (rod) rod.innerHTML = rodapeHTML();
   if (!P || !S.onboarding?.concluidoEm) { top.innerHTML = `<span class="brand">${marca}</span>`; nav.innerHTML = ''; return; }
@@ -3453,6 +3453,8 @@ function viewBoasVindas(passo) {
   const pf = S.perfil; const nome = nomePerfil();
   const N = 5; const ir = (n) => { location.hash = `#/boas-vindas?passo=${n}`; };
   ctl.bvEscolha = (el) => { pf[el.dataset.k] = el.dataset.v; salvar(); render(); };
+  ctl.cargoSaude = trocarCargo;
+  ctl.bvCargo = (el) => { S.trilhaAtiva = el.dataset.id; filaBanco = null; salvar(); render(); };
   ctl.bvMeta = (el) => { S.plano.questoesDia = Number(el.dataset.v); salvar(); render(); };
   ctl.bvDia = (el) => { const d = Number(el.dataset.d); const ds = new Set(S.plano.dias); ds.has(d) ? ds.delete(d) : ds.add(d); S.plano.dias = [...ds].sort(); salvar(); render(); };
   ctl.bvProva = (el) => { pf.dataProva = el.value || null; salvar(); };
@@ -3469,7 +3471,10 @@ function viewBoasVindas(passo) {
         <li><span class="ic" aria-hidden="true">${ICO.livro}</span><div><b>Entenda</b><span class="small muted">Explicações curtas, do zero ao nível da prova, com exemplos do dia a dia.</span></div></li>
         <li><span class="ic" aria-hidden="true">${ICO.alvo}</span><div><b>Pratique</b><span class="small muted">Questões com comentário de todas as alternativas.</span></div></li>
         <li><span class="ic" aria-hidden="true">${ICO.cerebro}</span><div><b>Relembre</b><span class="small muted">Revisões no dia certo para o conteúdo não se perder.</span></div></li></ul>
-      <p class="info-box small">Curso: ${esc(CURSO.sigla)} · ${esc(CURSO.cargo)}. ${esc(CURSO.edital)}. Português, Raciocínio Lógico, Direito e Informática servem também para ENEM, faculdade e outros concursos.</p>${cta()}`; break;
+      <h2 style="font-size:1.2rem">Para qual concurso você vai estudar?</h2>
+      <div class="opcoes-grandes">${[{ id: 'soldado', nome: 'Soldado', cargo: 'PMBA' }, ...TRILHAS].map((x) => `<button class="opt-g split" data-act="bvCargo" data-id="${x.id}" aria-pressed="${(S.trilhaAtiva || 'soldado') === x.id}"><span>${esc(x.nome)}</span><span class="muted">${esc(x.cargo)}</span></button>`).join('')}</div>
+      ${S.trilhaAtiva === 'cfoa' ? '<p class="info-box small"><strong>O CFOA é um processo interno, só para quem já é praça da PMBA.</strong></p>' : ''}${S.trilhaAtiva === 'cfo-saude' ? seletorCargoHTML() : ''}
+      <p class="info-box small">Dá para trocar depois em Trilhas de Oficial, sem perder o que já estudou. ${esc(CURSO.edital)}. Português, Raciocínio Lógico, Direito e Informática servem também para ENEM, faculdade e outros concursos.</p>${cta()}`; break;
     case 1: corpo = `<h1 class="prompt">Quem é você?</h1><p class="sub">Isso ajuda a falar a sua língua. Dá para mudar depois no perfil.</p>${opcoes('tipo', TIPOS_ALUNO)}${cta(Boolean(pf.tipo))}`; break;
     case 2: corpo = `<h1 class="prompt">Qual é o seu objetivo?</h1>${opcoes('objetivo', OBJETIVOS)}${cta(Boolean(pf.objetivo))}`; break;
     case 3: corpo = `<h1 class="prompt">Qual é a sua meta diária?</h1><p class="sub">Comece pequeno: constância vale mais que maratona.</p>
@@ -3642,7 +3647,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v24';
+const VERSAO_APP = 'v25';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash, `/${CURSO.id}/`);
