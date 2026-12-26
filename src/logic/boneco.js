@@ -4,6 +4,10 @@
 // Tocar no personagem pede outro movimento real na hora. Respeita “menos movimento” (mostra a imagem parada).
 import { ANIM } from '../data/animacoes-turma.js';
 
+// Gestos feitos para as videoaulas: não entram no sorteio da turma nas outras telas.
+const SO_VIDEO = new Set(['ouvir', 'refletir', 'dizer', 'parada']);
+export const movimentosDe = (id) => Object.keys(ANIM[id]).filter((m) => !SO_VIDEO.has(m));
+
 const vivos = new Set();
 let relogio = null;
 
@@ -29,7 +33,7 @@ function ciclo(b, pedido = null) {
   clearTimeout(b.relogio);
   if (!b.el.isConnected) { vivos.delete(b); return; }
   if (reduzido()) { b.img.src = `turma/${b.id}.webp`; b.img.style.height = '100%'; b.img.style.translate = ''; b.parado = true; return; }
-  const movs = Object.keys(ANIM[b.id]);
+  const movs = movimentosDe(b.id);
   if (!pedido && movs.length < 2 && !b.parado) return; // um só movimento: o próprio WebP repete sozinho
   b.parado = false;
   const ms = aplicarMov(b, pedido || proximoMovimento(movs, b.mov));
@@ -41,7 +45,7 @@ function ligar(el) {
   const img = el.querySelector('.corpo img');
   if (!img) return;
   el.dataset.vivo = '1';
-  const b = { el, id: el.dataset.id, img, mov: Object.keys(ANIM[el.dataset.id])[0], relogio: null, parado: false };
+  const b = { el, id: el.dataset.id, img, mov: movimentosDe(el.dataset.id)[0], relogio: null, parado: false };
   el._boneco = b; vivos.add(b);
   b.relogio = setTimeout(() => ciclo(b), ANIM[b.id][b.mov].ms);
   if (reduzido()) ciclo(b);
@@ -61,6 +65,6 @@ export function animarTurma(raiz = document.body) {
 export function acaoJa(el, nome) {
   const b = el?._boneco;
   if (!b || reduzido()) return;
-  const movs = Object.keys(ANIM[b.id]);
+  const movs = movimentosDe(b.id);
   ciclo(b, movs.includes(nome) ? nome : proximoMovimento(movs, b.mov));
 }

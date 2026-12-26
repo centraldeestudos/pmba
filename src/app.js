@@ -10,7 +10,8 @@ import { localDate, addDays, diffDays, fmtDate, relativeLabel } from './logic/da
 import * as rc from './logic/recompensas.js';
 import { desenharCartao } from './logic/cartao.js';
 import * as pl from './logic/plano.js';
-import { videoDaAula } from './data/videos.js';
+import { videoDaAula, cenaDaAula } from './data/videos.js';
+import { criarVideoaula } from './logic/videoaula.js';
 import { configurarEfeitos, som, celebrar, explodir, ligarSonsDeInterface } from './logic/efeitos.js';
 import { criarLeitor, escolherVoz, vozesPortugues } from './logic/voz.js';
 import { audioDaCamada } from './logic/narracao.js';
@@ -218,7 +219,7 @@ function render() {
     window.scrollTo(0, 0);
   }
   const tituloTela = $main.querySelector('h1')?.textContent.trim();
-  lerSozinho();
+  lerSozinho(); ligarVideoaula();
   document.title = tituloTela ? `${tituloTela} · ${TITULO_BASE}` : TITULO_BASE;
   ctl.depois?.();
   if (P && S?.onboarding?.concluidoEm) { marcarPontoDaRota(partes); if (partes[0] === 'hoje' && S.ajustes.passeioPendente) setTimeout(iniciarPasseio, 400); }
@@ -533,7 +534,28 @@ if (leitor) { carregarVozes(); window.speechSynthesis.onvoiceschanged = () => { 
 const vozAtual = () => escolherVoz(vozes, S?.ajustes?.voz);
 // Narração neural gravada (voz Brian): quando a aula tem áudio atualizado, toca o arquivo; senão, usa a voz do aparelho.
 let audioEl = null;
-function pararAudio() { if (audioEl) { audioEl.pause(); audioEl.removeAttribute('src'); audioEl = null; } }
+// Videoaula interativa: o player sobrevive às novas renderizações da mesma aula e se cala quando o aluno sai dela.
+let videoVivo = null; // { id, api }
+function ligarVideoaula() {
+  const lugar = document.getElementById('videoaula');
+  if (!lugar) { videoVivo?.api.pausar(); videoVivo = null; return; }
+  const id = lugar.dataset.aula;
+  if (videoVivo?.id === id) { lugar.replaceChildren(videoVivo.api.el); return; }
+  videoVivo?.api.pausar(); videoVivo = null;
+  cenaDaAula(id)().then(({ CENA }) => {
+    if (!lugar.isConnected || videoVivo?.id === id) return;
+    const api = criarVideoaula(CENA, {
+      velocidade: () => S.ajustes.vozVelocidade || 1,
+      reduzido: () => document.documentElement.dataset.movimento === 'reduzido' || matchMedia('(prefers-reduced-motion: reduce)').matches,
+      aoTocar: () => { leitor?.parar(); pararAudio(); soltarBotao(); },
+      aoResponder: (certo) => som(certo ? 'acerto' : 'erro'),
+      aoTerminar: () => { S.videos = S.videos || {}; if (!S.videos[id]) { S.videos[id] = hoje(); salvar(); } },
+      aoErro: () => toast('A voz do vídeo não carregou. Confira a internet e toque de novo.'),
+    });
+    videoVivo = { id, api }; lugar.replaceChildren(api.el);
+  }).catch(() => { lugar.innerHTML = '<p class="info-box small">O vídeo não carregou. Confira a internet e abra a aula de novo; o resto funciona normalmente.</p>'; });
+}
+function pararAudio() { videoVivo?.api.pausar(); if (audioEl) { audioEl.pause(); audioEl.removeAttribute('src'); audioEl = null; } }
 const nomeVoz = (v) => v.name.replace(/^Microsoft\s+/, '').replace(/\s*-\s*Portuguese.*$/i, '');
 function ttsHTML(temAudio = false) {
   if (!temAudio && !leitor) return '';
@@ -2180,6 +2202,7 @@ function viewAula(id) {
   <section class="card"><div class="eyebrow">Objetivo</div><p style="margin:.2rem 0 0;font-size:1.05rem">${esc(a.objetivo)}</p></section>
   <details class="card"><summary>Pré-requisito: ${esc(a.preRequisitos.map((x) => x.titulo).join(', '))}</summary>${a.preRequisitos.map((x) => `<p class="small" style="margin:.5rem 0 0">${esc(x.texto)}</p>`).join('')}</details>
   <section class="card destaque"><div class="eyebrow">Situação inicial</div><p style="margin:.2rem 0 0">${esc(a.situacao)}</p></section>
+  ${cenaDaAula(a.id) ? `<section class="card" aria-labelledby="videoaula-t"><div class="eyebrow">Videoaula interativa</div><h2 id="videoaula-t" class="bloco-t" style="margin-top:.2rem">Assista e responda</h2><p class="small muted" style="margin:.2rem 0 0">O vídeo para e pergunta. Toque na resposta para continuar.</p><div id="videoaula" data-aula="${a.id}"></div></section>` : ''}
   ${video ? `<section class="card" id="video-aula" tabindex="-1" aria-labelledby="video-t"><div class="eyebrow">Vídeo da aula${video.duracao ? ` · ${esc(video.duracao)}` : ''}</div><h2 id="video-t" class="bloco-t" style="margin-top:.2rem">${esc(video.titulo || a.titulo)}</h2>
     ${ea.video ? (navigator.onLine === false ? '<p class="info-box small">Sem internet agora. O vídeo precisa de conexão; o resto da aula funciona normalmente.</p>' : `<div class="video-quadro"><iframe src="https://www.youtube-nocookie.com/embed/${video.youtube}?rel=0" title="${esc(video.titulo || a.titulo)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`)
       : `<button class="btn primary" data-act="assistir">▶ Assistir ao vídeo</button><p class="small muted" style="margin:.4rem 0 0">O vídeo vem do YouTube e só carrega quando você toca. Precisa de internet.</p>`}</section>` : ''}
@@ -3647,7 +3670,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v27';
+const VERSAO_APP = 'v28';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash, `/${CURSO.id}/`);
